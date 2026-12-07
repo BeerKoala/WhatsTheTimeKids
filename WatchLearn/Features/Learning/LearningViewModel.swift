@@ -17,7 +17,7 @@ public final class LearningViewModel {
         language: LearningLanguage = .german,
         startingLevel: TimeLearningLevel = .fullHour,
         seed: UInt64 = LearningViewModel.deterministicSeed,
-        masteryThreshold: Int = 4,
+        masteryThreshold: Int = 5,
         progressStore: LearningProgressStore? = nil,
         journeys: ChildJourneyStore? = nil
     ) {

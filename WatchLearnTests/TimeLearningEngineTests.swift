@@ -2,25 +2,85 @@ import XCTest
 @testable import WatchLearn
 
 final class TimeLearningEngineTests: XCTestCase {
-    func testJourneyRequiresFourActualHalfHoursBeforeQuarterHoursAcrossSeeds() throws {
+    func testJourneyRequiresFiveActualHalfHoursInARowBeforeQuarterHoursAcrossSeeds() throws {
         for seed in UInt64(0)..<100 {
             var engine = TimeLearningEngine(seed: seed)
-            for _ in 0..<4 {
+            XCTAssertEqual(engine.masteryThreshold, 5)
+            for _ in 0..<5 {
                 XCTAssertEqual(engine.currentQuestion.level, .fullHour)
                 _ = engine.submit(answer: engine.currentQuestion.time)
                 XCTAssertTrue(engine.moveToNextQuestion())
             }
-            for index in 0..<4 {
+            for index in 0..<5 {
                 XCTAssertEqual(engine.currentQuestion.level, .halfHour)
                 XCTAssertEqual(engine.currentQuestion.time.minute, 30)
-                let wrong = ClockTime(hour: engine.currentQuestion.time.hour, minute: 0)
-                _ = engine.submit(answer: wrong)
                 XCTAssertEqual(engine.progress.masteryCount, index)
                 _ = engine.submit(answer: engine.currentQuestion.time)
                 XCTAssertTrue(engine.moveToNextQuestion())
             }
             XCTAssertEqual(engine.currentQuestion.level, .quarterHour)
         }
+    }
+
+    func testMistakeRestartsTheRunOfCorrectAnswersNeededForTheNextLevel() throws {
+        var engine = TimeLearningEngine(seed: 31)
+        for _ in 0..<4 {
+            _ = try XCTUnwrap(engine.submit(answer: engine.currentQuestion.time))
+            XCTAssertTrue(engine.moveToNextQuestion())
+        }
+        XCTAssertEqual(engine.progress.masteryCount, 4)
+
+        let wrong = try XCTUnwrap(
+            engine.currentQuestion.choices.first { $0 != engine.currentQuestion.time }
+        )
+        let miss = try XCTUnwrap(engine.submit(answer: wrong))
+        XCTAssertFalse(miss.isCorrect)
+        XCTAssertEqual(engine.progress.masteryCount, 0)
+        XCTAssertEqual(engine.progress.level, .fullHour)
+
+        // The corrected retry starts a new run; four more are still needed.
+        for _ in 0..<4 {
+            let result = try XCTUnwrap(engine.submit(answer: engine.currentQuestion.time))
+            XCTAssertNil(result.unlockedLevel)
+            XCTAssertTrue(engine.moveToNextQuestion())
+        }
+        XCTAssertEqual(engine.progress.level, .fullHour)
+        let unlock = try XCTUnwrap(engine.submit(answer: engine.currentQuestion.time))
+        XCTAssertEqual(unlock.unlockedLevel, .halfHour)
+        XCTAssertEqual(engine.progress.level, .halfHour)
+    }
+
+    func testMistakeAfterCurriculumCompletionKeepsChampionProgress() throws {
+        var engine = TimeLearningEngine(startingLevel: .anyMinute, seed: 32, masteryThreshold: 1)
+        _ = try XCTUnwrap(engine.submit(answer: engine.currentQuestion.time))
+        XCTAssertTrue(engine.moveToNextQuestion())
+        let wrong = try XCTUnwrap(
+            engine.currentQuestion.choices.first { $0 != engine.currentQuestion.time }
+        )
+        _ = try XCTUnwrap(engine.submit(answer: wrong))
+        XCTAssertTrue(engine.progress.curriculumCompleted)
+        XCTAssertEqual(engine.progress.masteryCount, 1)
+    }
+
+    func testRestoredMasteryCannotExceedCurrentStreak() throws {
+        let legacyJSON = Data(
+            """
+            {
+              "level": 1,
+              "masteryCount": 3,
+              "totalCorrect": 10,
+              "totalAttempts": 12,
+              "totalStars": 25,
+              "currentStreak": 1,
+              "longestStreak": 6,
+              "curriculumCompleted": false
+            }
+            """.utf8
+        )
+        let progress = try JSONDecoder().decode(LearningProgress.self, from: legacyJSON)
+        let engine = TimeLearningEngine(restoredProgress: progress, seed: 33)
+        XCTAssertEqual(engine.progress.level, .halfHour)
+        XCTAssertEqual(engine.progress.masteryCount, 1)
     }
 
     func testDefaultLessonStartsInGermanFullHourEasyMode() {

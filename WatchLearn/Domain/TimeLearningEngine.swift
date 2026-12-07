@@ -18,7 +18,7 @@ public struct TimeLearningEngine: Sendable {
         startingLevel: TimeLearningLevel = .fullHour,
         restoredProgress: LearningProgress? = nil,
         seed: UInt64 = 0xC10C_A11E,
-        masteryThreshold: Int = 4
+        masteryThreshold: Int = 5
     ) {
         let safeThreshold = max(masteryThreshold, 1)
         var seededGenerator = SeededGenerator(seed: seed)
@@ -50,6 +50,11 @@ public struct TimeLearningEngine: Sendable {
         guard currentQuestion.isCorrect(answer) else {
             attemptsForCurrentQuestion += 1
             progress.currentStreak = 0
+            // A level is unlocked only by `masteryThreshold` correct answers in a row:
+            // any mistake restarts the run. A finished curriculum stays finished.
+            if !progress.curriculumCompleted {
+                progress.masteryCount = 0
+            }
             let focus = Self.hintFocus(forAttempt: attemptsForCurrentQuestion)
             return AnswerEvaluation(
                 isCorrect: false,

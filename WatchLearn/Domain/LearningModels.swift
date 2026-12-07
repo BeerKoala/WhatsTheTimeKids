@@ -192,6 +192,11 @@ public struct LearningProgress: Equatable, Codable, Sendable {
             max(copy.longestStreak, copy.currentStreak),
             copy.totalCorrect
         )
+        // Mastery counts correct answers in a row, so it can never exceed the
+        // current streak (older saves counted correct answers despite mistakes).
+        if !copy.curriculumCompleted {
+            copy.masteryCount = min(copy.masteryCount, copy.currentStreak)
+        }
         return copy
     }
 

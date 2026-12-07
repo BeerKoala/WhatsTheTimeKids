@@ -18,6 +18,7 @@ public final class LearningViewModel {
         startingLevel: TimeLearningLevel = .fullHour,
         seed: UInt64 = LearningViewModel.deterministicSeed,
         masteryThreshold: Int = 5,
+        uses24HourClock: Bool = false,
         progressStore: LearningProgressStore? = nil,
         journeys: ChildJourneyStore? = nil
     ) {
@@ -28,7 +29,8 @@ public final class LearningViewModel {
             startingLevel: startingLevel,
             restoredProgress: journeys?.selected.progress ?? progressStore?.load(),
             seed: seed,
-            masteryThreshold: masteryThreshold
+            masteryThreshold: masteryThreshold,
+            uses24HourClock: uses24HourClock
         )
         persistProgress()
     }
@@ -37,14 +39,19 @@ public final class LearningViewModel {
     public var question: TimeQuestion { engine.currentQuestion }
     public var progress: LearningProgress { engine.progress }
     public var masteryThreshold: Int { engine.masteryThreshold }
+    public var uses24HourClock: Bool { engine.uses24HourClock }
     public var canContinue: Bool { evaluation?.isCorrect == true }
 
     public func choose(_ answer: ClockTime) {
         submit(answer, armsSpokenAutoAdvance: false)
     }
 
+    /// Spoken times are graded by the position of the hands: «halb fünf» or
+    /// «4:30» answers a 16:30 exercise, because speech rarely names the half of the day.
     public func chooseSpoken(_ answer: ClockTime) {
-        submit(answer, armsSpokenAutoAdvance: true)
+        let target = engine.currentQuestion.time
+        let graded = target.dayHour != nil && answer.showsSameDial(as: target) ? target : answer
+        submit(graded, armsSpokenAutoAdvance: true)
     }
 
     private func submit(
@@ -97,6 +104,18 @@ public final class LearningViewModel {
         evaluation = evaluation.map { Self.relocalized($0, language: language) }
     }
 
+    public func setUses24HourClock(_ enabled: Bool) {
+        guard enabled != engine.uses24HourClock else { return }
+        var updatedEngine = engine
+        updatedEngine.setUses24HourClock(enabled)
+        engine = updatedEngine
+        if !engine.isAwaitingNextQuestion {
+            selectedAnswer = nil
+            evaluation = nil
+            spokenAutoAdvanceQuestionID = nil
+        }
+    }
+
     public func start(level: TimeLearningLevel) {
         var updatedEngine = engine
         updatedEngine.start(level: level)
@@ -131,7 +150,8 @@ public final class LearningViewModel {
     private func restoreSelectedChild() {
         engine = TimeLearningEngine(language: language,
             restoredProgress: journeys?.selected.progress,
-            seed: UInt64.random(in: UInt64.min...UInt64.max), masteryThreshold: masteryThreshold)
+            seed: UInt64.random(in: UInt64.min...UInt64.max), masteryThreshold: masteryThreshold,
+            uses24HourClock: engine.uses24HourClock)
         evaluation = nil; selectedAnswer = nil; spokenAutoAdvanceQuestionID = nil
         persistProgress()
     }

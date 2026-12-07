@@ -797,6 +797,12 @@ final class VoiceCoachCoordinator {
     }
 
     private func context(for question: TimeQuestion) -> ClockChallengeContext {
+        var context = baseContext(for: question)
+        context.displayedDayHour = question.time.dayHour
+        return context
+    }
+
+    private func baseContext(for question: TimeQuestion) -> ClockChallengeContext {
         let imageData = clockSnapshot(question: question)
         if let imageData {
             return ClockChallengeContext(

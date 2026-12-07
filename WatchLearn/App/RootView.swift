@@ -106,6 +106,9 @@ struct RootView: View {
                 }
             }
         }
+        .onChange(of: preferences.uses24HourClock) { _, enabled in
+            learningViewModel.setUses24HourClock(enabled)
+        }
         .onChange(of: preferences.language) { _, language in
             learningViewModel.setLanguage(language.learningLanguage)
         }

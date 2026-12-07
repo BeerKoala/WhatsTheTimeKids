@@ -49,6 +49,7 @@ final class ParentPreferences {
         static let agreement = "parent.agreement-acceptance.v1"
         static let brokerURL = "parent.broker-url"
         static let safetyIdentifier = "parent.realtime-safety-identifier"
+        static let uses24HourClock = "parent.uses-24-hour-clock"
     }
 
     private let secureStore: any SecureStore
@@ -62,6 +63,11 @@ final class ParentPreferences {
 
     var language: InterfaceLanguage {
         didSet { defaults.set(language.rawValue, forKey: Keys.language); invalidateConnectionCheck() }
+    }
+
+    /// Exercises are written from 0:00 to 23:59 instead of 1:00 to 12:59.
+    var uses24HourClock: Bool {
+        didSet { defaults.set(uses24HourClock, forKey: Keys.uses24HourClock) }
     }
 
     var followsDeviceLanguage: Bool {
@@ -125,6 +131,7 @@ final class ParentPreferences {
         self.language = followsDevice ? Self.deviceLanguage() : (InterfaceLanguage(
             rawValue: defaults.string(forKey: Keys.language) ?? "en"
         ) ?? .english)
+        self.uses24HourClock = defaults.bool(forKey: Keys.uses24HourClock)
         let storedBrokerURL = defaults.string(forKey: Keys.brokerURL) ?? ""
         let storedMode = CloudVoiceMode(
             rawValue: defaults.string(forKey: Keys.cloudMode) ?? "managedAccount"
@@ -281,6 +288,7 @@ final class ParentPreferences {
         try? secureStore.removeValue(for: Keys.apiKey)
         hasStoredAPIKey = false
         followsDeviceLanguage = false
+        uses24HourClock = arguments.contains("--24-hour-clock")
         language = arguments.contains("--english") ? .english
             : arguments.contains("--russian") ? .russian : .german
         cloudVoiceMode = .parentKey

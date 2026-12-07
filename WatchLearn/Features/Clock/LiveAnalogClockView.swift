@@ -5,13 +5,16 @@ import SwiftUI
 public struct LiveAnalogClockView: View {
     public let theme: HeroTheme
     public let language: LearningLanguage
+    public let uses24HourClock: Bool
 
     public init(
         theme: HeroTheme = .skyGuardian,
-        language: LearningLanguage = .german
+        language: LearningLanguage = .german,
+        uses24HourClock: Bool = false
     ) {
         self.theme = theme
         self.language = language
+        self.uses24HourClock = uses24HourClock
     }
 
     public var body: some View {
@@ -20,10 +23,11 @@ public struct LiveAnalogClockView: View {
                 [.hour, .minute],
                 from: context.date
             )
-            let time = ClockTime(
-                hour: components.hour ?? 12,
-                minute: components.minute ?? 0
-            )
+            let hour = components.hour ?? 12
+            let minute = components.minute ?? 0
+            let time = uses24HourClock
+                ? ClockTime(dayHour: hour, minute: minute)
+                : ClockTime(hour: hour, minute: minute)
 
             VStack(spacing: WatchLearnSpacing.small) {
                 AnalogClockView(time: time, theme: theme, language: language)

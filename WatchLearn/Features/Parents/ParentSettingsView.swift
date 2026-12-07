@@ -64,6 +64,22 @@ struct ParentSettingsView: View {
                 }
 
                 Section {
+                    Toggle(copy(de: "24-Stunden-Format", en: "24-hour format", ru: "24-часовой формат"),
+                           isOn: $preferences.uses24HourClock)
+                        .accessibilityIdentifier("24-hour-clock-toggle")
+                } header: {
+                    Text(copy(de: "Uhr", en: "Clock", ru: "Часы"))
+                } footer: {
+                    Text(preferences.uses24HourClock
+                         ? copy(de: "Aufgaben zeigen Zeiten von 0:00 bis 23:59, zum Beispiel 16:30.",
+                                en: "Questions use times from 0:00 to 23:59, for example 16:30.",
+                                ru: "В заданиях время от 0:00 до 23:59, например 16:30.")
+                         : copy(de: "Aufgaben zeigen Zeiten von 1:00 bis 12:59, zum Beispiel 4:30.",
+                                en: "Questions use times from 1:00 to 12:59, for example 4:30.",
+                                ru: "В заданиях время от 1:00 до 12:59, например 4:30."))
+                }
+
+                Section {
                     LabeledContent(copy(de: "Mit deinem Zeithelden sprechen", en: "Talk to your Time Hero", ru: "Поговорить с Героем времени"),
                         value: preferences.hasCloudVoiceConsent ? copy(de: "Erlaubt", en: "Allowed", ru: "Разрешено") : copy(de: "Aus", en: "Off", ru: "Выкл."))
                     .accessibilityElement(children: .ignore)

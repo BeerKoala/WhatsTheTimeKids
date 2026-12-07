@@ -588,4 +588,74 @@ final class LearningProgressPersistenceTests: XCTestCase {
         let wrong = engine.currentQuestion.choices.first { $0 != engine.currentQuestion.time }!
         XCTAssertEqual(engine.submit(answer: wrong)?.message, "Почти! Попробуй ещё раз.")
     }
+
+    func testTwentyFourHourTimesKeepTheDialAndWrapAtMidnight() throws {
+        let afternoon = ClockTime(dayHour: 16, minute: 30)
+        XCTAssertEqual(afternoon.hour, 4)
+        XCTAssertEqual(afternoon.dayHour, 16)
+        XCTAssertEqual(afternoon.digitalText(language: .german), "16:30")
+        XCTAssertEqual(afternoon.hourHandDegrees, ClockTime(hour: 4, minute: 30).hourHandDegrees)
+        XCTAssertEqual(afternoon.spokenText(language: .russian), "половина пятого")
+        XCTAssertTrue(afternoon.showsSameDial(as: ClockTime(hour: 4, minute: 30)))
+        XCTAssertNotEqual(afternoon, ClockTime(hour: 4, minute: 30))
+
+        let midnight = ClockTime(dayHour: 0, minute: 5)
+        XCTAssertEqual(midnight.hour, 12)
+        XCTAssertEqual(midnight.digitalText(language: .english), "0:05")
+        XCTAssertEqual(ClockTime(dayHour: 23, minute: 60), ClockTime(dayHour: 0, minute: 0))
+        XCTAssertEqual(ClockTime(dayHour: -1, minute: 0), ClockTime(dayHour: 23, minute: 0))
+
+        // Answers saved before the 24-hour mode keep decoding as twelve-hour times.
+        let legacy = try JSONDecoder().decode(ClockTime.self, from: Data(#"{"hour":4,"minute":30}"#.utf8))
+        XCTAssertEqual(legacy, ClockTime(hour: 4, minute: 30))
+        XCTAssertNil(legacy.dayHour)
+    }
+
+    func testTwentyFourHourQuestionsUseTheWholeDayWithoutAmbiguousChoices() throws {
+        var seenHours = Set<Int>()
+        for level in TimeLearningLevel.allCases {
+            var engine = TimeLearningEngine(startingLevel: level, seed: UInt64(level.rawValue + 40),
+                                            masteryThreshold: 1_000, uses24HourClock: true)
+            for _ in 0..<120 {
+                let question = engine.currentQuestion
+                let dayHour = try XCTUnwrap(question.time.dayHour)
+                XCTAssertTrue((0...23).contains(dayHour))
+                seenHours.insert(dayHour)
+                XCTAssertEqual(question.choices.count, 3)
+                XCTAssertTrue(question.choices.allSatisfy { $0.dayHour != nil && level.supports($0) })
+                for first in question.choices {
+                    for second in question.choices where first != second {
+                        XCTAssertFalse(first.showsSameDial(as: second), "\(first) and \(second) look identical")
+                    }
+                }
+                _ = try XCTUnwrap(engine.submit(answer: question.time))
+                XCTAssertTrue(engine.moveToNextQuestion())
+            }
+        }
+        XCTAssertEqual(seenHours, Set(0...23))
+        XCTAssertNil(TimeLearningEngine(seed: 1).currentQuestion.time.dayHour)
+    }
+
+    func testSwitchingToTwentyFourHoursReplacesAnUnansweredQuestion() throws {
+        var engine = TimeLearningEngine(seed: 77)
+        XCTAssertNil(engine.currentQuestion.time.dayHour)
+        engine.setUses24HourClock(true)
+        XCTAssertNotNil(engine.currentQuestion.time.dayHour)
+        XCTAssertEqual(engine.attemptsForCurrentQuestion, 0)
+
+        _ = try XCTUnwrap(engine.submit(answer: engine.currentQuestion.time))
+        engine.setUses24HourClock(false)
+        XCTAssertNotNil(engine.currentQuestion.time.dayHour, "An answered question stays visible")
+        XCTAssertTrue(engine.moveToNextQuestion())
+        XCTAssertNil(engine.currentQuestion.time.dayHour)
+    }
+
+    @MainActor
+    func testSpokenTwelveHourReadingAnswersATwentyFourHourQuestion() {
+        let model = LearningViewModel(seed: 708, uses24HourClock: true)
+        let target = model.question.time
+        model.chooseSpoken(ClockTime(hour: target.hour, minute: target.minute))
+        XCTAssertEqual(model.evaluation?.isCorrect, true)
+        XCTAssertEqual(model.selectedAnswer, target)
+    }
 }

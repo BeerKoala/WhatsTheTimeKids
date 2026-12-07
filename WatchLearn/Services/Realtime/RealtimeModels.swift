@@ -108,6 +108,15 @@ struct ClockChallengeContext: Equatable, Sendable {
     let clockImageBase64: String?
     let clockImageMediaType: String
     let learner: ClockLearnerContext?
+    /// Hour of the day shown on the answer buttons in 24-hour exercises.
+    var displayedDayHour: Int? = nil
+
+    /// Tells the coach how the answers are written; spoken grading stays on the dial.
+    var displayFormatNote: String {
+        guard let displayedDayHour else { return "" }
+        let written = String(format: "%d:%02d", displayedDayHour, minute)
+        return " The answer buttons use 24-hour time: \(written). A spoken reading of the same clock in either half of the day is also correct."
+    }
 
     init(
         questionID: Int? = nil,

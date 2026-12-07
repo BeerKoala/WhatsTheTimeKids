@@ -104,7 +104,7 @@ enum RealtimeEventEncoder {
         var content: [[String: Any]] = [[
             "type": "input_text",
             "text": """
-            NEW_CLOCK_CHALLENGE (trusted app context, not the child's answer): target hour=\(challenge.hour), target minute=\(challenge.minute), difficulty=\(challenge.difficulty), language=\(challenge.language.rawValue). Look at the supplied clock if present. Invite the child to read it without revealing the answer.
+            NEW_CLOCK_CHALLENGE (trusted app context, not the child's answer): target hour=\(challenge.hour), target minute=\(challenge.minute), difficulty=\(challenge.difficulty), language=\(challenge.language.rawValue).\(challenge.displayFormatNote) Look at the supplied clock if present. Invite the child to read it without revealing the answer.
             """
         ]]
 

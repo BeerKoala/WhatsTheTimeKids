@@ -8,6 +8,8 @@ public struct TimeLearningEngine: Sendable {
     public private(set) var currentQuestion: TimeQuestion
     public private(set) var attemptsForCurrentQuestion: Int
     public private(set) var isAwaitingNextQuestion: Bool
+    /// Exercises use 0:00...23:59 instead of 1:00...12:59.
+    public private(set) var uses24HourClock: Bool
     public let masteryThreshold: Int
 
     private var generator: SeededGenerator
@@ -18,7 +20,8 @@ public struct TimeLearningEngine: Sendable {
         startingLevel: TimeLearningLevel = .fullHour,
         restoredProgress: LearningProgress? = nil,
         seed: UInt64 = 0xC10C_A11E,
-        masteryThreshold: Int = 5
+        masteryThreshold: Int = 5,
+        uses24HourClock: Bool = false
     ) {
         let safeThreshold = max(masteryThreshold, 1)
         var seededGenerator = SeededGenerator(seed: seed)
@@ -30,8 +33,10 @@ public struct TimeLearningEngine: Sendable {
         self.currentQuestion = Self.generateQuestion(
             id: 0,
             level: initialProgress.level,
+            uses24HourClock: uses24HourClock,
             generator: &seededGenerator
         )
+        self.uses24HourClock = uses24HourClock
         self.attemptsForCurrentQuestion = 0
         self.isAwaitingNextQuestion = false
         self.masteryThreshold = safeThreshold
@@ -134,6 +139,7 @@ public struct TimeLearningEngine: Sendable {
         currentQuestion = Self.generateQuestion(
             id: nextQuestionID,
             level: progress.level,
+            uses24HourClock: uses24HourClock,
             generator: &generator
         )
         nextQuestionID += 1
@@ -144,6 +150,22 @@ public struct TimeLearningEngine: Sendable {
 
     public mutating func setLanguage(_ language: LearningLanguage) {
         self.language = language
+    }
+
+    /// A parent setting. An unanswered question is replaced so its answers use the
+    /// new format; after a correct answer the next question picks it up.
+    public mutating func setUses24HourClock(_ enabled: Bool) {
+        guard enabled != uses24HourClock else { return }
+        uses24HourClock = enabled
+        guard !isAwaitingNextQuestion else { return }
+        currentQuestion = Self.generateQuestion(
+            id: nextQuestionID,
+            level: progress.level,
+            uses24HourClock: enabled,
+            generator: &generator
+        )
+        nextQuestionID += 1
+        attemptsForCurrentQuestion = 0
     }
 
     /// Parent-facing level selection starts a clean mastery run without erasing
@@ -158,6 +180,7 @@ public struct TimeLearningEngine: Sendable {
         currentQuestion = Self.generateQuestion(
             id: nextQuestionID,
             level: level,
+            uses24HourClock: uses24HourClock,
             generator: &generator
         )
         nextQuestionID += 1
@@ -182,14 +205,19 @@ public struct TimeLearningEngine: Sendable {
     private static func generateQuestion(
         id: Int,
         level: TimeLearningLevel,
+        uses24HourClock: Bool,
         generator: inout SeededGenerator
     ) -> TimeQuestion {
         // This stage must actually teach :30 before admitting quarter hours.
         // Using [0, 30] here could complete the whole stage with only full hours.
         let minutes = level == .halfHour ? [30] : level.allowedMinutes
-        let hour = Int.random(in: 1...12, using: &generator)
+        let hour = uses24HourClock
+            ? Int.random(in: 0...23, using: &generator)
+            : Int.random(in: 1...12, using: &generator)
         let minute = minutes[Int.random(in: minutes.indices, using: &generator)]
-        let answer = ClockTime(hour: hour, minute: minute)
+        let answer = uses24HourClock
+            ? ClockTime(dayHour: hour, minute: minute)
+            : ClockTime(hour: hour, minute: minute)
         let choices = makeChoices(answer: answer, level: level, generator: &generator)
         let themes = HeroTheme.allCases
         let hero = themes[Int.random(in: themes.indices, using: &generator)]
@@ -217,9 +245,18 @@ public struct TimeLearningEngine: Sendable {
             distractors.append(candidate)
         }
 
+        // Keeps every choice in the answer's format. In 24-hour exercises the
+        // neighbours stay within ±1 hour, so 4:30 and 16:30 never meet.
+        func time(_ hourOffset: Int, minute: Int) -> ClockTime {
+            if let dayHour = answer.dayHour {
+                return ClockTime(dayHour: dayHour + hourOffset, minute: minute)
+            }
+            return ClockTime(hour: answer.hour + hourOffset, minute: minute)
+        }
+
         // Adjacent hours are the most useful distractors when learning the short hand.
-        appendUnique(ClockTime(hour: answer.hour + 1, minute: answer.minute))
-        appendUnique(ClockTime(hour: answer.hour - 1, minute: answer.minute))
+        appendUnique(time(1, minute: answer.minute))
+        appendUnique(time(-1, minute: answer.minute))
 
         // Nearby allowed minutes exercise the long hand without introducing content
         // beyond the selected level.
@@ -228,8 +265,8 @@ public struct TimeLearningEngine: Sendable {
             let previousMinute = allowedMinutes[
                 (minuteIndex - 1 + allowedMinutes.count) % allowedMinutes.count
             ]
-            appendUnique(ClockTime(hour: answer.hour, minute: nextMinute))
-            appendUnique(ClockTime(hour: answer.hour, minute: previousMinute))
+            appendUnique(time(0, minute: nextMinute))
+            appendUnique(time(0, minute: previousMinute))
         }
 
         Self.shuffle(&distractors, using: &generator)

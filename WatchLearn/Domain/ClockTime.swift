@@ -2,8 +2,12 @@ import Foundation
 
 /// A time on a twelve-hour teaching clock.
 public struct ClockTime: Hashable, Codable, Sendable {
+    /// The hour on the dial, 1...12. Hands, hints and spoken readings use it.
     public let hour: Int
     public let minute: Int
+    /// The hour of the day, 0...23, for exercises written in 24-hour format.
+    /// `nil` for twelve-hour exercises. It only changes how the time is written.
+    public let dayHour: Int?
 
     /// Creates a clock time and safely wraps values around a twelve-hour clock.
     /// For example, `(hour: 12, minute: 60)` becomes `1:00`.
@@ -15,6 +19,24 @@ public struct ClockTime: Hashable, Codable, Sendable {
 
         self.hour = normalizedHour == 0 ? 12 : normalizedHour
         self.minute = wrappedMinutes % 60
+        self.dayHour = nil
+    }
+
+    /// Creates a time written in 24-hour format, wrapping around midnight.
+    /// For example, `(dayHour: 23, minute: 60)` becomes `0:00`.
+    public init(dayHour: Int, minute: Int) {
+        let wrappedMinutes = Self.positiveModulo(dayHour * 60 + minute, 24 * 60)
+        let normalizedDayHour = wrappedMinutes / 60
+        let dialHour = normalizedDayHour % 12
+
+        self.hour = dialHour == 0 ? 12 : dialHour
+        self.minute = wrappedMinutes % 60
+        self.dayHour = normalizedDayHour
+    }
+
+    /// Whether both times put the hands in the same place, whatever the half of the day.
+    public func showsSameDial(as other: ClockTime) -> Bool {
+        hour == other.hour && minute == other.minute
     }
 
     public var nextHour: Int {
@@ -30,7 +52,7 @@ public struct ClockTime: Hashable, Codable, Sendable {
     }
 
     public func digitalText(language: LearningLanguage, includesSuffix: Bool = false) -> String {
-        let time = String(format: "%d:%02d", hour, minute)
+        let time = String(format: "%d:%02d", dayHour ?? hour, minute)
         if language == .german, includesSuffix {
             return "\(time) Uhr"
         }

@@ -88,6 +88,7 @@ struct WatchLearnApp: App {
             language: preferences.language.learningLanguage,
             startingLevel: .fullHour,
             seed: lessonSeed,
+            uses24HourClock: preferences.uses24HourClock,
             progressStore: progressStore,
             journeys: journeys
         ))

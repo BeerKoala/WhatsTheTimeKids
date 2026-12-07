@@ -34,6 +34,16 @@ public struct ClockTime: Hashable, Codable, Sendable {
         self.dayHour = normalizedDayHour
     }
 
+    /// Shortest distance in minutes, around the twelve-hour dial or, for two
+    /// 24-hour times, around the day.
+    public func minutesApart(from other: ClockTime) -> Int {
+        let period = dayHour != nil && other.dayHour != nil ? 24 * 60 : 12 * 60
+        let first = (dayHour ?? hour % 12) * 60 + minute
+        let second = (other.dayHour ?? other.hour % 12) * 60 + other.minute
+        let difference = Self.positiveModulo(first - second, period)
+        return min(difference, period - difference)
+    }
+
     /// Whether both times put the hands in the same place, whatever the half of the day.
     public func showsSameDial(as other: ClockTime) -> Bool {
         hour == other.hour && minute == other.minute

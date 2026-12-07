@@ -106,8 +106,8 @@ final class TimeLearningEngineTests: XCTestCase {
                 let question = engine.currentQuestion
                 XCTAssertEqual(question.level, level)
                 XCTAssertTrue(level.supports(question.time), "Unsupported time at \(level)")
-                XCTAssertEqual(question.choices.count, 3)
-                XCTAssertEqual(Set(question.choices).count, 3)
+                XCTAssertEqual(question.choices.count, 4)
+                XCTAssertEqual(Set(question.choices).count, 4)
                 XCTAssertEqual(question.choices.filter { $0 == question.time }.count, 1)
                 XCTAssertTrue(
                     question.choices.allSatisfy(level.supports),
@@ -621,7 +621,7 @@ final class LearningProgressPersistenceTests: XCTestCase {
                 let dayHour = try XCTUnwrap(question.time.dayHour)
                 XCTAssertTrue((0...23).contains(dayHour))
                 seenHours.insert(dayHour)
-                XCTAssertEqual(question.choices.count, 3)
+                XCTAssertEqual(question.choices.count, 4)
                 XCTAssertTrue(question.choices.allSatisfy { $0.dayHour != nil && level.supports($0) })
                 for first in question.choices {
                     for second in question.choices where first != second {
@@ -669,5 +669,30 @@ final class LearningProgressPersistenceTests: XCTestCase {
         XCTAssertEqual(twentyFourHour.readAloudText(language: .german), "16:30 Uhr")
         XCTAssertEqual(twentyFourHour.readAloudText(language: .english), "16:30")
         XCTAssertEqual(twentyFourHour.readAloudText(language: .russian), "16:30")
+    }
+
+    func testFourChoicesStayWithinSixHoursAndUseTheLevelMinutes() throws {
+        for uses24HourClock in [false, true] {
+            for level in TimeLearningLevel.allCases {
+                for seed in UInt64(0)..<30 {
+                    var engine = TimeLearningEngine(startingLevel: level, seed: seed,
+                                                    masteryThreshold: 1_000, uses24HourClock: uses24HourClock)
+                    for _ in 0..<10 {
+                        let question = engine.currentQuestion
+                        XCTAssertEqual(Set(question.choices).count, 4)
+                        XCTAssertEqual(question.choices.filter { $0 == question.time }.count, 1)
+                        XCTAssertTrue(question.choices.allSatisfy(level.supports))
+                        XCTAssertTrue(question.choices.allSatisfy { ($0.dayHour == nil) == !uses24HourClock })
+                        XCTAssertTrue(question.choices.allSatisfy { question.time.minutesApart(from: $0) <= 6 * 60 },
+                                      "\(question.choices) strays more than six hours from \(question.time)")
+                        _ = try XCTUnwrap(engine.submit(answer: question.time))
+                        XCTAssertTrue(engine.moveToNextQuestion())
+                    }
+                }
+            }
+        }
+        XCTAssertEqual(ClockTime(dayHour: 23, minute: 30).minutesApart(from: ClockTime(dayHour: 0, minute: 30)), 60)
+        XCTAssertEqual(ClockTime(dayHour: 4, minute: 30).minutesApart(from: ClockTime(dayHour: 16, minute: 30)), 720)
+        XCTAssertEqual(ClockTime(hour: 12, minute: 0).minutesApart(from: ClockTime(hour: 1, minute: 0)), 60)
     }
 }

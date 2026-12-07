@@ -259,7 +259,9 @@ public struct LearningView: View {
     }
 
     private func answerGrid(question: TimeQuestion, palette: HeroPalette) -> some View {
-        let columnCount = dynamicTypeSize.isAccessibilitySize
+        // Four answers form a 2 × 2 grid on phones so every button stays large
+        // enough for small fingers; iPads keep them in one row.
+        let columnCount = dynamicTypeSize.isAccessibilitySize || horizontalSizeClass != .regular
             ? min(2, question.choices.count)
             : question.choices.count
 

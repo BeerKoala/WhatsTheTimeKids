@@ -25,7 +25,7 @@ final class JourneyStageSelectionUITests: XCTestCase {
             button.tap()
             XCTAssertTrue(app.buttons["voice-coach-button"].waitForExistence(timeout: 3))
             let choices = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "answer-choice-"))
-            XCTAssertEqual(choices.count, 3)
+            XCTAssertEqual(choices.count, 4)
             // Check the actual clock, not every distractor: the half-hour stage
             // deliberately offers a whole-hour wrong answer as well.
             let description = stage == 1 ? "The long hand points to 6." : "The long hand points to 12."

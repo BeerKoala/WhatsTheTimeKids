@@ -231,6 +231,9 @@ public struct TimeLearningEngine: Sendable {
         )
     }
 
+    /// Four answers: the correct one, two look-alikes (a neighbouring hour or a
+    /// neighbouring minute mark) and one time drawn at random within six hours of
+    /// the answer. All four use only the level's minutes.
     private static func makeChoices(
         answer: ClockTime,
         level: TimeLearningLevel,
@@ -238,15 +241,14 @@ public struct TimeLearningEngine: Sendable {
     ) -> [ClockTime] {
         let allowedMinutes = level.allowedMinutes
         let minuteIndex = allowedMinutes.firstIndex(of: answer.minute) ?? 0
-        var distractors: [ClockTime] = []
+        var lookAlikes: [ClockTime] = []
 
         func appendUnique(_ candidate: ClockTime) {
-            guard candidate != answer, !distractors.contains(candidate) else { return }
-            distractors.append(candidate)
+            guard candidate != answer, !lookAlikes.contains(candidate) else { return }
+            lookAlikes.append(candidate)
         }
 
-        // Keeps every choice in the answer's format. In 24-hour exercises the
-        // neighbours stay within ±1 hour, so 4:30 and 16:30 never meet.
+        // Keeps every choice in the answer's format.
         func time(_ hourOffset: Int, minute: Int) -> ClockTime {
             if let dayHour = answer.dayHour {
                 return ClockTime(dayHour: dayHour + hourOffset, minute: minute)
@@ -269,8 +271,21 @@ public struct TimeLearningEngine: Sendable {
             appendUnique(time(0, minute: previousMinute))
         }
 
-        Self.shuffle(&distractors, using: &generator)
-        var choices = [answer] + Array(distractors.prefix(2))
+        Self.shuffle(&lookAlikes, using: &generator)
+        var choices = [answer] + Array(lookAlikes.prefix(2))
+
+        // The fourth answer is not shaped after the correct one: any other time the
+        // level allows, at most six hours earlier or later. In 24-hour exercises
+        // this also keeps 4:30 and 16:30 (twelve hours apart) out of one question.
+        let randomPool = (-6...6).flatMap { hourOffset in
+            allowedMinutes.map { minute in time(hourOffset, minute: minute) }
+        }.filter { candidate in
+            !choices.contains(candidate) && answer.minutesApart(from: candidate) <= 6 * 60
+        }
+        if let randomChoice = randomPool.randomElement(using: &generator) {
+            choices.append(randomChoice)
+        }
+
         Self.shuffle(&choices, using: &generator)
         return choices
     }

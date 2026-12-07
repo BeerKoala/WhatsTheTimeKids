@@ -20,7 +20,8 @@ struct RootView: View {
     var body: some View {
         lifecycleAwareTabs
         .task {
-            if preferences.cloudVoiceMode == .managedAccount,
+            // Without AI features nothing may start Firebase or the Apple account.
+            if AppFeatures.isAIEnabled, preferences.cloudVoiceMode == .managedAccount,
                preferences.agreementAcceptance?.accountID != ParentAccount.shared.accountID {
                 preferences.clearAgreement()
             }
@@ -56,7 +57,7 @@ struct RootView: View {
             voiceCoach.onSpokenAutoAdvanceCancelled = {
                 learningViewModel.cancelSpokenAutoAdvance()
             }
-            if let saved = try? await generatedHeroImageStore.loadSelectedBackground() {
+            if AppFeatures.isAIEnabled, let saved = try? await generatedHeroImageStore.loadSelectedBackground() {
                 selectedHeroBackgroundData = saved.imageData
             }
         }
@@ -178,8 +179,11 @@ struct RootView: View {
             NavigationStack {
                 LearningView(
                     viewModel: learningViewModel,
-                    isVoiceAvailable: true,
+                    isVoiceAvailable: AppFeatures.isAIEnabled,
                     isVoiceRequestEnabled: !voiceCoach.isStarting
+                        && !voiceCoach.isStopping
+                        && !voiceCoach.isSessionActive,
+                    isReadAloudEnabled: !voiceCoach.isStarting
                         && !voiceCoach.isStopping
                         && !voiceCoach.isSessionActive,
                     showsNextQuestionControl: false,
@@ -323,12 +327,14 @@ private struct MainTabBar: View {
                 systemImage: "clock.fill",
                 accessibilityIdentifier: "learn-tab"
             )
-            tabButton(
-                index: 1,
-                title: copy(de: "Helden-Labor", en: "Hero Lab", ru: "Лаборатория героев"),
-                systemImage: "sparkles.rectangle.stack.fill",
-                accessibilityIdentifier: "hero-lab-tab"
-            )
+            if AppFeatures.isAIEnabled {
+                tabButton(
+                    index: 1,
+                    title: copy(de: "Helden-Labor", en: "Hero Lab", ru: "Лаборатория героев"),
+                    systemImage: "sparkles.rectangle.stack.fill",
+                    accessibilityIdentifier: "hero-lab-tab"
+                )
+            }
             tabButton(index: 2, title: copy(de: "Lernreise", en: "Journey", ru: "Путь"),
                       systemImage: "map.fill", accessibilityIdentifier: "journey-tab")
         }

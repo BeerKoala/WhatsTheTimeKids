@@ -1,3 +1,5 @@
 // A fresh checkout runs offline. Configure your own backend locally.
 ZEITHELD_SERVICE_URL =
+// Online AI features (voice Time Hero, Hero Lab, Sign in with Apple). YES to enable.
+WATCHLEARN_AI_FEATURES = NO
 #include? "../Secrets.xcconfig"

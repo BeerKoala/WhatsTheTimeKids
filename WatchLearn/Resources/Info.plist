@@ -56,5 +56,7 @@
 	</array>
 	<key>WatchLearnServiceURL</key>
 	<string>$(ZEITHELD_SERVICE_URL)</string>
+	<key>WatchLearnAIFeatures</key>
+	<string>$(WATCHLEARN_AI_FEATURES)</string>
 </dict>
 </plist>

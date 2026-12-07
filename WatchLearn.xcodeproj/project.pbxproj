@@ -77,9 +77,11 @@
 		C2641FD6B437BF86CFB6A95A /* HeroLabViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9A3E7170132398D4FBAAB5A /* HeroLabViewModel.swift */; };
 		C287B8F4394B9DE3B1DE0589 /* HeroOpenAIServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CE1996DF5FF5B323264C4CF /* HeroOpenAIServiceTests.swift */; };
 		C45C4A2FBDAF89B89C947127 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EFAE3A448846AB618E70A03 /* RootView.swift */; };
+		447FDD45795767D0E61AEA23 /* AppFeatures.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A1F7F234F6446AC67BD25F6 /* AppFeatures.swift */; };
 		C98CE92B20075D36C8445FDF /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 57B2EF258BD72B86A15C90E8 /* Assets.xcassets */; };
 		CEB7F2B7C9BE800AFBEE8B26 /* ClockTime.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BD52DD3CBE42E357478D8F1 /* ClockTime.swift */; };
 		CEDB867A3186F5BA8005BD50 /* HeroDescriptionRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B83F1FEF88BE3D2E84985D3 /* HeroDescriptionRecorder.swift */; };
+		882A5BB3A88C01822438F85E /* ClockTimeSpeaker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FE5BAC2BD118FE0CDA6944A /* ClockTimeSpeaker.swift */; };
 		D0D278E47CD5149522BFD4DA /* WebRTC in Frameworks */ = {isa = PBXBuildFile; productRef = A83DF2E3630CFD96DB8B0EBF /* WebRTC */; };
 		D380F50E8A6B12BE62F720AB /* ManagedLiveIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF9F0F59391EE7181A7EFFDF /* ManagedLiveIntegrationTests.swift */; };
 		E3827BC2259BCC80286DA01E /* ParentAgreementTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 277D97CD2A27A91EF8CA054B /* ParentAgreementTests.swift */; };
@@ -159,6 +161,7 @@
 		75E8B20D5338EBAC1FE366E3 /* HeroCloudUsageBudgetTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeroCloudUsageBudgetTests.swift; sourceTree = "<group>"; };
 		7B2C73002DEF6FFD2B55C19C /* ParentAccount.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParentAccount.swift; sourceTree = "<group>"; };
 		7B83F1FEF88BE3D2E84985D3 /* HeroDescriptionRecorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeroDescriptionRecorder.swift; sourceTree = "<group>"; };
+		9FE5BAC2BD118FE0CDA6944A /* ClockTimeSpeaker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClockTimeSpeaker.swift; sourceTree = "<group>"; };
 		83C510BC34997CDD394173B5 /* WatchLearn.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WatchLearn.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		856295118374C83BE06310D9 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		49345B209B441FE16027C85B /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/InfoPlist.strings; sourceTree = "<group>"; };
@@ -171,6 +174,7 @@
 		8E41BD9E70F04DAE7BC0CA81 /* HeroTemporaryAudioCleanupTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeroTemporaryAudioCleanupTests.swift; sourceTree = "<group>"; };
 		8E87F6BC87175E9D2B0DE4A2 /* LiveConnectionRecoveryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveConnectionRecoveryTests.swift; sourceTree = "<group>"; };
 		8EFAE3A448846AB618E70A03 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		7A1F7F234F6446AC67BD25F6 /* AppFeatures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppFeatures.swift; sourceTree = "<group>"; };
 		916E69658642410ABF3289C8 /* LearningLanguage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearningLanguage.swift; sourceTree = "<group>"; };
 		938EB499FE270CFD2B38AA18 /* KeychainSecureStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainSecureStore.swift; sourceTree = "<group>"; };
 		992BB3D4B559797360A7028E /* WatchLearnComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchLearnComponents.swift; sourceTree = "<group>"; };
@@ -388,6 +392,7 @@
 		A560FC04E03A0BF6C10BE853 /* Audio */ = {
 			isa = PBXGroup;
 			children = (
+				9FE5BAC2BD118FE0CDA6944A /* ClockTimeSpeaker.swift */,
 				7B83F1FEF88BE3D2E84985D3 /* HeroDescriptionRecorder.swift */,
 				43853B180B3A4F1E0A96C5C6 /* OpenAITranscriptionService.swift */,
 				BB599291D950D107E8AAFAF3 /* RealtimeAudioEngine.swift */,
@@ -496,6 +501,7 @@
 		FBD027D02FF337DFD9E378D9 /* App */ = {
 			isa = PBXGroup;
 			children = (
+				7A1F7F234F6446AC67BD25F6 /* AppFeatures.swift */,
 				45E3E74D30363E435907E7F9 /* HeroGenerationUITestFixture.swift */,
 				8EFAE3A448846AB618E70A03 /* RootView.swift */,
 				67D2BC2DB9418E4521EAED80 /* WatchLearnApp.swift */,
@@ -680,6 +686,7 @@
 				1FFB6951DFD32FAF7EECA7DF /* HeroColoringPageService.swift in Sources */,
 				4856BB1140FD351A07140C67 /* HeroCredential.swift in Sources */,
 				CEDB867A3186F5BA8005BD50 /* HeroDescriptionRecorder.swift in Sources */,
+				882A5BB3A88C01822438F85E /* ClockTimeSpeaker.swift in Sources */,
 				00CC8D1C2D7603F8EA509F0A /* HeroDesign.swift in Sources */,
 				FF2137B4AD36006D700F08D6 /* HeroGenerationUITestFixture.swift in Sources */,
 				483CF3E496254C02569F4578 /* HeroImageViewer.swift in Sources */,
@@ -718,6 +725,7 @@
 				F15442039C9347697E7FD798 /* RealtimeTokenProvider.swift in Sources */,
 				6B0D15586CC8821F089E7B81 /* RealtimeWebSocketTransport.swift in Sources */,
 				C45C4A2FBDAF89B89C947127 /* RootView.swift in Sources */,
+				447FDD45795767D0E61AEA23 /* AppFeatures.swift in Sources */,
 				106698B216CF21F9BB550209 /* SecureStore.swift in Sources */,
 				47DBEDC9E774B89A610CA384 /* SpokenClockAnswerParser.swift in Sources */,
 				60C24527CEB753E6DEF9F65C /* TimeLearningEngine.swift in Sources */,

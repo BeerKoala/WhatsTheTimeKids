@@ -658,4 +658,16 @@ final class LearningProgressPersistenceTests: XCTestCase {
         XCTAssertEqual(model.evaluation?.isCorrect, true)
         XCTAssertEqual(model.selectedAnswer, target)
     }
+
+    func testReadAloudTextFollowsWhatTheAnswerButtonShows() {
+        let twelveHour = ClockTime(hour: 4, minute: 30)
+        XCTAssertEqual(twelveHour.readAloudText(language: .german), "Halb fünf")
+        XCTAssertEqual(twelveHour.readAloudText(language: .english), "half past four")
+        XCTAssertEqual(twelveHour.readAloudText(language: .russian), "половина пятого")
+
+        let twentyFourHour = ClockTime(dayHour: 16, minute: 30)
+        XCTAssertEqual(twentyFourHour.readAloudText(language: .german), "16:30 Uhr")
+        XCTAssertEqual(twentyFourHour.readAloudText(language: .english), "16:30")
+        XCTAssertEqual(twentyFourHour.readAloudText(language: .russian), "16:30")
+    }
 }

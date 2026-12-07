@@ -56,6 +56,11 @@ your own Apple signing team and bundle identifier.
 
 ## Configure your own online service
 
+The online AI features — talking to the Time Hero, the Hero Lab and Sign in
+with Apple — are **off by default**, and the app is then a plain offline clock
+trainer. Turn them on with `WATCHLEARN_AI_FEATURES = YES` in
+`Config/App.xcconfig` or in your ignored `Secrets.xcconfig`.
+
 The reusable OpenAI key belongs in the backend's secret manager, never in the
 app or repository. The iOS client receives a bounded session connection, while
 continuous audio travels directly between the device and OpenAI.

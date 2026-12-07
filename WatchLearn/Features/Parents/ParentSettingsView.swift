@@ -43,12 +43,15 @@ struct ParentSettingsView: View {
                         }
                     }
                 }
-                ParentAccountSection(preferences: preferences,
-                    onSignIn: beginSignIn,
-                    onReviewAgreement: { activeSheet = .agreement },
-                    onDeleteAccount: { activeSheet = .accountDeletion })
-                onlineAccessSection
-                privateKeySection
+                // Sign in with Apple, online access and API keys exist only with AI features.
+                if AppFeatures.isAIEnabled {
+                    ParentAccountSection(preferences: preferences,
+                        onSignIn: beginSignIn,
+                        onReviewAgreement: { activeSheet = .agreement },
+                        onDeleteAccount: { activeSheet = .accountDeletion })
+                    onlineAccessSection
+                    privateKeySection
+                }
                 Section(copy(de: "Sprache", en: "Language", ru: "Язык")) {
                     Toggle(copy(de: "Gerätesprache verwenden", en: "Use device language", ru: "Язык устройства"), isOn: $preferences.followsDeviceLanguage)
                         .accessibilityIdentifier("device-language-toggle")
@@ -84,144 +87,147 @@ struct ParentSettingsView: View {
                                 ru: "В заданиях время от 1:00 до 12:59, например 4:30."))
                 }
 
-                Section {
-                    LabeledContent(copy(de: "Mit deinem Zeithelden sprechen", en: "Talk to your Time Hero", ru: "Поговорить с Героем времени"),
-                        value: preferences.hasCloudVoiceConsent ? copy(de: "Erlaubt", en: "Allowed", ru: "Разрешено") : copy(de: "Aus", en: "Off", ru: "Выкл."))
-                    .accessibilityElement(children: .ignore)
-                    .accessibilityLabel(copy(de: "Mit deinem Zeithelden sprechen", en: "Talk to your Time Hero", ru: "Поговорить с Героем времени"))
-                    .accessibilityValue(preferences.hasCloudVoiceConsent ? copy(de: "Erlaubt", en: "Allowed", ru: "Разрешено") : copy(de: "Aus", en: "Off", ru: "Выкл."))
-                    .accessibilityIdentifier("voice-online-toggle")
-                    LabeledContent(copy(de: "Helden gestalten", en: "Create heroes", ru: "Создавать героев"),
-                        value: preferences.hasHeroGenerationConsent ? copy(de: "Erlaubt", en: "Allowed", ru: "Разрешено") : copy(de: "Aus", en: "Off", ru: "Выкл."))
-                    .accessibilityElement(children: .ignore)
-                    .accessibilityLabel(copy(de: "Helden gestalten", en: "Create heroes", ru: "Создавать героев"))
-                    .accessibilityValue(preferences.hasHeroGenerationConsent ? copy(de: "Erlaubt", en: "Allowed", ru: "Разрешено") : copy(de: "Aus", en: "Off", ru: "Выкл."))
-                    .accessibilityIdentifier("hero-online-toggle")
-                    Button(copy(de: "Datenschutz und Berechtigungen", en: "Privacy and permissions", ru: "Конфиденциальность и разрешения")) { activeSheet = .agreement }
-                        .accessibilityIdentifier("privacy-permissions-button")
-                    if let receipt = preferences.agreementAcceptance {
-                        Text(copy(de: "Bestätigte Version: ", en: "Confirmed version: ", ru: "Подтверждённая версия: ") + receipt.document.version)
+                // Voice, Hero Lab and account settings exist only with AI features.
+                if AppFeatures.isAIEnabled {
+                    Section {
+                        LabeledContent(copy(de: "Mit deinem Zeithelden sprechen", en: "Talk to your Time Hero", ru: "Поговорить с Героем времени"),
+                            value: preferences.hasCloudVoiceConsent ? copy(de: "Erlaubt", en: "Allowed", ru: "Разрешено") : copy(de: "Aus", en: "Off", ru: "Выкл."))
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel(copy(de: "Mit deinem Zeithelden sprechen", en: "Talk to your Time Hero", ru: "Поговорить с Героем времени"))
+                        .accessibilityValue(preferences.hasCloudVoiceConsent ? copy(de: "Erlaubt", en: "Allowed", ru: "Разрешено") : copy(de: "Aus", en: "Off", ru: "Выкл."))
+                        .accessibilityIdentifier("voice-online-toggle")
+                        LabeledContent(copy(de: "Helden gestalten", en: "Create heroes", ru: "Создавать героев"),
+                            value: preferences.hasHeroGenerationConsent ? copy(de: "Erlaubt", en: "Allowed", ru: "Разрешено") : copy(de: "Aus", en: "Off", ru: "Выкл."))
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel(copy(de: "Helden gestalten", en: "Create heroes", ru: "Создавать героев"))
+                        .accessibilityValue(preferences.hasHeroGenerationConsent ? copy(de: "Erlaubt", en: "Allowed", ru: "Разрешено") : copy(de: "Aus", en: "Off", ru: "Выкл."))
+                        .accessibilityIdentifier("hero-online-toggle")
+                        Button(copy(de: "Datenschutz und Berechtigungen", en: "Privacy and permissions", ru: "Конфиденциальность и разрешения")) { activeSheet = .agreement }
+                            .accessibilityIdentifier("privacy-permissions-button")
+                        if let receipt = preferences.agreementAcceptance {
+                            Text(copy(de: "Bestätigte Version: ", en: "Confirmed version: ", ru: "Подтверждённая версия: ") + receipt.document.version)
+                                .font(.footnote)
+                            Text(receipt.serverAcceptedAt.map { Date(timeIntervalSince1970: $0 / 1000) } ?? receipt.acceptedAt,
+                                 format: .dateTime.day().month().year().hour().minute()).font(.footnote)
+                        }
+                        if preferences.hasCurrentAgreement || ParentAccount.shared.signedIn {
+                            Button(copy(de: "Online-Berechtigungen widerrufen", en: "Withdraw online permissions", ru: "Отозвать онлайн-разрешения"), role: .destructive) {
+                                withdrawAgreement()
+                            }
+                            .disabled(withdrawingAgreement)
+                            .accessibilityIdentifier("withdraw-agreement")
+                        }
+                        if withdrawingAgreement { ProgressView() }
+                        if let withdrawalMessage { Text(withdrawalMessage).font(.footnote).accessibilityIdentifier("withdrawal-status") }
+                        if preferences.hasAnyOnlineFeatureEnabled {
+                            let status = onlineSetupStatus
+                            Label(
+                                status.message,
+                                systemImage: status.symbol
+                            )
+                            .foregroundStyle(status.color)
+                        }
+                    } header: {
+                        Text(copy(de: "Online-Berechtigungen", en: "Online permissions", ru: "Онлайн-разрешения"))
+                    } footer: {
+                        Text(copy(
+                            de: "Online derzeit nur für Erwachsene mit erfundenen Testinhalten. Audio und Ideen werden von OpenAI verarbeitet. Offline-Uhrentraining bleibt ohne Einwilligung nutzbar.",
+                            en: "Online features currently allow adults using fictional test content only. OpenAI processes audio and ideas. Offline clock practice remains available without consent.", ru: "Сейчас онлайн-функции доступны только взрослым с вымышленным тестовым контентом. OpenAI обрабатывает звук и идеи. Офлайн-тренировка с часами доступна без согласия."
+                        ))
+                    }
+
+                    Section {
+                        Label("GPT-Live 1", systemImage: "waveform")
+                        Text(copy(de: "Einmal starten und auf Deutsch oder Englisch sprechen. Dein Zeitheld hört auch beim Sprechen zu. Du kannst ihn jederzeit unterbrechen.", en: "Start once and speak in German or English. Your Time Hero listens while speaking. You can interrupt at any time.", ru: "Запустите один раз и говорите по-русски. Герой времени слушает, даже когда говорит сам. Его можно перебить в любой момент."))
                             .font(.footnote)
-                        Text(receipt.serverAcceptedAt.map { Date(timeIntervalSince1970: $0 / 1000) } ?? receipt.acceptedAt,
-                             format: .dateTime.day().month().year().hour().minute()).font(.footnote)
-                    }
-                    if preferences.hasCurrentAgreement || ParentAccount.shared.signedIn {
-                        Button(copy(de: "Online-Berechtigungen widerrufen", en: "Withdraw online permissions", ru: "Отозвать онлайн-разрешения"), role: .destructive) {
-                            withdrawAgreement()
-                        }
-                        .disabled(withdrawingAgreement)
-                        .accessibilityIdentifier("withdraw-agreement")
-                    }
-                    if withdrawingAgreement { ProgressView() }
-                    if let withdrawalMessage { Text(withdrawalMessage).font(.footnote).accessibilityIdentifier("withdrawal-status") }
-                    if preferences.hasAnyOnlineFeatureEnabled {
-                        let status = onlineSetupStatus
-                        Label(
-                            status.message,
-                            systemImage: status.symbol
-                        )
-                        .foregroundStyle(status.color)
-                    }
-                } header: {
-                    Text(copy(de: "Online-Berechtigungen", en: "Online permissions", ru: "Онлайн-разрешения"))
-                } footer: {
-                    Text(copy(
-                        de: "Online derzeit nur für Erwachsene mit erfundenen Testinhalten. Audio und Ideen werden von OpenAI verarbeitet. Offline-Uhrentraining bleibt ohne Einwilligung nutzbar.",
-                        en: "Online features currently allow adults using fictional test content only. OpenAI processes audio and ideas. Offline clock practice remains available without consent.", ru: "Сейчас онлайн-функции доступны только взрослым с вымышленным тестовым контентом. OpenAI обрабатывает звук и идеи. Офлайн-тренировка с часами доступна без согласия."
-                    ))
-                }
-
-                Section {
-                    Label("GPT-Live 1", systemImage: "waveform")
-                    Text(copy(de: "Einmal starten und auf Deutsch oder Englisch sprechen. Dein Zeitheld hört auch beim Sprechen zu. Du kannst ihn jederzeit unterbrechen.", en: "Start once and speak in German or English. Your Time Hero listens while speaking. You can interrupt at any time.", ru: "Запустите один раз и говорите по-русски. Герой времени слушает, даже когда говорит сам. Его можно перебить в любой момент."))
-                        .font(.footnote)
-                    Button {
-                        connectionCheckRequest = UUID()
-                    } label: {
-                        HStack {
-                            Label(copy(de: "Verbindung prüfen", en: "Check connection", ru: "Проверить соединение"),
-                                  systemImage: "network")
-                            if preferences.connectionCheck == .checking { ProgressView() }
-                        }
-                    }
-                    .disabled(!preferences.canCheckVoiceConnection || preferences.connectionCheck == .checking)
-                    .accessibilityIdentifier("live-connection-check")
-
-                    switch preferences.connectionCheck {
-                    case .connected:
-                        Label(preferences.cloudVoiceMode == .managedAccount
-                              ? copy(de: "Kontozugang geprüft. Live-Verbindung und Audio werden beim Start geprüft.", en: "Account access checked. Live connection and audio are checked when you start.", ru: "Доступ к аккаунту проверен. Живое соединение и звук проверяются при запуске.")
-                              : copy(de: "Live-Verbindung geprüft. Audio beim Gesprächsstart prüfen.", en: "Live connection checked. Check audio when starting the conversation.", ru: "Живое соединение проверено. Звук проверяется в начале разговора."),
-                              systemImage: "checkmark.circle.fill")
-                            .foregroundStyle(.green)
-                            .accessibilityIdentifier("live-connection-success")
-                    case let .failed(failure):
-                        Text(failure.localizedMessage(language: preferences.language))
-                            .foregroundStyle(.orange)
-                            .accessibilityIdentifier("live-connection-error")
-                    case .checking:
-                        Text(copy(de: "Dein Zeitheld wird verbunden …", en: "Connecting to your Time Hero…", ru: "Подключаемся к Герою времени…"))
-                    case .idle:
-                        Text(copy(de: "Mit Apple anmelden oder einen eigenen API-Key hinzufügen. Danach die Sprachfunktion unter Datenschutz und Berechtigungen erlauben und die Verbindung prüfen.",
-                                  en: "Sign in with Apple or add your own API key. Then allow voice under Privacy and permissions and check the connection.", ru: "Войдите через Apple или добавьте свой API-ключ. Затем разрешите голос в разделе «Конфиденциальность и разрешения» и проверьте соединение."))
-                    }
-                } header: {
-                    Text(copy(de: "Bereit zum Sprechen", en: "Ready to talk", ru: "Готово к разговору"))
-                } footer: {
-                    Text(copy(de: "Dieser Test prüft den Zugang, ohne das Mikrofon einzuschalten. Mit Elternkonto verbraucht er keine Testminuten. Danach: Fertig → Sprich mit deinem Zeithelden. Das Mikrofon beim ersten Start erlauben. Mit dem roten Stopp-Knopf beendest du das Gespräch.",
-                              en: "This checks access without turning on the microphone. With a parent account it does not use trial minutes. Then: Done → Talk to your Time Hero. Allow microphone access the first time. The red stop button ends the conversation.", ru: "Проверка доступа проходит без включения микрофона. С родительским аккаунтом пробные минуты не расходуются. Затем: «Готово» → «Поговорить с Героем времени». В первый раз разрешите доступ к микрофону. Красная кнопка «Стоп» завершает разговор."))
-                }
-
-                Section {
-                    if preferences.connectionHistory.entries.isEmpty {
-                        Text(copy(de: "Noch keine Verbindungsberichte.", en: "No connection reports yet.", ru: "Отчётов о соединении пока нет."))
-                            .foregroundStyle(.secondary)
-                    } else {
-                        ShareLink(item: preferences.connectionHistory.report) {
-                            Label(copy(de: "Verbindungsbericht teilen", en: "Share connection report", ru: "Поделиться отчётом о соединении"), systemImage: "square.and.arrow.up")
-                        }
-                        .accessibilityIdentifier("share-connection-report")
-                        DisclosureGroup(copy(de: "Letzte Versuche", en: "Recent attempts", ru: "Последние попытки")) {
-                            ForEach(preferences.connectionHistory.entries) { entry in
-                                Text(entry.supportLine)
-                                    .font(.caption.monospaced())
-                                    .textSelection(.enabled)
+                        Button {
+                            connectionCheckRequest = UUID()
+                        } label: {
+                            HStack {
+                                Label(copy(de: "Verbindung prüfen", en: "Check connection", ru: "Проверить соединение"),
+                                      systemImage: "network")
+                                if preferences.connectionCheck == .checking { ProgressView() }
                             }
                         }
-                        Button(copy(de: "Berichte löschen", en: "Clear reports", ru: "Очистить отчёты"), role: .destructive) {
-                            preferences.connectionHistory.clear()
-                        }
-                        .accessibilityIdentifier("clear-connection-reports")
-                    }
-                } header: {
-                    Text(copy(de: "Verbindungsberichte", en: "Connection reports", ru: "Отчёты о соединении"))
-                } footer: {
-                    Text(copy(de: "Die letzten 40 Einträge bleiben bis zu 7 Tage auf diesem Gerät, auch nach einem Neustart. Gespeichert werden Zeitpunkt, App-Version, Verbindungsart und Fehlercodes. Keine Stimmen, Gesprächsinhalte oder Zugangsdaten. Teilen erfolgt nur durch dich.", en: "The latest 40 entries stay on this device for up to 7 days, including after a restart. They contain time, app version, connection type and error codes. No voices, conversation content or credentials. You choose whether to share them.", ru: "Последние 40 записей хранятся на этом устройстве до 7 дней, в том числе после перезапуска. В них есть время, версия приложения, тип соединения и коды ошибок. Никаких голосов, содержания разговоров или учётных данных. Делиться ими или нет — решаете вы."))
-                }
+                        .disabled(!preferences.canCheckVoiceConnection || preferences.connectionCheck == .checking)
+                        .accessibilityIdentifier("live-connection-check")
 
-                if preferences.cloudVoiceMode == .managedBroker {
+                        switch preferences.connectionCheck {
+                        case .connected:
+                            Label(preferences.cloudVoiceMode == .managedAccount
+                                  ? copy(de: "Kontozugang geprüft. Live-Verbindung und Audio werden beim Start geprüft.", en: "Account access checked. Live connection and audio are checked when you start.", ru: "Доступ к аккаунту проверен. Живое соединение и звук проверяются при запуске.")
+                                  : copy(de: "Live-Verbindung geprüft. Audio beim Gesprächsstart prüfen.", en: "Live connection checked. Check audio when starting the conversation.", ru: "Живое соединение проверено. Звук проверяется в начале разговора."),
+                                  systemImage: "checkmark.circle.fill")
+                                .foregroundStyle(.green)
+                                .accessibilityIdentifier("live-connection-success")
+                        case let .failed(failure):
+                            Text(failure.localizedMessage(language: preferences.language))
+                                .foregroundStyle(.orange)
+                                .accessibilityIdentifier("live-connection-error")
+                        case .checking:
+                            Text(copy(de: "Dein Zeitheld wird verbunden …", en: "Connecting to your Time Hero…", ru: "Подключаемся к Герою времени…"))
+                        case .idle:
+                            Text(copy(de: "Mit Apple anmelden oder einen eigenen API-Key hinzufügen. Danach die Sprachfunktion unter Datenschutz und Berechtigungen erlauben und die Verbindung prüfen.",
+                                      en: "Sign in with Apple or add your own API key. Then allow voice under Privacy and permissions and check the connection.", ru: "Войдите через Apple или добавьте свой API-ключ. Затем разрешите голос в разделе «Конфиденциальность и разрешения» и проверьте соединение."))
+                        }
+                    } header: {
+                        Text(copy(de: "Bereit zum Sprechen", en: "Ready to talk", ru: "Готово к разговору"))
+                    } footer: {
+                        Text(copy(de: "Dieser Test prüft den Zugang, ohne das Mikrofon einzuschalten. Mit Elternkonto verbraucht er keine Testminuten. Danach: Fertig → Sprich mit deinem Zeithelden. Das Mikrofon beim ersten Start erlauben. Mit dem roten Stopp-Knopf beendest du das Gespräch.",
+                                  en: "This checks access without turning on the microphone. With a parent account it does not use trial minutes. Then: Done → Talk to your Time Hero. Allow microphone access the first time. The red stop button ends the conversation.", ru: "Проверка доступа проходит без включения микрофона. С родительским аккаунтом пробные минуты не расходуются. Затем: «Готово» → «Поговорить с Героем времени». В первый раз разрешите доступ к микрофону. Красная кнопка «Стоп» завершает разговор."))
+                    }
+
                     Section {
-                        Text(copy(de: "Dein bisheriger Token-Server verwendet die ältere Sprachverbindung. Für diese private Live-Version bitte den eigenen API-Key verwenden.", en: "Your saved token server uses the older voice connection. Use your own API key for this private Live version.", ru: "Ваш сохранённый токен-сервер использует старое голосовое соединение. Для этой закрытой Live-версии используйте свой API-ключ."))
-                        Button(copy(de: "Eigenen API-Key verwenden", en: "Use my API key", ru: "Использовать мой API-ключ")) {
-                            preferences.selectCloudVoiceMode(.parentKey)
+                        if preferences.connectionHistory.entries.isEmpty {
+                            Text(copy(de: "Noch keine Verbindungsberichte.", en: "No connection reports yet.", ru: "Отчётов о соединении пока нет."))
+                                .foregroundStyle(.secondary)
+                        } else {
+                            ShareLink(item: preferences.connectionHistory.report) {
+                                Label(copy(de: "Verbindungsbericht teilen", en: "Share connection report", ru: "Поделиться отчётом о соединении"), systemImage: "square.and.arrow.up")
+                            }
+                            .accessibilityIdentifier("share-connection-report")
+                            DisclosureGroup(copy(de: "Letzte Versuche", en: "Recent attempts", ru: "Последние попытки")) {
+                                ForEach(preferences.connectionHistory.entries) { entry in
+                                    Text(entry.supportLine)
+                                        .font(.caption.monospaced())
+                                        .textSelection(.enabled)
+                                }
+                            }
+                            Button(copy(de: "Berichte löschen", en: "Clear reports", ru: "Очистить отчёты"), role: .destructive) {
+                                preferences.connectionHistory.clear()
+                            }
+                            .accessibilityIdentifier("clear-connection-reports")
+                        }
+                    } header: {
+                        Text(copy(de: "Verbindungsberichte", en: "Connection reports", ru: "Отчёты о соединении"))
+                    } footer: {
+                        Text(copy(de: "Die letzten 40 Einträge bleiben bis zu 7 Tage auf diesem Gerät, auch nach einem Neustart. Gespeichert werden Zeitpunkt, App-Version, Verbindungsart und Fehlercodes. Keine Stimmen, Gesprächsinhalte oder Zugangsdaten. Teilen erfolgt nur durch dich.", en: "The latest 40 entries stay on this device for up to 7 days, including after a restart. They contain time, app version, connection type and error codes. No voices, conversation content or credentials. You choose whether to share them.", ru: "Последние 40 записей хранятся на этом устройстве до 7 дней, в том числе после перезапуска. В них есть время, версия приложения, тип соединения и коды ошибок. Никаких голосов, содержания разговоров или учётных данных. Делиться ими или нет — решаете вы."))
+                    }
+
+                    if preferences.cloudVoiceMode == .managedBroker {
+                        Section {
+                            Text(copy(de: "Dein bisheriger Token-Server verwendet die ältere Sprachverbindung. Für diese private Live-Version bitte den eigenen API-Key verwenden.", en: "Your saved token server uses the older voice connection. Use your own API key for this private Live version.", ru: "Ваш сохранённый токен-сервер использует старое голосовое соединение. Для этой закрытой Live-версии используйте свой API-ключ."))
+                            Button(copy(de: "Eigenen API-Key verwenden", en: "Use my API key", ru: "Использовать мой API-ключ")) {
+                                preferences.selectCloudVoiceMode(.parentKey)
+                            }
                         }
                     }
-                }
 
-                Section {
-                    Button(
-                        copy(de: "Lokale Heldenbilder löschen", en: "Delete local hero pictures", ru: "Удалить локальные картинки героев"),
-                        role: .destructive
-                    ) {
-                        showingDeleteHeroConfirmation = true
+                    Section {
+                        Button(
+                            copy(de: "Lokale Heldenbilder löschen", en: "Delete local hero pictures", ru: "Удалить локальные картинки героев"),
+                            role: .destructive
+                        ) {
+                            showingDeleteHeroConfirmation = true
+                        }
+                    } header: {
+                        Text(copy(de: "Gerätedaten", en: "On-device data", ru: "Данные на устройстве"))
+                    } footer: {
+                        Text(copy(
+                            de: "Erstellte Heldenbilder bleiben auf diesem Gerät, bis sie hier gelöscht werden.",
+                            en: "Generated hero pictures stay on this device until they are deleted here.", ru: "Созданные картинки героев хранятся на этом устройстве, пока вы не удалите их здесь."
+                        ))
                     }
-                } header: {
-                    Text(copy(de: "Gerätedaten", en: "On-device data", ru: "Данные на устройстве"))
-                } footer: {
-                    Text(copy(
-                        de: "Erstellte Heldenbilder bleiben auf diesem Gerät, bis sie hier gelöscht werden.",
-                        en: "Generated hero pictures stay on this device until they are deleted here.", ru: "Созданные картинки героев хранятся на этом устройстве, пока вы не удалите их здесь."
-                    ))
                 }
 
                 Section(copy(de: "Rechtliches & Datenschutz", en: "Legal & privacy", ru: "Правовая информация и конфиденциальность")) {
@@ -231,10 +237,12 @@ struct ParentSettingsView: View {
                     NavigationLink(copy(de: "Datenschutz dieser App", en: "This app's privacy policy", ru: "Политика конфиденциальности приложения")) {
                         AppPrivacyNoticeView(language: preferences.language)
                     }
-                    Link(
-                        copy(de: "OpenAI Datenschutz", en: "OpenAI privacy policy", ru: "Политика конфиденциальности OpenAI"),
-                        destination: URL(string: "https://openai.com/policies/privacy-policy/")!
-                    )
+                    if AppFeatures.isAIEnabled {
+                        Link(
+                            copy(de: "OpenAI Datenschutz", en: "OpenAI privacy policy", ru: "Политика конфиденциальности OpenAI"),
+                            destination: URL(string: "https://openai.com/policies/privacy-policy/")!
+                        )
+                    }
                     Link(
                         copy(de: "Apple Datenschutz", en: "Apple privacy", ru: "Конфиденциальность Apple"),
                         destination: URL(string: "https://www.apple.com/legal/privacy/")!

@@ -6,8 +6,11 @@ public struct LearningView: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @State private var viewModel: LearningViewModel
+    private let speaker = ClockTimeSpeaker.shared
 
     private let isVoiceAvailable: Bool
+    /// Off while the Time Hero conversation owns the microphone and speaker.
+    private let isReadAloudEnabled: Bool
     private let isVoiceRequestEnabled: Bool
     private let showsNextQuestionControl: Bool
     private let customHeroBackgroundData: Data?
@@ -18,6 +21,7 @@ public struct LearningView: View {
         startingLevel: TimeLearningLevel = .fullHour,
         isVoiceAvailable: Bool = false,
         isVoiceRequestEnabled: Bool = true,
+        isReadAloudEnabled: Bool = true,
         showsNextQuestionControl: Bool = true,
         customHeroBackgroundData: Data? = nil,
         onVoiceCoachRequested: (@MainActor (TimeQuestion) -> Void)? = nil
@@ -30,6 +34,7 @@ public struct LearningView: View {
         )
         self.isVoiceAvailable = isVoiceAvailable
         self.isVoiceRequestEnabled = isVoiceRequestEnabled
+        self.isReadAloudEnabled = isReadAloudEnabled
         self.showsNextQuestionControl = showsNextQuestionControl
         self.customHeroBackgroundData = customHeroBackgroundData
         self.onVoiceCoachRequested = onVoiceCoachRequested
@@ -39,6 +44,7 @@ public struct LearningView: View {
         viewModel: LearningViewModel,
         isVoiceAvailable: Bool = false,
         isVoiceRequestEnabled: Bool = true,
+        isReadAloudEnabled: Bool = true,
         showsNextQuestionControl: Bool = true,
         customHeroBackgroundData: Data? = nil,
         onVoiceCoachRequested: (@MainActor (TimeQuestion) -> Void)? = nil
@@ -46,6 +52,7 @@ public struct LearningView: View {
         _viewModel = State(initialValue: viewModel)
         self.isVoiceAvailable = isVoiceAvailable
         self.isVoiceRequestEnabled = isVoiceRequestEnabled
+        self.isReadAloudEnabled = isReadAloudEnabled
         self.showsNextQuestionControl = showsNextQuestionControl
         self.customHeroBackgroundData = customHeroBackgroundData
         self.onVoiceCoachRequested = onVoiceCoachRequested
@@ -83,7 +90,9 @@ public struct LearningView: View {
                         questionCard(question: question, palette: palette)
                             .id("current-clock-scroll-target")
                         answerGrid(question: question, palette: palette)
-                        voiceFallback(question: question, palette: palette)
+                        if AppFeatures.isAIEnabled {
+                            voiceFallback(question: question, palette: palette)
+                        }
 
                         if let evaluation = viewModel.evaluation {
                             feedbackCard(evaluation: evaluation, palette: palette)
@@ -262,33 +271,65 @@ public struct LearningView: View {
             spacing: WatchLearnSpacing.small
         ) {
             ForEach(question.choices, id: \.self) { choice in
-                Button {
-                    viewModel.choose(choice)
-                } label: {
-                    VStack(spacing: 2) {
-                        if viewModel.evaluation != nil {
-                            Image(systemName: icon(for: choice, question: question))
-                        }
-                        Text(choice.digitalText(language: viewModel.language))
-                            .monospacedDigit()
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.75)
-                    }
+                VStack(spacing: 4) {
+                    answerButton(choice: choice, question: question, palette: palette)
+                    readAloudButton(choice: choice, palette: palette)
                 }
-                .buttonStyle(
-                    HeroButtonStyle(
-                        color: color(choice: choice, question: question, palette: palette),
-                        isProminent: isProminent(choice: choice, question: question),
-                        horizontalPadding: 4
-                    )
-                )
-                .disabled(viewModel.evaluation?.isCorrect == true)
-                .accessibilityLabel(
-                    "\(LearningCopy.text(.tapAnswer, language: viewModel.language)): \(choice.spokenText(language: viewModel.language))"
-                )
-                .accessibilityIdentifier("answer-choice-\(choice.hour)-\(choice.minute)")
             }
         }
+        .onChange(of: question.id) { _, _ in speaker.stop() }
+        .onChange(of: isReadAloudEnabled) { _, enabled in
+            if !enabled { speaker.stop() }
+        }
+        .onDisappear { speaker.stop() }
+    }
+
+    private func readAloudButton(choice: ClockTime, palette: HeroPalette) -> some View {
+        let isSpeaking = speaker.speakingTime == choice
+        return Button {
+            speaker.speak(choice, language: viewModel.language)
+        } label: {
+            Image(systemName: isSpeaking ? "speaker.wave.3.fill" : "speaker.wave.2.fill")
+                .font(.title3)
+                .symbolEffect(.variableColor.iterative, isActive: isSpeaking)
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .foregroundStyle(palette.primary)
+        .disabled(!isReadAloudEnabled)
+        .opacity(isReadAloudEnabled ? 1 : 0.35)
+        .accessibilityLabel(LearningCopy.text(.readAloud, language: viewModel.language))
+        .accessibilityValue(choice.digitalText(language: viewModel.language))
+        .accessibilityIdentifier("read-aloud-\(choice.hour)-\(choice.minute)")
+    }
+
+    private func answerButton(choice: ClockTime, question: TimeQuestion, palette: HeroPalette) -> some View {
+        Button {
+            viewModel.choose(choice)
+        } label: {
+            VStack(spacing: 2) {
+                if viewModel.evaluation != nil {
+                    Image(systemName: icon(for: choice, question: question))
+                }
+                Text(choice.digitalText(language: viewModel.language))
+                    .monospacedDigit()
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.75)
+            }
+        }
+        .buttonStyle(
+            HeroButtonStyle(
+                color: color(choice: choice, question: question, palette: palette),
+                isProminent: isProminent(choice: choice, question: question),
+                horizontalPadding: 4
+            )
+        )
+        .disabled(viewModel.evaluation?.isCorrect == true)
+        .accessibilityLabel(
+            "\(LearningCopy.text(.tapAnswer, language: viewModel.language)): \(choice.spokenText(language: viewModel.language))"
+        )
+        .accessibilityIdentifier("answer-choice-\(choice.hour)-\(choice.minute)")
     }
 
     private func feedbackCard(evaluation: AnswerEvaluation, palette: HeroPalette) -> some View {

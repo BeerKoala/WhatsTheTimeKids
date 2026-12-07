@@ -59,6 +59,14 @@ public struct ClockTime: Hashable, Codable, Sendable {
         return time
     }
 
+    /// What the speaker button under an answer says. Twelve-hour answers use the
+    /// everyday reading («halb fünf», «половина пятого»); 24-hour answers are read
+    /// as written, which the voices pronounce as «sechzehn Uhr dreißig».
+    public func readAloudText(language: LearningLanguage) -> String {
+        guard dayHour != nil else { return spokenText(language: language) }
+        return digitalText(language: language, includesSuffix: language == .german)
+    }
+
     /// Child-friendly natural speech used by both VoiceOver and the voice coach.
     public func spokenText(language: LearningLanguage) -> String {
         switch language {

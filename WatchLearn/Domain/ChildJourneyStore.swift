@@ -41,7 +41,7 @@ public final class ChildJourneyStore {
     public var selected: ChildJourney { children.first { $0.id == selectedID } ?? children[0] }
 
     public init(defaults: UserDefaults? = .standard, initialProgress: LearningProgress? = nil,
-                defaultName: String = "ZeitHeld") {
+                defaultName: String = "Zeitheld") {
         self.defaults = defaults
         if let data = defaults?.data(forKey: Self.storageKey),
            let saved = try? JSONDecoder().decode(Snapshot.self, from: data),

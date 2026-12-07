@@ -82,7 +82,7 @@ struct WatchLearnApp: App {
         let journeyDefaults: UserDefaults? = .standard
         #endif
         let journeys = ChildJourneyStore(defaults: journeyDefaults, initialProgress: progressStore?.load(),
-            defaultName: preferences.language == .german ? "Mein ZeitHeld" : "My Time Hero")
+            defaultName: preferences.language == .german ? "Mein Zeitheld" : "My Time Hero")
         _preferences = State(initialValue: preferences)
         _learningViewModel = State(initialValue: LearningViewModel(
             language: preferences.language.learningLanguage,

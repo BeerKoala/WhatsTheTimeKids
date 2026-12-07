@@ -151,8 +151,8 @@ jobs:
             -sdk iphonesimulator \
             -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath "$derived"
-          app="$derived/Build/Products/Release-iphonesimulator/ZeitHeld.app"
+          app="$derived/Build/Products/Release-iphonesimulator/WatchLearn.app"
           codesign --verify --deep --strict "$app"
           test "$(defaults read "$app/Info" CFBundleIdentifier)" = \
             "com.dessdynamics.watchlearn"
-          ./Scripts/verify-release-binary.sh "$app/ZeitHeld"
+          ./Scripts/verify-release-binary.sh "$app/WatchLearn"

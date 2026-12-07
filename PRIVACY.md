@@ -1,4 +1,4 @@
-# ZeitHeld privacy notice — pre-release build
+# WatchLearn privacy notice — pre-release build
 
 Updated: 11 September 2026. This describes build 13 and the managed backend implementation. Deployment verification is recorded separately.
 Public cloud access remains disabled pending the release requirements below.
@@ -16,7 +16,7 @@ Settings include a device-language preference or explicit German/English choice.
 
 Settings can reset the selected child's journey after confirmation; other
 profiles are preserved. Generated hero pictures can be deleted separately.
-Local profile data is not synchronized by ZeitHeld between devices. Device
+Local profile data is not synchronized by WatchLearn between devices. Device
 backup behavior is separate from app synchronization.
 
 The app has no advertising, cross-app tracking, location, Contacts, or camera
@@ -29,7 +29,7 @@ provide the shared or private-relay email address and an account identifier.
 Firebase stores the authentication account and manages its sign-in credentials.
 The app does not receive an Apple password.
 
-The ZeitHeld backend verifies Firebase tokens and Apple sign-in before allowing
+The WatchLearn backend verifies Firebase tokens and Apple sign-in before allowing
 cloud operations. It keeps a keyed hash of the stable Apple account identifier,
 trial seconds, active session reservation and request counters. This associates
 the one-time five-minute voice trial across devices and local child profiles.
@@ -71,7 +71,7 @@ An updated notice version requires a new explicit confirmation.
 
 Talk to your Time Hero is off until the relevant permission is confirmed by an adult. While it is active, microphone
 audio travels over encrypted WebRTC directly between the device and OpenAI's
-GPT-Live service. ZeitHeld's Google Cloud backend authorizes and creates the
+GPT-Live service. WatchLearn's Google Cloud backend authorizes and creates the
 session, limits its duration and closes it; it does not relay continuous audio.
 A short provider connection at shutdown obtains final usage. Mirrored audio on
 that connection is ignored and is not retained by our code.
@@ -144,7 +144,7 @@ Debug and Release Settings offer an own-API-key option for adult testing without
 Apple sign-in. The key is stored in the non-synchronizing iOS Keychain, accessible
 while unlocked, and can be deleted in Settings. That route sends voice over
 encrypted WebSocket and hero requests directly to OpenAI. It does not send the
-key, conversation or hero requests to the ZeitHeld backend. Its permission
+key, conversation or hero requests to the WatchLearn backend. Its permission
 confirmation remains local unless it is linked to a parent account. Provider
 billing is separate from the managed five-minute trial. The cloud data flows
 described above apply to the managed account route.

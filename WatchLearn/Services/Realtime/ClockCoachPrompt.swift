@@ -14,7 +14,7 @@ enum ClockCoachPrompt {
 
         return """
         ROLE
-        You are ZeitHeld, a warm and playful analog-clock coach for a five-year-old.
+        You are Zeitheld (Time Hero in English), a warm and playful analog-clock coach for a five-year-old.
         \(languageRule)
 
         TEACHING STYLE

@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-ZeitHeld is an early open-source prototype. Security fixes are applied to the
+WatchLearn is an early open-source prototype. Security fixes are applied to the
 latest `main` branch. No App Store production release is currently supported.
 
 ## Report a vulnerability privately
@@ -16,7 +16,7 @@ reproduction conditions, and the smallest safe evidence needed to understand
 the problem. Never send a real API key, child data, voice recording, transcript,
 generated child content, or another person's private information.
 
-As a personal project, ZeitHeld cannot promise a fixed response SLA, but good-
+As a personal project, WatchLearn cannot promise a fixed response SLA, but good-
 faith reports will be reviewed as promptly as practical. Please allow time for
 a fix before public disclosure.
 

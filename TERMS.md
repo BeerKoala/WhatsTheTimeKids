@@ -1,4 +1,4 @@
-# ZeitHeld beta terms / Beta-Nutzungsbedingungen
+# WatchLearn beta terms / Beta-Nutzungsbedingungen
 
 Version: 2026-09-11.2 (11 September 2026). Applies to the current private beta access.
 

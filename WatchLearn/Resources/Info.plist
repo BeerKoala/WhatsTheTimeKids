@@ -23,7 +23,7 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>
-	<string>ZeitHeld uses voice-only calls. Its calling library includes camera APIs, but ZeitHeld does not enable or request camera access.</string>
+	<string>WatchLearn uses voice-only calls. Its calling library includes camera APIs, but WatchLearn does not enable or request camera access.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>The microphone lets your child answer the clock coach or describe an original hero. During supervised use, audio is sent to OpenAI only for a visible voice action enabled in Settings.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
@@ -54,7 +54,7 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
-	<key>ZeitHeldServiceURL</key>
+	<key>WatchLearnServiceURL</key>
 	<string>$(ZEITHELD_SERVICE_URL)</string>
 </dict>
 </plist>

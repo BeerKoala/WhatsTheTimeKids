@@ -253,8 +253,8 @@ struct ParentSettingsView: View {
                     Text(copy(de: "Open Source & Hilfe", en: "Open source & help"))
                 } footer: {
                     Text(copy(
-                        de: "ZeitHeld ist ein Open-Source-Experiment. GitHub-Issues sind öffentlich. Dort niemals API-Keys, Namen, Sprachaufnahmen oder andere Daten eines Kindes einfügen. Sicherheitslücken bitte nur über die private Meldung senden.",
-                        en: "Time Hero is an open-source experiment. GitHub issues are public. Never include API keys, names, voice recordings, or other child data. Please use the private report for security vulnerabilities."
+                        de: "WatchLearn ist ein Open-Source-Experiment. GitHub-Issues sind öffentlich. Dort niemals API-Keys, Namen, Sprachaufnahmen oder andere Daten eines Kindes einfügen. Sicherheitslücken bitte nur über die private Meldung senden.",
+                        en: "WatchLearn is an open-source experiment. GitHub issues are public. Never include API keys, names, voice recordings, or other child data. Please use the private report for security vulnerabilities."
                     ))
                 }
                 }
@@ -369,7 +369,7 @@ struct ParentSettingsView: View {
         } header: {
             Text(copy(de: "Gratis testen oder eigenen Key nutzen", en: "Try free or bring your own key"))
         } footer: {
-            Text(copy(de: "ZeitHeld ist ein Open-Source-Experiment. Offline üben bleibt kostenlos und ohne Anmeldung möglich.", en: "Time Hero is an open-source experiment. Offline practice stays free and needs no sign-in."))
+            Text(copy(de: "WatchLearn ist ein Open-Source-Experiment. Offline üben bleibt kostenlos und ohne Anmeldung möglich.", en: "WatchLearn is an open-source experiment. Offline practice stays free and needs no sign-in."))
         }
     }
 

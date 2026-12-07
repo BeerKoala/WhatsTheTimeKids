@@ -92,7 +92,7 @@ enum ManagedAccountError: LocalizedError {
 enum ManagedServiceConfiguration {
     // Public configuration, never an OpenAI credential.
     static var baseURL: URL? {
-        guard let text = Bundle.main.object(forInfoDictionaryKey: "ZeitHeldServiceURL") as? String,
+        guard let text = Bundle.main.object(forInfoDictionaryKey: "WatchLearnServiceURL") as? String,
               let url = URL(string: text), url.scheme == "https", url.host != nil else { return nil }
         return url
     }

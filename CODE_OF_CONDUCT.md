@@ -2,7 +2,7 @@
 
 ## Our pledge
 
-We pledge to make participation in ZeitHeld a harassment-free experience for
+We pledge to make participation in WatchLearn a harassment-free experience for
 everyone, regardless of age, body size, disability, ethnicity, sex
 characteristics, gender identity and expression, level of experience,
 education, socio-economic status, nationality, personal appearance, race,

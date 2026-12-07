@@ -2,11 +2,11 @@
 set -euo pipefail
 
 if [[ $# -ne 1 || ! -f "$1" ]]; then
-  echo "Usage: $0 /path/to/ZeitHeld" >&2
+  echo "Usage: $0 /path/to/WatchLearn" >&2
   exit 2
 fi
 
-strings_output="$(mktemp -t zeitheld-release-strings.XXXXXX)"
+strings_output="$(mktemp -t watchlearn-release-strings.XXXXXX)"
 cleanup() {
   unlink "$strings_output" 2>/dev/null || true
 }

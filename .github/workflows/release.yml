@@ -123,7 +123,7 @@ jobs:
         run: |
           set -euo pipefail
           derived="$RUNNER_TEMP/ReleaseDerivedData"
-          output_dir="$RUNNER_TEMP/zeitheld-release-output"
+          output_dir="$RUNNER_TEMP/watchlearn-release-output"
           test ! -e "$output_dir"
           mkdir "$output_dir"
           xcodebuild build \
@@ -135,15 +135,15 @@ jobs:
             -derivedDataPath "$derived" \
             ARCHS=arm64 \
             ONLY_ACTIVE_ARCH=NO
-          app="$derived/Build/Products/Release-iphonesimulator/ZeitHeld.app"
+          app="$derived/Build/Products/Release-iphonesimulator/WatchLearn.app"
           test -d "$app"
           codesign --verify --deep --strict "$app"
           test "$(defaults read "$app/Info" CFBundleIdentifier)" = \
             "com.dessdynamics.watchlearn"
           signature_details="$(codesign -dv --verbose=4 "$app" 2>&1)"
           grep -Fq 'Signature=adhoc' <<< "$signature_details"
-          ./Scripts/verify-release-binary.sh "$app/ZeitHeld"
-          artifact_name="ZeitHeld-${RELEASE_TAG}-Simulator-arm64.zip"
+          ./Scripts/verify-release-binary.sh "$app/WatchLearn"
+          artifact_name="WatchLearn-${RELEASE_TAG}-Simulator-arm64.zip"
           artifact="$output_dir/$artifact_name"
           ditto -c -k --sequesterRsrc --keepParent "$app" "$artifact"
           (
@@ -156,8 +156,8 @@ jobs:
         with:
           name: simulator-release-${{ github.run_id }}
           path: |
-            ${{ runner.temp }}/zeitheld-release-output/ZeitHeld-${{ inputs.tag }}-Simulator-arm64.zip
-            ${{ runner.temp }}/zeitheld-release-output/ZeitHeld-${{ inputs.tag }}-Simulator-arm64.zip.sha256
+            ${{ runner.temp }}/watchlearn-release-output/WatchLearn-${{ inputs.tag }}-Simulator-arm64.zip
+            ${{ runner.temp }}/watchlearn-release-output/WatchLearn-${{ inputs.tag }}-Simulator-arm64.zip.sha256
           if-no-files-found: error
           retention-days: 7
 
@@ -183,7 +183,7 @@ jobs:
       - name: Verify exact release payload
         run: |
           set -euo pipefail
-          artifact_name="ZeitHeld-${RELEASE_TAG}-Simulator-arm64.zip"
+          artifact_name="WatchLearn-${RELEASE_TAG}-Simulator-arm64.zip"
           mapfile -t payload < <(find dist -type f -print | LC_ALL=C sort)
           test "${#payload[@]}" -eq 2
           test "${payload[0]}" = "dist/$artifact_name"
@@ -197,8 +197,8 @@ jobs:
         uses: actions/attest@f7c74d28b9d84cb8768d0b8ca14a4bac6ef463e6 # v4.2.0
         with:
           subject-path: |
-            dist/ZeitHeld-${{ inputs.tag }}-Simulator-arm64.zip
-            dist/ZeitHeld-${{ inputs.tag }}-Simulator-arm64.zip.sha256
+            dist/WatchLearn-${{ inputs.tag }}-Simulator-arm64.zip
+            dist/WatchLearn-${{ inputs.tag }}-Simulator-arm64.zip.sha256
 
       - name: Create GitHub Release
         env:
@@ -249,7 +249,7 @@ jobs:
           )"
           test "$rebound_sha" = "$GITHUB_SHA"
 
-          artifact_name="ZeitHeld-${RELEASE_TAG}-Simulator-arm64.zip"
+          artifact_name="WatchLearn-${RELEASE_TAG}-Simulator-arm64.zip"
           gh release create "$RELEASE_TAG" \
             "dist/$artifact_name" "dist/${artifact_name}.sha256" \
             --verify-tag \

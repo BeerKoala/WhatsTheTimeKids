@@ -80,9 +80,9 @@ final class ManagedLiveSession: NSObject, VoiceCoachingService, VoiceCoachAudioM
         guard let peer = factory.peerConnection(with: config, constraints: RTCMediaConstraints(mandatoryConstraints: nil, optionalConstraints: nil), delegate: self) else { throw ManagedAccountError.unavailable }
         self.peer = peer
         let source = factory.audioSource(with: RTCMediaConstraints(mandatoryConstraints: nil, optionalConstraints: nil))
-        let track = factory.audioTrack(with: source, trackId: "zeitheld-microphone")
+        let track = factory.audioTrack(with: source, trackId: "watchlearn-microphone")
         track.isEnabled = false; microphone = track
-        peer.add(track, streamIds: ["zeitheld-audio"])
+        peer.add(track, streamIds: ["watchlearn-audio"])
         let dataConfig = RTCDataChannelConfiguration()
         dataConfig.isOrdered = true
         var createdSessionID: String?

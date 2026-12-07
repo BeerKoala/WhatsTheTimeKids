@@ -1,6 +1,6 @@
-# Contributing to ZeitHeld
+# Contributing to WatchLearn
 
-Thank you for helping. ZeitHeld began as a fun project for a child learning to
+Thank you for helping. WatchLearn began as a fun project for a child learning to
 read an analog clock, and welcoming, practical contributions are encouraged.
 
 ## Good contributions

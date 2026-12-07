@@ -61,7 +61,7 @@ final class LiveConnectionHistory {
         persist()
     }
 
-    var report: String { (["Time Hero connection report"] + entries.map(\.supportLine)).joined(separator: "\n") }
+    var report: String { (["WatchLearn connection report"] + entries.map(\.supportLine)).joined(separator: "\n") }
     func clear() { entries = []; defaults.removeObject(forKey: Self.storageKey) }
     private func persist() { defaults.set(try? JSONEncoder().encode(entries), forKey: Self.storageKey) }
 }

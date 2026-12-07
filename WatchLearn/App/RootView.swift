@@ -150,7 +150,7 @@ struct RootView: View {
         }
         .background(learningViewModel.question.heroTheme.palette.background.ignoresSafeArea())
         .tint(.indigo)
-        // ZeitHeld uses a fixed, bright learning palette. Keeping the app in a
+        // WatchLearn uses a fixed, bright learning palette. Keeping the app in a
         // light appearance prevents system controls from silently switching to
         // dark surfaces while the teaching text remains dark blue.
         .preferredColorScheme(.light)

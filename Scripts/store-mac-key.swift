@@ -31,8 +31,8 @@ guard let value = clipboard.string(forType: .string)?.trimmingCharacters(in: .wh
 }
 var item = query
 item[kSecValueData as String] = data
-item[kSecAttrLabel as String] = "ZeitHeld Family OpenAI API key"
+item[kSecAttrLabel as String] = "WatchLearn Family OpenAI API key"
 let status = SecItemAdd(item as CFDictionary, nil)
 guard status == errSecSuccess else { fail("Keychain storage failed (status \(status)).") }
 if clipboard.changeCount == revision { clipboard.clearContents() }
-print("ZeitHeld key saved in Mac Keychain; clipboard cleared. No key was printed.")
+print("WatchLearn key saved in Mac Keychain; clipboard cleared. No key was printed.")

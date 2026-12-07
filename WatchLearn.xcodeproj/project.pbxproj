@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 77;
+	objectVersion = 63;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -159,7 +159,7 @@
 		75E8B20D5338EBAC1FE366E3 /* HeroCloudUsageBudgetTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeroCloudUsageBudgetTests.swift; sourceTree = "<group>"; };
 		7B2C73002DEF6FFD2B55C19C /* ParentAccount.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParentAccount.swift; sourceTree = "<group>"; };
 		7B83F1FEF88BE3D2E84985D3 /* HeroDescriptionRecorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeroDescriptionRecorder.swift; sourceTree = "<group>"; };
-		83C510BC34997CDD394173B5 /* WatchLearn.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = WatchLearn.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		83C510BC34997CDD394173B5 /* WatchLearn.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WatchLearn.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		856295118374C83BE06310D9 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		85C6EA4A106226F8402ADBE7 /* LiveAnalogClockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveAnalogClockView.swift; sourceTree = "<group>"; };
 		88C31ABBF93E136A2B272E04 /* RealtimeServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RealtimeServiceTests.swift; sourceTree = "<group>"; };
@@ -192,7 +192,7 @@
 		C3F53B8F7682A524781948E0 /* HeroCloudUsageBudget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeroCloudUsageBudget.swift; sourceTree = "<group>"; };
 		C41065876B23CECEFE9179A8 /* HeroCredential.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeroCredential.swift; sourceTree = "<group>"; };
 		C6D886FDD317A644BA76CA53 /* LiveEventCodec.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveEventCodec.swift; sourceTree = "<group>"; };
-		C80B15678793067E6D27657B /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		C80B15678793067E6D27657B /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		CF041D2932ED24548AB8560A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		D13206FAAE127C6E8A1648C7 /* ParentPreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParentPreferences.swift; sourceTree = "<group>"; };
 		D5F09CD51E2545128CC4A1DB /* ParentAccountSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParentAccountSection.swift; sourceTree = "<group>"; };
@@ -581,10 +581,6 @@
 						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
-					E20AC6724A2423A2BCC46E3A = {
-						DevelopmentTeam = "";
-						ProvisioningStyle = Automatic;
-					};
 				};
 			};
 			buildConfigurationList = 805652C4FAA3851986915402 /* Build configuration list for PBXProject "WatchLearn" */;
@@ -602,7 +598,6 @@
 				73C415B22BEB005313FF8666 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
 				02FE1DA6A39E5E6A1409421F /* XCRemoteSwiftPackageReference "WebRTC" */,
 			);
-			preferredProjectObjectVersion = 77;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
@@ -766,8 +761,10 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = WatchLearn/Resources/WatchLearn.entitlements;
-				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 21;
+				DEVELOPMENT_TEAM = B6N47R8A8L;
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = WatchLearn/Resources/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -775,9 +772,10 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.dessdynamics.watchlearn;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kryvchykov.watchlearn;
 				PRODUCT_MODULE_NAME = WatchLearn;
-				PRODUCT_NAME = ZeitHeld;
+				PRODUCT_NAME = WatchLearn;
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = iphoneos;
 				SUPPORTS_MACCATALYST = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -798,7 +796,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.dessdynamics.watchlearn.tests;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ZeitHeld.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/ZeitHeld";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/WatchLearn.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/WatchLearn";
 			};
 			name = Debug;
 		};
@@ -825,8 +823,10 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = WatchLearn/Resources/WatchLearn.entitlements;
-				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 21;
+				DEVELOPMENT_TEAM = B6N47R8A8L;
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = WatchLearn/Resources/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -834,9 +834,10 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.dessdynamics.watchlearn;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kryvchykov.watchlearn;
 				PRODUCT_MODULE_NAME = WatchLearn;
-				PRODUCT_NAME = ZeitHeld;
+				PRODUCT_NAME = WatchLearn;
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = iphoneos;
 				SUPPORTS_MACCATALYST = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -857,7 +858,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.dessdynamics.watchlearn.tests;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ZeitHeld.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/ZeitHeld";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/WatchLearn.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/WatchLearn";
 			};
 			name = Release;
 		};

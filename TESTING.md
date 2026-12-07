@@ -1,4 +1,4 @@
-# Testing ZeitHeld
+# Testing WatchLearn
 
 Use synthetic profiles and fictional ideas. Do not put a child's voice, personal
 information, tokens or provider credentials in test artifacts or GitHub issues.

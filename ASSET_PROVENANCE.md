@@ -7,7 +7,7 @@ clearance opinion.
 ## Bundled fictional heroes
 
 The `HeroNova`, `HeroGearwing`, `HeroCoral`, and `HeroEmber` images are original,
-AI-assisted fictional character concepts created for ZeitHeld during private
+AI-assisted fictional character concepts created for WatchLearn during private
 prototyping in July 2026. They were intentionally designed without franchise
 names, commercial superhero logos, copied costumes, weapons, or celebrity
 likenesses.
@@ -32,7 +32,7 @@ review; any doubtful image should be regenerated with the full prompt record.
 
 ## App icon
 
-The clock-and-lightning ZeitHeld icon is an original AI-assisted concept created
+The clock-and-lightning WatchLearn icon is an original AI-assisted concept created
 with OpenAI image-generation tooling through Codex on 2026-07-19 and resized
 into the checked-in iOS icon set. Prompt summary: an energetic dark-blue analog
 clock with cyan motion streaks, an orange lightning bolt, and a flowing cape;
@@ -43,7 +43,7 @@ same human clearance review before commercial distribution.
 
 ## Repository screenshot
 
-`docs/media/zeitheld-learning.jpg` is a Simulator screenshot captured from this
+`docs/media/watchlearn-learning.jpg` is a Simulator screenshot captured from this
 project on 2026-07-20 for the README. It contains only fixture UI state and a
 bundled fictional hero—no API key, child identity, recording, transcript, or
 other personal data. Its SHA-256 is

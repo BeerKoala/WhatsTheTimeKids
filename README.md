@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="WatchLearn/Resources/Assets.xcassets/AppIcon.appiconset/icon-1024.png" width="128" alt="ZeitHeld clock superhero icon">
+  <img src="WatchLearn/Resources/Assets.xcassets/AppIcon.appiconset/icon-1024.png" width="128" alt="WatchLearn clock superhero icon">
 </p>
 
-# ZeitHeld · Time Hero
+# WatchLearn
 
 A playful iPhone and iPad app for learning to read an analog clock, in German
 and English. Built as an open-source experiment and shared under the MIT license.
@@ -93,9 +93,9 @@ Settings offers two ways to try the online features, in Debug and Release builds
 - **Bring your own API key:** no Apple sign-in required. Add your OpenAI key in
   Settings, then review privacy and enable the desired features. The key stays in
   the device-only Keychain, is not synchronized from the Mac and is sent directly
-  to OpenAI, never to the ZeitHeld backend. OpenAI bills this usage separately.
+  to OpenAI, never to the WatchLearn backend. OpenAI bills this usage separately.
 
-The API-key route uses the native OpenAI Live endpoint. To run your own ZeitHeld
+The API-key route uses the native OpenAI Live endpoint. To run your own WatchLearn
 backend instead, configure its HTTPS service URL in `Secrets.xcconfig` as above;
 that backend requires its own matching Firebase and Apple sign-in configuration.
 

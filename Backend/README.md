@@ -1,4 +1,4 @@
-# Managed ZeitHeld backend
+# Managed WatchLearn backend
 
 Node 22 or newer. Firebase Admin uses Application Default Credentials. Deploy
 into your own Google Cloud/Firebase project; the repository has no server key.

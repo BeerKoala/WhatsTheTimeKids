@@ -231,7 +231,7 @@ final class WatchLearnUITests: XCTestCase {
         screenshot.name = "German journey footer after selected-child reset"
         screenshot.lifetime = .keepAlways
         add(screenshot)
-        let originalChild = app.buttons["child-Mein ZeitHeld"]
+        let originalChild = app.buttons["child-Mein Zeitheld"]
         for _ in 0..<8 where !originalChild.isHittable { app.swipeDown() }
         originalChild.tap()
         let correct = app.staticTexts["Richtig!"]

@@ -137,7 +137,7 @@ export async function transcribeHero(db,who,apiKey,input) {
     if (audio.length<32 || audio.length>2*1024*1024) throw new AppError('invalid_audio');
     await withParserSlot(async () => {
     // A byte limit alone does not bound the billed duration of compressed audio.
-    directory=await mkdtemp(join(tmpdir(),'zeitheld-clip-'));
+    directory=await mkdtemp(join(tmpdir(),'watchlearn-clip-'));
     const file=join(directory,'clip.m4a');
     await writeFile(file,audio,{mode:0o600});
     let metadata;

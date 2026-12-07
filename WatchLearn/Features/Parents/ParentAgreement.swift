@@ -12,7 +12,7 @@ struct ParentAgreement: Codable, Equatable, Sendable {
     var adultTestOnly = false
 
     var isValid: Bool {
-        version == Self.currentVersion && ["de", "en"].contains(locale)
+        version == Self.currentVersion && ["de", "en", "ru"].contains(locale)
             && guardian && privacyAcknowledged && termsAccepted
             && (!(voice || hero) || adultTestOnly)
     }

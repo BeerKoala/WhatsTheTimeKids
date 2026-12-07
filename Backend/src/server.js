@@ -44,7 +44,7 @@ async function body(req, maximumBytes = 64000) {
 function enabled(who) { return hostedAccessEnabled(who, { apiKeyConfigured: Boolean(apiKey), publicAccess: process.env.PUBLIC_ACCESS_ENABLED === 'true' }); }
 async function createSession(who, input) {
   if (!enabled(who) || !serviceURL) throw new AppError('service_unavailable', 503);
-  if (!['de', 'en'].includes(input.language) || typeof input.sdp !== 'string' || !input.sdp.startsWith('v=0') || input.sdp.length > 50000) throw new AppError('invalid_offer');
+  if (!['de', 'en', 'ru'].includes(input.language) || typeof input.sdp !== 'string' || !input.sdp.startsWith('v=0') || input.sdp.length > 50000) throw new AppError('invalid_offer');
   const existing = (await ledger.ref(who).get()).data()?.active;
   if (existing) {
     const previous = (await sessions.doc(existing.sessionID).get()).data();

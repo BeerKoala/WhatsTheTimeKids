@@ -7,7 +7,7 @@ read an analog clock, and welcoming, practical contributions are encouraged.
 
 - Clock-learning correctness and pedagogy
 - Accessibility and age-five usability
-- German or English copy improvements
+- German, English or Russian copy improvements
 - Deterministic tests and failure handling
 - Privacy, security, and cost-control improvements
 - Original fictional themes with clear asset provenance
@@ -63,7 +63,7 @@ not part of the XCTest count.
 - Keep changes focused and explain the user-visible result.
 - Add or update tests for behavior changes.
 - Preserve offline tap learning when cloud features are unavailable.
-- Keep German and English behavior aligned.
+- Keep German, English and Russian behavior aligned.
 - Never weaken deterministic clock grading in favor of model judgment.
 - Do not add analytics, ads, tracking, or a new network destination without an
   explicit design and privacy review.

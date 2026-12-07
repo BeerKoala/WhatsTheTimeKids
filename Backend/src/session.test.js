@@ -26,3 +26,10 @@ test('both languages retain direct Live media, silent grading and exact half-hou
   }
   assert.throws(()=>sessionStart('invalid'));
 });
+
+test('Russian sessions speak Russian and keep the shared teaching policy', () => {
+  const {session}=sessionStart('ru');
+  assert.match(session.instructions,/Speak simple Russian\./);
+  assert.match(session.instructions,/половина пятого=4:30/);
+  assert.doesNotMatch(session.instructions,/\{languageRule\}/);
+});

@@ -127,7 +127,7 @@ export async function withParserSlot(work) {
 }
 
 export async function transcribeHero(db,who,apiKey,input) {
-  if (!['en','de'].includes(input.language) || typeof input.audio !== 'string'
+  if (!['en','de','ru'].includes(input.language) || typeof input.audio !== 'string'
       || input.audio.length>2800000 || !/^[A-Za-z0-9+/]+={0,2}$/.test(input.audio)) throw new AppError('invalid_audio');
   // Attempts, including malformed media, consume admission before native work.
   const operation = await reserveHero(db,who,'transcription');

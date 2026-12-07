@@ -44,6 +44,8 @@ public struct ClockTime: Hashable, Codable, Sendable {
             germanSpokenText
         case .english:
             englishSpokenText
+        case .russian:
+            russianSpokenText
         }
     }
 
@@ -79,6 +81,67 @@ public struct ClockTime: Hashable, Codable, Sendable {
         default:
             return "\(Self.englishNumber(60 - minute)) to \(Self.englishHour(nextHour))"
         }
+    }
+
+    /// Everyday Russian clock reading: minutes before the half hour are counted
+    /// into the NEXT hour (4:05 = «пять минут пятого»), after it they count down
+    /// to the next hour (4:40 = «без двадцати пять»).
+    private var russianSpokenText: String {
+        switch minute {
+        case 0:
+            return Self.russianHourNominative(hour, withUnit: true)
+        case 15:
+            return "четверть \(Self.russianOrdinalGenitive(nextHour))"
+        case 30:
+            return "половина \(Self.russianOrdinalGenitive(nextHour))"
+        case 45:
+            return "без четверти \(Self.russianHourNominative(nextHour, withUnit: false))"
+        case 1...29:
+            let unit = RussianPlural.form(minute, one: "минута", few: "минуты", many: "минут")
+            return "\(Self.russianFeminineNumber(minute)) \(unit) \(Self.russianOrdinalGenitive(nextHour))"
+        default:
+            let remaining = 60 - minute
+            // «без пяти», «без двадцати» sound natural without the noun;
+            // other counts keep it: «без трёх минут», «без одной минуты».
+            let unit = remaining % 5 == 0 ? ""
+                : " " + (remaining % 10 == 1 && remaining != 11 ? "минуты" : "минут")
+            return "без \(Self.russianGenitiveNumber(remaining))\(unit) \(Self.russianHourNominative(nextHour, withUnit: false))"
+        }
+    }
+
+    /// «час», «два часа», «пять часов»; without the unit 1 o'clock stays «час».
+    static func russianHourNominative(_ hour: Int, withUnit: Bool) -> String {
+        if hour == 1 { return "час" }
+        let words = ["", "один", "два", "три", "четыре", "пять", "шесть", "семь",
+                     "восемь", "девять", "десять", "одиннадцать", "двенадцать"]
+        guard withUnit else { return words[hour] }
+        return "\(words[hour]) \(RussianPlural.form(hour, one: "час", few: "часа", many: "часов"))"
+    }
+
+    static func russianOrdinalGenitive(_ hour: Int) -> String {
+        ["", "первого", "второго", "третьего", "четвёртого", "пятого", "шестого",
+         "седьмого", "восьмого", "девятого", "десятого", "одиннадцатого", "двенадцатого"][hour]
+    }
+
+    private static let russianUnitsFeminine = ["", "одна", "две", "три", "четыре", "пять", "шесть",
+        "семь", "восемь", "девять", "десять", "одиннадцать", "двенадцать", "тринадцать",
+        "четырнадцать", "пятнадцать", "шестнадцать", "семнадцать", "восемнадцать", "девятнадцать"]
+    private static let russianUnitsGenitive = ["", "одной", "двух", "трёх", "четырёх", "пяти", "шести",
+        "семи", "восьми", "девяти", "десяти", "одиннадцати", "двенадцати", "тринадцати",
+        "четырнадцати", "пятнадцати", "шестнадцати", "семнадцати", "восемнадцати", "девятнадцати"]
+
+    /// 1...29 in the feminine form used with «минута».
+    static func russianFeminineNumber(_ number: Int) -> String {
+        if number < 20 { return russianUnitsFeminine[number] }
+        let rest = number - 20
+        return rest == 0 ? "двадцать" : "двадцать \(russianUnitsFeminine[rest])"
+    }
+
+    /// 1...29 in the genitive used after «без».
+    static func russianGenitiveNumber(_ number: Int) -> String {
+        if number < 20 { return russianUnitsGenitive[number] }
+        let rest = number - 20
+        return rest == 0 ? "двадцати" : "двадцати \(russianUnitsGenitive[rest])"
     }
 
     private static func positiveModulo(_ value: Int, _ modulus: Int) -> Int {

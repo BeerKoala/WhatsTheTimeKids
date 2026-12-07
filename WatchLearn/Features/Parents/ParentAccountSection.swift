@@ -10,56 +10,57 @@ struct ParentAccountSection: View {
     var body: some View {
         Section {
             if account.signedIn {
-                Label(copy("Mit Apple angemeldet", "Signed in with Apple"), systemImage: "person.crop.circle.badge.checkmark")
+                Label(copy("Mit Apple angemeldet", "Signed in with Apple", "Вход выполнен через Apple"), systemImage: "person.crop.circle.badge.checkmark")
                 if let allowance = account.allowance {
-                    Text(allowance.active ? copy("Gespräch läuft oder wird beendet. Die reservierte Testzeit wird danach abgerechnet.", "A conversation is active or finishing. Reserved trial time is settled when it ends.")
-                         : allowance.unlimited ? copy("Unbegrenzter Testzugang", "Unlimited test access")
-                         : copy("Testzeit übrig: ", "Trial remaining: ") + remaining(allowance.remainingSeconds ?? 0))
+                    Text(allowance.active ? copy("Gespräch läuft oder wird beendet. Die reservierte Testzeit wird danach abgerechnet.", "A conversation is active or finishing. Reserved trial time is settled when it ends.", "Разговор идёт или завершается. Зарезервированное пробное время будет учтено после его окончания.")
+                         : allowance.unlimited ? copy("Unbegrenzter Testzugang", "Unlimited test access", "Безлимитный тестовый доступ")
+                         : copy("Testzeit übrig: ", "Trial remaining: ", "Осталось пробного времени: ") + remaining(allowance.remainingSeconds ?? 0))
                         .accessibilityIdentifier("account-allowance")
                     if !allowance.unlimited && allowance.remainingSeconds == 0 && !allowance.active {
-                        Text(copy("Deine Gratisminuten sind aufgebraucht. Wähle unten „Eigener API-Key“, um mit deinem eigenen Zugang weiterzumachen. Offline üben bleibt kostenlos.", "Your free minutes are used up. Choose Own API key below to continue with your own access. Offline practice stays free."))
+                        Text(copy("Deine Gratisminuten sind aufgebraucht. Wähle unten „Eigener API-Key“, um mit deinem eigenen Zugang weiterzumachen. Offline üben bleibt kostenlos.", "Your free minutes are used up. Choose Own API key below to continue with your own access. Offline practice stays free.", "Бесплатные минуты закончились. Чтобы продолжить, выберите ниже «Свой API-ключ». Офлайн-тренировка остаётся бесплатной."))
                             .accessibilityIdentifier("trial-complete-help")
                     }
                     if !allowance.available {
-                        Text(copy("Dein Online-Zeitheld wird für die Veröffentlichung vorbereitet. Offline kannst du weiter üben.", "Your online Time Hero is being prepared for release. You can keep practicing offline."))
+                        Text(copy("Dein Online-Zeitheld wird für die Veröffentlichung vorbereitet. Offline kannst du weiter üben.", "Your online Time Hero is being prepared for release. You can keep practicing offline.", "Онлайн-Герой времени готовится к выпуску. Пока можно заниматься офлайн."))
                             .font(.footnote)
                     }
                 }
                 if account.allowance?.consent?.isCurrent != true || !preferences.hasCurrentAgreement {
-                    Button(copy("Datenschutz und Berechtigungen prüfen", "Review privacy and permissions"), action: onReviewAgreement)
+                    Button(copy("Datenschutz und Berechtigungen prüfen", "Review privacy and permissions", "Конфиденциальность и разрешения"), action: onReviewAgreement)
                         .accessibilityIdentifier("account-review-agreement")
                 }
-                Button(copy("Guthaben aktualisieren", "Refresh allowance")) { Task { await account.refresh() } }
-                Button(copy("Abmelden", "Sign out")) {
+                Button(copy("Guthaben aktualisieren", "Refresh allowance", "Обновить лимит")) { Task { await account.refresh() } }
+                Button(copy("Abmelden", "Sign out", "Выйти")) {
                     preferences.clearAgreement()
                     account.signOut()
                 }
-                Button(copy("Konto löschen …", "Delete account…"), role: .destructive) {
+                Button(copy("Konto löschen …", "Delete account…", "Удалить аккаунт…"), role: .destructive) {
                     preferences.hasCloudVoiceConsent = false
                     preferences.hasHeroGenerationConsent = false
                     onDeleteAccount()
                 }
             } else {
-                Text(copy("Mit Apple anmelden und 5 Minuten kostenlos mit deinem Zeithelden sprechen. Kein eigener API-Key nötig.", "Sign in with Apple for 5 free minutes with your Time Hero. No API key needed."))
+                Text(copy("Mit Apple anmelden und 5 Minuten kostenlos mit deinem Zeithelden sprechen. Kein eigener API-Key nötig.", "Sign in with Apple for 5 free minutes with your Time Hero. No API key needed.", "Войдите через Apple и получите 5 бесплатных минут с Героем времени. API-ключ не нужен."))
                     .accessibilityIdentifier("free-trial-introduction")
                 ParentAppleSignInButton(action: onSignIn)
                 .frame(height: 48)
                 .disabled(account.busy)
-                Button(copy("Datenschutz vor der Anmeldung prüfen", "Review privacy before sign-in"), action: onReviewAgreement)
+                Button(copy("Datenschutz vor der Anmeldung prüfen", "Review privacy before sign-in", "Перед входом ознакомьтесь с конфиденциальностью"), action: onReviewAgreement)
                     .accessibilityIdentifier("parent-review-agreement")
                 if !account.isConfigured {
-                    Text(copy("Online-Zugang ist in dieser Installation nicht eingerichtet. Offline kannst du weiter üben.", "Online access is not configured in this build. You can keep practicing offline.")).font(.footnote)
+                    Text(copy("Online-Zugang ist in dieser Installation nicht eingerichtet. Offline kannst du weiter üben.", "Online access is not configured in this build. You can keep practicing offline.", "В этой сборке онлайн-доступ не настроен. Можно продолжать заниматься офлайн.")).font(.footnote)
                 }
             }
             if account.busy { ProgressView() }
             if let message = account.message { Text(message).font(.footnote).foregroundStyle(.orange) }
-        } header: { Text(copy("Elternkonto", "Parent account")) }
+        } header: { Text(copy("Elternkonto", "Parent account", "Родительский аккаунт")) }
         footer: {
-            Text(copy("Die 5 Testminuten gelten einmal pro Apple-Konto und auf allen Geräten gemeinsam. Keine automatische Zahlung. Lernfortschritt bleibt auf diesem Gerät.", "The 5 trial minutes apply once per Apple account and are shared across devices. No automatic charges. Learning progress stays on this device."))
+            Text(copy("Die 5 Testminuten gelten einmal pro Apple-Konto und auf allen Geräten gemeinsam. Keine automatische Zahlung. Lernfortschritt bleibt auf diesem Gerät.", "The 5 trial minutes apply once per Apple account and are shared across devices. No automatic charges. Learning progress stays on this device.", "5 пробных минут даются один раз на аккаунт Apple и общие для всех устройств. Автоматических списаний нет. Прогресс обучения хранится на этом устройстве."))
         }
-        .task { await account.refresh() }
+        .task { account.language = preferences.language; await account.refresh() }
+        .onChange(of: preferences.language) { _, language in account.language = language }
     }
-    private func copy(_ de: String, _ en: String) -> String { preferences.language == .german ? de : en }
+    private func copy(_ de: String, _ en: String, _ ru: String) -> String { preferences.language.pick(de: de, en: en, ru: ru) }
     private func remaining(_ seconds: Int) -> String { String(format: "%d:%02d", seconds / 60, seconds % 60) }
 }
 
@@ -92,8 +93,8 @@ struct ParentAccountDeletionView: View {
 
     var body: some View {
         VStack(spacing: 20) {
-            Text(copy("Konto löschen", "Delete account")).font(.title2.bold())
-            Text(copy("Dein Elternkonto wird gelöscht. Ein nicht direkt zuordenbarer Testzeit-Nachweis bleibt gegen mehrfaches Einlösen erhalten. Lokalen Lernfortschritt und Bilder verwaltest du separat. Bestätige mit Apple.", "Your parent account will be deleted. A pseudonymous trial-use record remains to prevent repeat trials. Local learning progress and pictures are managed separately. Confirm with Apple."))
+            Text(copy("Konto löschen", "Delete account", "Удалить аккаунт")).font(.title2.bold())
+            Text(copy("Dein Elternkonto wird gelöscht. Ein nicht direkt zuordenbarer Testzeit-Nachweis bleibt gegen mehrfaches Einlösen erhalten. Lokalen Lernfortschritt und Bilder verwaltest du separat. Bestätige mit Apple.", "Your parent account will be deleted. A pseudonymous trial-use record remains to prevent repeat trials. Local learning progress and pictures are managed separately. Confirm with Apple.", "Родительский аккаунт будет удалён. Псевдонимная запись об использовании пробного периода сохранится, чтобы его нельзя было получить повторно. Локальный прогресс и картинки удаляются отдельно. Подтвердите через Apple."))
             SignInWithAppleButton(.continue, onRequest: { account.prepare($0, deleting: true) }, onCompletion: { result in
                 Task {
                     await account.complete(result)
@@ -101,8 +102,9 @@ struct ParentAccountDeletionView: View {
                 }
             }).frame(height: 48)
             if let message = account.message { Text(message).foregroundStyle(.orange) }
-            Button(copy("Abbrechen", "Cancel")) { dismiss() }
+            Button(copy("Abbrechen", "Cancel", "Отмена")) { dismiss() }
         }.padding()
+        .onAppear { account.language = preferences.language }
     }
-    private func copy(_ de: String, _ en: String) -> String { preferences.language == .german ? de : en }
+    private func copy(_ de: String, _ en: String, _ ru: String) -> String { preferences.language.pick(de: de, en: en, ru: ru) }
 }

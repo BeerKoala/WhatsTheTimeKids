@@ -30,6 +30,8 @@ enum HeroLabIssue: Equatable, Sendable {
             "Schalte das Online-Heldenlabor in den Einstellungen ein."
         case (.parentSetupRequired, .english):
             "Turn on the online Hero Lab in Settings."
+        case (.parentSetupRequired, .russian):
+            "Включи онлайн-лабораторию героев в настройках."
         case let (.policy(error), .german):
             switch error {
             case .emptyDescription: "Wähle Bilder oder erzähle zuerst von deinem Helden."
@@ -40,54 +42,86 @@ enum HeroLabIssue: Equatable, Sendable {
             }
         case let (.policy(error), .english):
             error.localizedDescription
+        case let (.policy(error), .russian):
+            switch error {
+            case .emptyDescription: "Сначала выбери картинки или расскажи о своём герое."
+            case .existingCharacter: "Придумай, пожалуйста, совсем нового героя — без известных персонажей и брендов."
+            case .unsafeAction: "Выбери, пожалуйста, добрую суперсилу — без оружия, крови и страшилок."
+            case .personalInformation: "Не пиши имена, адрес, телефон и другие личные вещи."
+            case .promptManipulation: "Эту команду нельзя использовать для картинки с героем."
+            }
         case (.microphoneDenied, .german):
             "Das Mikrofon ist aus. Eine erwachsene Person kann es in den iOS-Einstellungen erlauben."
         case (.microphoneDenied, .english):
             "The microphone is off. A grown-up can allow it in iOS Settings."
+        case (.microphoneDenied, .russian):
+            "Микрофон выключен. Взрослый может разрешить его в настройках iOS."
         case (.microphoneFailed, .german):
             "Die Aufnahme hat nicht geklappt. Du kannst es noch einmal versuchen oder die Bild-Knöpfe nutzen."
         case (.microphoneFailed, .english):
             "Recording did not work. Try again or use the picture buttons."
+        case (.microphoneFailed, .russian):
+            "Запись не получилась. Попробуй ещё раз или выбери картинки кнопками."
         case (.safetyRejected, .german):
             "Der Kinder-Sicherheitsfilter hat diese Idee oder dieses Bild gestoppt. Probiere eine freundlichere Idee."
         case (.safetyRejected, .english):
             "The child-safety filter stopped that idea or picture. Try a friendlier idea."
+        case (.safetyRejected, .russian):
+            "Детский фильтр безопасности остановил эту идею или картинку. Придумай что-нибудь добрее."
         case (.serviceLimit(.cooldown), .german):
             "Kurze Heldenpause: Bitte warte bis zu 15 Sekunden und versuche es noch einmal. Deine Idee bleibt erhalten."
         case (.serviceLimit(.cooldown), .english):
             "A short hero break: please wait up to 15 seconds and try again. Your idea is still here."
+        case (.serviceLimit(.cooldown), .russian):
+            "Короткая геройская пауза: подожди до 15 секунд и попробуй ещё раз. Твоя идея сохранилась."
         case (.serviceLimit(.busy), .german), (.onlineFailed(status: 429, requestID: _), .german):
             "Das Heldenlabor hat gerade viel zu tun. Warte kurz und versuche es noch einmal. Deine Idee bleibt erhalten."
         case (.serviceLimit(.busy), .english), (.onlineFailed(status: 429, requestID: _), .english):
             "The Hero Lab is busy right now. Wait a moment and try again. Your idea is still here."
+        case (.serviceLimit(.busy), .russian), (.onlineFailed(status: 429, requestID: _), .russian):
+            "Лаборатория героев сейчас занята. Подожди немного и попробуй ещё раз. Твоя идея сохранилась."
         case (.serviceLimit(.daily), .german):
             "Das Online-Heldenlabor hat sein Tageslimit erreicht. Morgen geht es weiter. Deine Idee bleibt erhalten."
         case (.serviceLimit(.daily), .english):
             "The online Hero Lab has reached its daily limit. Try again tomorrow. Your idea is still here."
+        case (.serviceLimit(.daily), .russian):
+            "Онлайн-лаборатория героев исчерпала дневной лимит. Попробуй завтра. Твоя идея сохранилась."
         case (.serviceLimit(.trial), .german):
             "Die kostenlosen Versuche im Heldenlabor sind aufgebraucht. Eine erwachsene Person kann in den Einstellungen einen eigenen API-Key hinzufügen."
         case (.serviceLimit(.trial), .english):
             "The free Hero Lab attempts are used up. A grown-up can add their own API key in Settings."
+        case (.serviceLimit(.trial), .russian):
+            "Бесплатные попытки в лаборатории героев закончились. Взрослый может добавить свой API-ключ в настройках."
         case (.onlineFailed, .german):
             "Das Online-Heldenlabor ist gerade nicht erreichbar. Bitte versuche es später noch einmal."
         case (.onlineFailed, .english):
             "The online Hero Lab is not available right now. Please try again later."
+        case (.onlineFailed, .russian):
+            "Онлайн-лаборатория героев сейчас недоступна. Пожалуйста, попробуй позже."
         case (.invalidResponse, .german):
             "Das Heldenbild konnte nicht gelesen werden. Bitte versuche es erneut."
         case (.invalidResponse, .english):
             "The hero picture could not be read. Please try again."
+        case (.invalidResponse, .russian):
+            "Не удалось прочитать картинку с героем. Пожалуйста, попробуй ещё раз."
         case (.invalidTranscript, .german):
             "Die Sprachidee konnte nicht gelesen werden. Bitte sprich noch einmal kurz und deutlich."
         case (.invalidTranscript, .english):
             "The voice idea could not be read. Please try again with one short, clear sentence."
+        case (.invalidTranscript, .russian):
+            "Не удалось разобрать голосовую идею. Попробуй ещё раз: одно короткое, чёткое предложение."
         case (.localSaveFailed, .german):
             "Das Bild wurde erstellt, konnte aber nicht auf diesem Gerät gespeichert werden."
         case (.localSaveFailed, .english):
             "The picture was created but could not be saved on this device."
+        case (.localSaveFailed, .russian):
+            "Картинка создана, но её не удалось сохранить на этом устройстве."
         case (.localCleanupFailed, .german):
             "Ein abgebrochenes Bild konnte nicht entfernt werden. Bitte lösche die lokalen Heldenbilder unter Einstellungen."
         case (.localCleanupFailed, .english):
             "An interrupted picture could not be removed. Please delete local hero images in Settings."
+        case (.localCleanupFailed, .russian):
+            "Не удалось удалить прерванную картинку. Удали локальные картинки героев в настройках."
         case let (.usageLimit(error), .german):
             switch error {
             case let .cooldown(_, seconds):
@@ -105,6 +139,15 @@ enum HeroLabIssue: Equatable, Sendable {
                 "Today's hero pictures are all used. Come back tomorrow."
             case .dailyLimit(.transcription):
                 "Today's voice ideas are all used. You can keep using the picture buttons."
+            }
+        case let (.usageLimit(error), .russian):
+            switch error {
+            case let .cooldown(_, seconds):
+                "Геройская пауза: подожди ещё \(seconds) \(RussianPlural.form(seconds, one: "секунду", few: "секунды", many: "секунд"))."
+            case .dailyLimit(.image), .dailyLimit(.coloring):
+                "На сегодня все картинки с героями созданы. Приходи завтра."
+            case .dailyLimit(.transcription):
+                "На сегодня все голосовые идеи записаны. Можно дальше выбирать картинки кнопками."
             }
         }
     }

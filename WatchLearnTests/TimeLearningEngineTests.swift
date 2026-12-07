@@ -567,4 +567,25 @@ final class LearningProgressPersistenceTests: XCTestCase {
         defaults.removePersistentDomain(forName: suiteName)
         return (LearningProgressStore(defaults: defaults), defaults, suiteName)
     }
+
+    func testRussianClockReadingAndPlurals() {
+        let expected: [(Int, Int, String)] = [
+            (4, 0, "четыре часа"), (1, 0, "час"), (12, 0, "двенадцать часов"),
+            (4, 15, "четверть пятого"), (4, 30, "половина пятого"), (12, 30, "половина первого"),
+            (4, 45, "без четверти пять"), (12, 45, "без четверти час"),
+            (4, 5, "пять минут пятого"), (4, 1, "одна минута пятого"), (4, 22, "двадцать две минуты пятого"),
+            (4, 40, "без двадцати пять"), (4, 35, "без двадцати пяти пять"),
+            (4, 59, "без одной минуты пять"), (4, 57, "без трёх минут пять")
+        ]
+        for (hour, minute, text) in expected {
+            XCTAssertEqual(ClockTime(hour: hour, minute: minute).spokenText(language: .russian), text)
+        }
+        XCTAssertEqual(LearningCopy.correctFeedback(stars: 1, language: .russian), "Правильно! Ты получаешь 1 звезду.")
+        XCTAssertEqual(LearningCopy.correctFeedback(stars: 3, language: .russian), "Правильно! Ты получаешь 3 звезды.")
+        XCTAssertEqual(RussianPlural.form(11, one: "a", few: "b", many: "c"), "c")
+        XCTAssertEqual(RussianPlural.form(21, one: "a", few: "b", many: "c"), "a")
+        var engine = TimeLearningEngine(language: .russian, seed: 5)
+        let wrong = engine.currentQuestion.choices.first { $0 != engine.currentQuestion.time }!
+        XCTAssertEqual(engine.submit(answer: wrong)?.message, "Почти! Попробуй ещё раз.")
+    }
 }

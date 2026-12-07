@@ -38,14 +38,19 @@ public enum TimeLearningLevel: Int, CaseIterable, Codable, Identifiable, Sendabl
         switch (self, language) {
         case (.fullHour, .german): "Volle Stunden"
         case (.fullHour, .english): "Full hours"
+        case (.fullHour, .russian): "Целые часы"
         case (.halfHour, .german): "Halbe Stunden"
         case (.halfHour, .english): "Half hours"
+        case (.halfHour, .russian): "Половины часа"
         case (.quarterHour, .german): "Viertelstunden"
         case (.quarterHour, .english): "Quarter hours"
+        case (.quarterHour, .russian): "Четверти часа"
         case (.fiveMinutes, .german): "Fünf-Minuten-Schritte"
         case (.fiveMinutes, .english): "Five-minute steps"
+        case (.fiveMinutes, .russian): "Шаг в 5 минут"
         case (.anyMinute, .german): "Jede Minute"
         case (.anyMinute, .english): "Every minute"
+        case (.anyMinute, .russian): "Каждая минута"
         }
     }
 
@@ -53,14 +58,19 @@ public enum TimeLearningLevel: Int, CaseIterable, Codable, Identifiable, Sendabl
         switch (self, language) {
         case (.fullHour, .german): "Volle Stunde"
         case (.fullHour, .english): "Full hour"
+        case (.fullHour, .russian): "Целый час"
         case (.halfHour, .german): "Halbe Stunde"
         case (.halfHour, .english): "Half hour"
+        case (.halfHour, .russian): "Полчаса"
         case (.quarterHour, .german): "Viertelstunde"
         case (.quarterHour, .english): "Quarter hour"
+        case (.quarterHour, .russian): "Четверть часа"
         case (.fiveMinutes, .german): "5 Minuten"
         case (.fiveMinutes, .english): "5 minutes"
+        case (.fiveMinutes, .russian): "5 минут"
         case (.anyMinute, .german): "Alle Minuten"
         case (.anyMinute, .english): "All minutes"
+        case (.anyMinute, .russian): "Все минуты"
         }
     }
 }

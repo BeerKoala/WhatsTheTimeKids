@@ -99,4 +99,36 @@ final class SpokenClockAnswerParserTests: XCTestCase {
         }
         XCTAssertNil(SpokenClockAnswerParser.parse("half six", language: .english), "Regional shorthand needs clarification")
     }
+
+    func testEveryRussianClockReadingParsesBackToItsTime() throws {
+        for hour in 1...12 {
+            for minute in 0..<60 {
+                let time = ClockTime(hour: hour, minute: minute)
+                let phrase = time.spokenText(language: .russian)
+                let report = try XCTUnwrap(SpokenClockAnswerParser.parse(phrase, language: .russian), phrase)
+                XCTAssertEqual(report.hour, hour, phrase)
+                XCTAssertEqual(report.minute, minute, phrase)
+            }
+        }
+    }
+
+    func testRussianEverydayAnswers() {
+        let cases: [(String, Int, Int)] = [
+            ("Я думаю, половина пятого.", 4, 30), ("полпятого", 4, 30), ("16:30", 16, 30),
+            ("четыре тридцать", 4, 30), ("четыре сорок пять", 4, 45), ("без минуты час", 12, 59),
+            ("ровно три", 3, 0), ("шестнадцать часов тридцать минут", 16, 30),
+            ("четыре часа, нет, пять часов", 5, 0)
+        ]
+        for (phrase, hour, minute) in cases {
+            let report = SpokenClockAnswerParser.parse(phrase, language: .russian)
+            XCTAssertEqual(report?.hour, hour, phrase)
+            XCTAssertEqual(report?.minute, minute, phrase)
+        }
+        XCTAssertNil(SpokenClockAnswerParser.parse("двадцать минут", language: .russian))
+        XCTAssertNil(SpokenClockAnswerParser.parse("Что значит половина пятого?", language: .russian))
+        XCTAssertTrue(SpokenClockAnswerParser.mayContainTimeExpression("половина пятого"))
+        XCTAssertNil(SpokenClockAnswerParser.parseExplicitTime("четыре", language: .russian),
+                     "A bare number may answer a question about a clock numeral")
+        XCTAssertEqual(SpokenClockAnswerParser.parseExplicitTime("четыре часа", language: .russian)?.hour, 4)
+    }
 }

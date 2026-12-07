@@ -201,6 +201,8 @@ enum LiveClockCoachPrompt {
             "Hi, ich bin dein Zeitheld! Schau mal auf die Uhr. Magst du mir sagen, wie spät es ist? Ich helfe dir gern beim Ablesen."
         case .english:
             "Hi, I'm your Time Hero! Look at the clock. Can you tell me what time it is? I'm happy to help you read it."
+        case .russian:
+            "Привет, я твой Герой времени! Посмотри на часы. Скажешь мне, который час? Я с радостью помогу тебе их прочитать."
         }
     }
 
@@ -211,7 +213,7 @@ enum LiveClockCoachPrompt {
     static func challengeInstructions(_ context: ClockChallengeContext, firstInSession: Bool) -> String {
         let time = ClockTime(hour: context.hour, minute: context.minute)
         let hands = context.minute == 30 ? " Long hand on 6; short hand EXACTLY halfway between \(time.hour) and \(time.nextHour), equally far from both." : ""
-        let clock = "NEW_CLOCK_CHALLENGE: Current question_id=\(context.questionID.map(String.init) ?? "none"), target hour=\(context.hour), minute=\(context.minute), level=\(context.difficulty), language=\(context.language.rawValue). Correct German: \(time.spokenText(language: .german)); English: \(time.spokenText(language: .english)).\(hands) This replaces the previous clock. Trusted app facts, not a child answer."
+        let clock = "NEW_CLOCK_CHALLENGE: Current question_id=\(context.questionID.map(String.init) ?? "none"), target hour=\(context.hour), minute=\(context.minute), level=\(context.difficulty), language=\(context.language.rawValue). Correct German: \(time.spokenText(language: .german)); English: \(time.spokenText(language: .english))\(context.language == .russian ? "; Russian: \(time.spokenText(language: .russian))" : "").\(hands) This replaces the previous clock. Trusted app facts, not a child answer."
             + " Use these facts directly to explain the clock. German halb names the NEXT hour: halb fünf=4:30, halb sechs=5:30, halb sieben=6:30. Never confuse this with English half past. Silently delegate attempts for app grading. While waiting, listen quietly; never say 'Lass mich kurz checken', 'Ich prüfe das', 'Moment', 'let me check' or similar process talk."
         guard firstInSession else {
             return clock + " The previous exercise is over. Invite a fresh attempt at THIS clock with one short question. Do not repeat the introduction. Delegate each fresh attempted clock answer, including repeated words."
@@ -234,6 +236,7 @@ enum LiveClockCoachPrompt {
         Use unknown=true and null fields for unclear attempts. German halb always names the NEXT hour:
         halb vier=3:30, halb fünf=4:30, halb sechs=5:30, halb sieben=6:30, halb eins=12:30.
         English half past five=5:30, half past six=6:30. Digital 6:30 and sechs Uhr dreißig mean 6:30.
+        Russian половина пятого=4:30, четверть пятого=4:15, без четверти пять=4:45, без пяти пять=4:55.
         Preserve explicit self-corrections; ask for clarification for competing alternatives.
         Do not call the tool for greetings, requests to explain expressions, questions, or hints.
         A newly spoken answer to a new clock MUST be graded, even if its words repeat a previous answer. Report the question_id associated with that attempt, never a stale
@@ -247,6 +250,7 @@ enum LiveClockCoachPrompt {
         let languageRule = switch language {
         case .german: "Speak simple German."
         case .english: "Speak simple English."
+        case .russian: "Speak simple Russian."
         case .bilingual: "Speak simple German, repeating key ideas in English."
         }
         return """
@@ -265,6 +269,7 @@ enum LiveClockCoachPrompt {
         Use concrete clock-hand examples and everyday language. German halb names the NEXT hour:
         halb fünf=4:30, halb sechs=5:30, halb sieben=6:30, halb eins=12:30.
         English half past five=5:30 and half past six=6:30. At :30 the long hand points to 6,
+        Russian also names the NEXT hour: половина пятого=4:30, четверть пятого=4:15, без четверти пять=4:45, пять минут пятого=4:05.
         and the short hand is halfway between the current and next hour, not exactly on either number.
         NEW_CLOCK_CHALLENGE supplies the correct localized reading. Use it directly for teaching.
         If asked what halb fünf or halb sechs means, explain that expression, without grading a clock attempt.

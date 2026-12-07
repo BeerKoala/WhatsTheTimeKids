@@ -21,14 +21,14 @@ struct HeroImageViewer: View {
                     ZoomableHeroImage(image: image)
                         .accessibilityLabel(picture.title)
                         .accessibilityIdentifier("hero-large-image")
-                    Text(language == .german ? "Mit zwei Fingern vergrößern." : "Pinch with two fingers to zoom.")
+                    Text(language.pick(de: "Mit zwei Fingern vergrößern.", en: "Pinch with two fingers to zoom.", ru: "Увеличь двумя пальцами."))
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                         .padding(10)
                     Button {
                         showingShare = true
                     } label: {
-                        Label(language == .german ? "Bild speichern oder teilen" : "Save or share picture", systemImage: "square.and.arrow.up")
+                        Label(language.pick(de: "Bild speichern oder teilen", en: "Save or share picture", ru: "Сохранить или поделиться"), systemImage: "square.and.arrow.up")
                             .frame(maxWidth: .infinity, minHeight: 44)
                     }
                     .buttonStyle(.borderedProminent)
@@ -42,7 +42,7 @@ struct HeroImageViewer: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button(language == .german ? "Fertig" : "Done") { dismiss() }
+                    Button(language.pick(de: "Fertig", en: "Done", ru: "Готово")) { dismiss() }
                         .frame(minWidth: 44, minHeight: 44)
                         .accessibilityIdentifier("hero-large-close")
                 }

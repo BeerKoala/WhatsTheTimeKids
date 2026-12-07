@@ -125,7 +125,7 @@ final class HeroVoiceInputUITestRecorder: HeroDescriptionRecording {
 struct HeroVoiceInputUITestTranscriber: HeroDescriptionTranscribing {
     func transcribe(fileURL: URL, language: LearningLanguage, apiKey: String) async throws -> String {
         try await HeroUITestRequestGate.shared.waitForRelease(.description)
-        return language == .german ? "Ein freundlicher Held mit blauem Umhang." : "A friendly hero with a blue cape."
+        return language.pick(de: "Ein freundlicher Held mit blauem Umhang.", en: "A friendly hero with a blue cape.", ru: "Добрый герой в синем плаще.")
     }
 }
 #endif

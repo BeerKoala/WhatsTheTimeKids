@@ -13,8 +13,13 @@ enum CloudVoiceMode: String, Codable, CaseIterable, Identifiable, Sendable {
 enum InterfaceLanguage: String, Codable, CaseIterable, Identifiable, Sendable {
     case german = "de"
     case english = "en"
+    case russian = "ru"
 
     var id: String { rawValue }
+
+    func pick(de: String, en: String, ru: String) -> String {
+        learningLanguage.pick(de: de, en: en, ru: ru)
+    }
 }
 
 enum ParentSettingsError: LocalizedError, Equatable {
@@ -67,7 +72,10 @@ final class ParentPreferences {
     }
 
     static func deviceLanguage(preferredLanguages: [String] = Locale.preferredLanguages) -> InterfaceLanguage {
-        preferredLanguages.first?.lowercased().hasPrefix("de") == true ? .german : .english
+        let preferred = preferredLanguages.first?.lowercased() ?? ""
+        if preferred.hasPrefix("de") { return .german }
+        if preferred.hasPrefix("ru") { return .russian }
+        return .english
     }
 
     func refreshDeviceLanguage() {
@@ -218,7 +226,7 @@ final class ParentPreferences {
             }
             try await connectionChecker.check(
                 credential: credential,
-                language: language == .german ? .german : .english,
+                language: language.realtimeLanguage,
                 safetyIdentifier: RealtimeSafetyIdentifier(stableID: realtimeSafetyIdentifier)
             )
             guard revision == connectionRevision else { return }
@@ -273,7 +281,8 @@ final class ParentPreferences {
         try? secureStore.removeValue(for: Keys.apiKey)
         hasStoredAPIKey = false
         followsDeviceLanguage = false
-        language = arguments.contains("--english") ? .english : .german
+        language = arguments.contains("--english") ? .english
+            : arguments.contains("--russian") ? .russian : .german
         cloudVoiceMode = .parentKey
         clearAgreement()
         hasCloudVoiceConsent = false

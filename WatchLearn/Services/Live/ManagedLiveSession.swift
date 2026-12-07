@@ -114,7 +114,7 @@ final class ManagedLiveSession: NSObject, VoiceCoachingService, VoiceCoachAudioM
             guard peer.iceGatheringState == .complete,
                   let sdp = peer.localDescription?.sdp else { throw LiveServiceError.handshakeTimeout }
             setupStage = .sessionRequest
-            let data = try await request("v1/sessions", body: ["language": language == .english ? "en" : "de", "sdp": sdp])
+            let data = try await request("v1/sessions", body: ["language": language.backendCode, "sdp": sdp])
             setupStage = .sessionResponse
             // Retain the cleanup handle even if another response field is malformed.
             if let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any],

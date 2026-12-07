@@ -30,46 +30,67 @@ public enum LearningCopy: Sendable {
         switch (key, language) {
         case (.appTitle, .german): "Uhrenhelden"
         case (.appTitle, .english): "Clock Heroes"
+        case (.appTitle, .russian): "Герои часов"
         case (.questionPrompt, .german): "Wie spät ist es?"
         case (.questionPrompt, .english): "What time is it?"
+        case (.questionPrompt, .russian): "Который час?"
         case (.chooseAnswer, .german): "Wähle die passende Zeit."
         case (.chooseAnswer, .english): "Choose the matching time."
+        case (.chooseAnswer, .russian): "Выбери подходящее время."
         case (.listenToCoach, .german): "Sprich mit deinem Zeithelden"
         case (.listenToCoach, .english): "Talk to your Time Hero"
+        case (.listenToCoach, .russian): "Поговори с Героем времени"
         case (.voiceOfflineTitle, .german): "Tippen geht immer"
         case (.voiceOfflineTitle, .english): "Tapping always works"
+        case (.voiceOfflineTitle, .russian): "Нажимать можно всегда"
         case (.voiceOfflineMessage, .german):
             "Dein Zeitheld ist gerade nicht erreichbar. Du kannst trotzdem jede Aufgabe lösen."
         case (.voiceOfflineMessage, .english):
             "Your Time Hero is unavailable right now. You can still solve every question."
+        case (.voiceOfflineMessage, .russian):
+            "Твой Герой времени сейчас недоступен. Ты всё равно можешь решить любое задание."
         case (.nextQuestion, .german): "Nächste Aufgabe"
         case (.nextQuestion, .english): "Next question"
+        case (.nextQuestion, .russian): "Следующее задание"
         case (.tryAgain, .german): "Fast! Versuch es noch einmal."
         case (.tryAgain, .english): "Almost! Try once more."
+        case (.tryAgain, .russian): "Почти! Попробуй ещё раз."
         case (.correct, .german): "Richtig!"
         case (.correct, .english): "Correct!"
+        case (.correct, .russian): "Правильно!"
         case (.level, .german): "Stufe"
         case (.level, .english): "Level"
+        case (.level, .russian): "Уровень"
         case (.easyMode, .german): "Leichter Start"
         case (.easyMode, .english): "Easy start"
+        case (.easyMode, .russian): "Лёгкий старт"
         case (.mastery, .german): "Fortschritt"
         case (.mastery, .english): "Progress"
+        case (.mastery, .russian): "Прогресс"
         case (.stars, .german): "Sterne"
         case (.stars, .english): "Stars"
+        case (.stars, .russian): "Звёзды"
         case (.streak, .german): "Serie"
         case (.streak, .english): "Streak"
+        case (.streak, .russian): "Серия"
         case (.hint, .german): "Tipp"
         case (.hint, .english): "Hint"
+        case (.hint, .russian): "Подсказка"
         case (.curriculumComplete, .german): "Du bist ein Uhrenprofi!"
         case (.curriculumComplete, .english): "You are a clock champion!"
+        case (.curriculumComplete, .russian): "Ты настоящий знаток часов!"
         case (.selectLevel, .german): "Stufe wählen"
         case (.selectLevel, .english): "Choose level"
+        case (.selectLevel, .russian): "Выбрать уровень"
         case (.switchLanguage, .german): "Sprache wechseln"
         case (.switchLanguage, .english): "Switch language"
+        case (.switchLanguage, .russian): "Сменить язык"
         case (.liveClock, .german): "Aktuelle Uhrzeit"
         case (.liveClock, .english): "Current time"
+        case (.liveClock, .russian): "Текущее время"
         case (.tapAnswer, .german): "Antwort antippen"
         case (.tapAnswer, .english): "Tap an answer"
+        case (.tapAnswer, .russian): "Нажми на ответ"
         }
     }
 
@@ -79,6 +100,8 @@ public enum LearningCopy: Sendable {
             "Richtig! Du bekommst \(stars) \(stars == 1 ? "Stern" : "Sterne")."
         case .english:
             "Correct! You earned \(stars) \(stars == 1 ? "star" : "stars")."
+        case .russian:
+            "Правильно! Ты получаешь \(stars) \(RussianPlural.form(stars, one: "звезду", few: "звезды", many: "звёзд"))."
         }
     }
 
@@ -91,6 +114,8 @@ public enum LearningCopy: Sendable {
             "Neue Stufe: \(unlockedLevel.title(language: language))!"
         case .english:
             "New level: \(unlockedLevel.title(language: language))!"
+        case .russian:
+            "Новый уровень: \(unlockedLevel.title(language: language))!"
         }
     }
 
@@ -115,6 +140,14 @@ public enum LearningCopy: Sendable {
                 hourExplanation = "The short hand is already moving from \(time.hour) toward \(time.nextHour)."
             }
             return "\(hourExplanation) \(minuteExplanation) That makes \(time.spokenText(language: language))."
+        case .russian:
+            minuteExplanation = russianMinuteExplanation(time.minute)
+            if time.minute == 0 {
+                hourExplanation = "Короткая стрелка показывает ровно на \(time.hour)."
+            } else {
+                hourExplanation = "Короткая стрелка уже идёт от \(time.hour) к \(time.nextHour)."
+            }
+            return "\(hourExplanation) \(minuteExplanation) Получается \(time.spokenText(language: language))."
         }
     }
 
@@ -140,6 +173,14 @@ public enum LearningCopy: Sendable {
             "Sprich mit: \(time.spokenText(language: language)). Finde diese Zeit unten."
         case (.spokenTime, .english):
             "Say it with me: \(time.spokenText(language: language)). Find that time below."
+        case (.minuteHand, .russian):
+            "Сначала посмотри на длинную стрелку. \(russianMinuteExplanation(time.minute))"
+        case (.hourHand, .russian):
+            time.minute == 0
+                ? "Теперь короткая стрелка: она показывает на \(time.hour)."
+                : "Теперь короткая стрелка: она стоит между \(time.hour) и \(time.nextHour)."
+        case (.spokenTime, .russian):
+            "Скажи вместе со мной: \(time.spokenText(language: language)). Найди это время внизу."
         }
     }
 
@@ -151,6 +192,17 @@ public enum LearningCopy: Sendable {
         case 45: "Der lange Zeiger steht auf der 9. Das bedeutet 45 Minuten."
         default:
             "Der lange Zeiger zeigt Minute \(minute)."
+        }
+    }
+
+    private static func russianMinuteExplanation(_ minute: Int) -> String {
+        switch minute {
+        case 0: "Длинная стрелка стоит на 12. Это ноль минут."
+        case 15: "Длинная стрелка стоит на 3. Это 15 минут."
+        case 30: "Длинная стрелка стоит на 6. Это 30 минут."
+        case 45: "Длинная стрелка стоит на 9. Это 45 минут."
+        default:
+            "Длинная стрелка показывает \(minute) \(RussianPlural.form(minute, one: "минуту", few: "минуты", many: "минут"))."
         }
     }
 

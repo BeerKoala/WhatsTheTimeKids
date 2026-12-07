@@ -134,114 +134,170 @@ struct VoiceCoachFailure: Error, Equatable, Sendable {
             message = "Die Verbindung wurde unterbrochen. Bitte versuche es erneut, sobald dein Internet stabil ist."
         case (.connectionLost, .english):
             message = "The connection was interrupted. Try again when your internet connection is stable."
+        case (.connectionLost, .russian):
+            message = "Соединение прервалось. Попробуй ещё раз, когда интернет будет работать стабильно."
         case (.serviceUnavailable, .german):
             message = "Der Sprachdienst ist vorübergehend nicht erreichbar. Bitte versuche es später erneut."
         case (.serviceUnavailable, .english):
             message = "The voice service is temporarily unavailable. Please try again later."
+        case (.serviceUnavailable, .russian):
+            message = "Голосовой сервис временно недоступен. Пожалуйста, попробуй позже."
         case (.serviceLimit, .german):
             message = "Das heutige Sprachlimit des Dienstes ist erreicht. Du kannst offline weiterüben."
         case (.serviceLimit, .english):
             message = "The service's daily voice limit has been reached. You can keep practising offline."
+        case (.serviceLimit, .russian):
+            message = "Дневной лимит голосового сервиса исчерпан. Можно продолжать заниматься офлайн."
         case (.cleanupPending, .german):
             message = "Dein vorheriges Gespräch wird noch beendet. Bitte versuche es gleich erneut."
         case (.cleanupPending, .english):
             message = "Your previous conversation is still closing. Please try again shortly."
+        case (.cleanupPending, .russian):
+            message = "Предыдущий разговор ещё завершается. Попробуй ещё раз чуть позже."
         case (.microphonePermission, .german):
             message = "Das Mikrofon ist ausgeschaltet. Eine erwachsene Person kann es in den iOS-Einstellungen erlauben."
         case (.microphonePermission, .english):
             message = "The microphone is off. A parent can allow it in iOS Settings."
+        case (.microphonePermission, .russian):
+            message = "Микрофон выключен. Взрослый может разрешить его в настройках iOS."
         case (.audioInterrupted, .german):
             message = "Dein Zeitheld wurde unterbrochen. Bitte starte ihn noch einmal."
         case (.audioInterrupted, .english):
             message = "Your Time Hero was interrupted. Please start it again."
+        case (.audioInterrupted, .russian):
+            message = "Твой Герой времени прервался. Пожалуйста, запусти его ещё раз."
         case (.agreementRequired, .german):
             message = "Eine erwachsene Person muss zuerst Datenschutz und Berechtigungen in den Einstellungen bestätigen."
         case (.agreementRequired, .english):
             message = "A parent needs to confirm privacy and permissions in Settings first."
+        case (.agreementRequired, .russian):
+            message = "Сначала взрослый должен подтвердить конфиденциальность и разрешения в настройках."
         case (.liveAccessDenied, .german):
             message = "OpenAI hat den Zugang zu GPT-Live abgelehnt. Prüfe mit einer erwachsenen Person den API-Key, das Projekt und dessen GPT-Live-Freigabe."
         case (.liveAccessDenied, .english):
             message = "OpenAI denied GPT-Live access. A parent needs to check the API key, project, and GPT-Live access."
+        case (.liveAccessDenied, .russian):
+            message = "OpenAI отклонил доступ к GPT-Live. Взрослому нужно проверить API-ключ, проект и доступ к GPT-Live."
         case (.liveBrokerUnsupported, .german):
             message = "Dieser Token-Dienst unterstützt nur Realtime. Für GPT-Live wird aktuell ein eigener API-Key mit Live-Freigabe benötigt."
         case (.liveBrokerUnsupported, .english):
             message = "This token service supports Realtime only. GPT-Live currently needs your own API key with Live access."
+        case (.liveBrokerUnsupported, .russian):
+            message = "Этот токен-сервис поддерживает только Realtime. Для GPT-Live сейчас нужен собственный API-ключ с доступом к Live."
         case (.credentialMissing, .german):
             message = "Der OpenAI API-Key oder Token-Dienst ist nicht eingerichtet. Prüfe die Zugangsdaten in den Einstellungen."
         case (.credentialMissing, .english):
             message = "The OpenAI API key or token service is not configured. Check the credentials in Settings."
+        case (.credentialMissing, .russian):
+            message = "API-ключ OpenAI или токен-сервис не настроены. Проверьте учётные данные в настройках."
         case (.credentialUnauthorized, .german):
             message = "Der Sprachzugang konnte nicht bestätigt werden. Eine erwachsene Person kann die Anmeldung oder den Zugang in den Einstellungen prüfen."
         case (.credentialUnauthorized, .english):
             message = "Voice access could not be verified. A parent can check the sign-in or access settings."
+        case (.credentialUnauthorized, .russian):
+            message = "Не удалось подтвердить голосовой доступ. Взрослый может проверить вход или настройки доступа."
         case (.credentialForbidden, .german):
             message = "Der Token-Dienst hat keinen Zugriff auf Realtime. Prüfe Projekt und Berechtigungen."
         case (.credentialForbidden, .english):
             message = "The token service cannot access Realtime. Check the project and its permissions."
+        case (.credentialForbidden, .russian):
+            message = "У токен-сервиса нет доступа к Realtime. Проверьте проект и его разрешения."
         case (.credentialRateLimited, .german):
             message = "Das API-Limit ist erreicht. Warte kurz und prüfe das verfügbare API-Budget."
         case (.credentialRateLimited, .english):
             message = "The API limit has been reached. Wait briefly and check the available API budget."
+        case (.credentialRateLimited, .russian):
+            message = "Лимит API исчерпан. Подождите немного и проверьте доступный бюджет API."
         case (.credentialExpired, .german):
             message = "Der temporäre Sprachzugang ist abgelaufen. Starte deinen Zeithelden erneut."
         case (.credentialExpired, .english):
             message = "The temporary voice credential expired. Start your Time Hero again."
+        case (.credentialExpired, .russian):
+            message = "Временный голосовой доступ истёк. Запусти Героя времени ещё раз."
         case (.credentialConfiguration, .german):
             message = "Die Zugangskonfiguration ist ungültig. Prüfe API-Key oder HTTPS-Token-Dienst."
         case (.credentialConfiguration, .english):
             message = "The credential configuration is invalid. Check the API key or HTTPS token service."
+        case (.credentialConfiguration, .russian):
+            message = "Настройки доступа неверны. Проверьте API-ключ или HTTPS-токен-сервис."
         case (.networkOffline, .german):
             message = "Es besteht keine Internetverbindung. Stelle die Verbindung her und starte deinen Zeithelden erneut."
         case (.networkOffline, .english):
             message = "There is no internet connection. Reconnect and start your Time Hero again."
+        case (.networkOffline, .russian):
+            message = "Нет подключения к интернету. Подключись и запусти Героя времени ещё раз."
         case (.networkTimeout, .german):
             message = "Der Verbindungsaufbau dauerte zu lange. Prüfe die Internetverbindung und versuche es erneut."
         case (.networkTimeout, .english):
             message = "The connection took too long. Check the internet connection and try again."
+        case (.networkTimeout, .russian):
+            message = "Подключение заняло слишком много времени. Проверь интернет и попробуй ещё раз."
         case (.malformedServiceResponse, .german):
             message = "Der Sprachdienst hat eine unlesbare Antwort geliefert. Versuche es erneut und prüfe bei einem eigenen Token-Dienst dessen Antwortformat."
         case (.malformedServiceResponse, .english):
             message = "The voice service returned an unreadable response. Try again and, for a custom token service, check its response format."
+        case (.malformedServiceResponse, .russian):
+            message = "Голосовой сервис вернул нечитаемый ответ. Попробуйте ещё раз, а для собственного токен-сервиса проверьте формат его ответа."
         case (.sessionSetup, .german):
             message = "Die Sprachsitzung konnte nicht aufgebaut werden. Prüfe die Verbindung und versuche es erneut."
         case (.sessionSetup, .english):
             message = "The voice session could not be established. Check the connection and try again."
+        case (.sessionSetup, .russian):
+            message = "Не удалось начать голосовой сеанс. Проверь подключение и попробуй ещё раз."
         case (.sessionAlreadyActive, .german):
             message = "Ein Gespräch läuft noch oder wird gerade beendet. Beende es auf dem anderen Gerät oder versuche es gleich noch einmal."
         case (.sessionAlreadyActive, .english):
             message = "A conversation is still active or finishing. End it on the other device or try again shortly."
+        case (.sessionAlreadyActive, .russian):
+            message = "Разговор ещё идёт или завершается. Закончи его на другом устройстве или попробуй чуть позже."
         case (.trialExhausted, .german):
             message = "Deine fünf Probeminuten sind aufgebraucht. In den Einstellungen kann eine erwachsene Person einen eigenen API-Key hinzufügen. Offline kannst du weiterüben."
         case (.trialExhausted, .english):
             message = "Your five trial minutes are used up. A parent can add their own API key in Settings. You can keep practising offline."
+        case (.trialExhausted, .russian):
+            message = "Пять пробных минут закончились. Взрослый может добавить свой API-ключ в настройках. Офлайн можно заниматься дальше."
         case (.audioConfiguration, .german):
             message = "iOS konnte den Audiomodus nicht konfigurieren. Beende das Gespräch und starte ihn erneut."
         case (.audioConfiguration, .english):
             message = "iOS could not configure the audio mode. End the conversation and start it again."
+        case (.audioConfiguration, .russian):
+            message = "iOS не удалось настроить режим звука. Закончи разговор и начни его заново."
         case (.audioActivation, .german):
             message = "iOS konnte die Audiositzung nicht aktivieren. Beende das Gespräch und starte ihn erneut."
         case (.audioActivation, .english):
             message = "iOS could not activate the audio session. End the conversation and start it again."
+        case (.audioActivation, .russian):
+            message = "iOS не удалось включить звук. Закончи разговор и начни его заново."
         case (.audioEngineStart, .german):
             message = "Die Audioverarbeitung konnte nicht starten. Beende das Gespräch und starte ihn erneut."
         case (.audioEngineStart, .english):
             message = "Audio processing could not start. End the conversation and start it again."
+        case (.audioEngineStart, .russian):
+            message = "Обработка звука не запустилась. Закончи разговор и начни его заново."
         case (.audioInputRoute, .german):
             message = "iOS meldet keinen verfügbaren Mikrofoneingang. Prüfe die Mikrofonfreigabe und starte deinen Zeithelden erneut."
         case (.audioInputRoute, .english):
             message = "iOS reports no available microphone input. Check microphone access and start your Time Hero again."
+        case (.audioInputRoute, .russian):
+            message = "iOS не находит доступный микрофон. Проверь доступ к микрофону и запусти Героя времени ещё раз."
         case (.audioConverter, .german):
             message = "Das Mikrofonformat kann nicht für den Zeithelden umgewandelt werden. Starte deinen Zeithelden erneut."
         case (.audioConverter, .english):
             message = "The microphone format cannot be converted for your Time Hero. Start your Time Hero again."
+        case (.audioConverter, .russian):
+            message = "Формат микрофона не подходит для Героя времени. Запусти Героя времени ещё раз."
         case (.audioFormat, .german):
             message = "Das aktuelle Audioformat wird nicht unterstützt. Starte deinen Zeithelden erneut."
         case (.audioFormat, .english):
             message = "The current audio format is not supported. Start your Time Hero again."
+        case (.audioFormat, .russian):
+            message = "Этот формат звука не поддерживается. Запусти Героя времени ещё раз."
         case (.unknown, .german):
             message = "Dein Zeitheld konnte nicht starten. Versuche es erneut; bleibt das Problem bestehen, notiere den Fehlercode."
         case (.unknown, .english):
             message = "Your Time Hero could not start. Try again; if the problem continues, note the error code."
+        case (.unknown, .russian):
+            message = "Герой времени не смог запуститься. Попробуй ещё раз; если не получится, запиши код ошибки."
         }
         let stageCode = startupStage.map { " [\($0.rawValue)]" } ?? ""
         return "\(message)\(stageCode) [\(code.rawValue)]"
@@ -669,7 +725,7 @@ final class VoiceCoachCoordinator {
             )
             phase = .failed(realtimeLocalized(
                 de: "Dein Zeitheld konnte die nächste Uhr nicht laden.",
-                en: "Your Time Hero could not load the next clock."
+                en: "Your Time Hero could not load the next clock.", ru: "Твой Герой времени не смог загрузить следующие часы."
             ) + " [VC-SESSION-CONTEXT]")
             if let sessionID {
                 await tearDown(sessionID: sessionID)
@@ -909,7 +965,7 @@ final class VoiceCoachCoordinator {
         )
         phase = .failed(realtimeLocalized(
             de: "Dein Zeitheld wurde unterbrochen. Bitte starte ihn noch einmal.",
-            en: "Your Time Hero was interrupted. Please start it again."
+            en: "Your Time Hero was interrupted. Please start it again.", ru: "Твой Герой времени прервался. Пожалуйста, запусти его ещё раз."
         ) + " [VC-AUDIO-INTERRUPTED]")
         await tearDown(sessionID: sessionID)
     }
@@ -939,14 +995,18 @@ final class VoiceCoachCoordinator {
     }
 
     private var interfaceLanguageForSession: InterfaceLanguage {
-        sessionLanguage == .english ? .english : .german
+        switch sessionLanguage {
+        case .english: .english
+        case .russian: .russian
+        case .german, .bilingual: .german
+        }
     }
 
-    private func localized(language: InterfaceLanguage, de: String, en: String) -> String {
-        language == .german ? de : en
+    private func localized(language: InterfaceLanguage, de: String, en: String, ru: String) -> String {
+        language.pick(de: de, en: en, ru: ru)
     }
 
-    private func realtimeLocalized(de: String, en: String) -> String {
-        sessionLanguage == .german ? de : en
+    private func realtimeLocalized(de: String, en: String, ru: String) -> String {
+        sessionLanguage.pick(de: de, en: en, ru: ru)
     }
 }

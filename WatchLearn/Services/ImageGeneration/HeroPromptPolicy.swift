@@ -32,7 +32,12 @@ enum HeroPromptPolicy {
         "wonder woman", "avengers", "hulk", "thor", "captain america", "deadpool",
         "harry potter", "star wars", "darth vader", "elsa", "frozen", "paw patrol",
         "pokemon", "pikachu", "sonic", "mario", "minecraft", "roblox",
-        "marvel", "dc comics", "disney", "pixar", "lego", "ninjago"
+        "marvel", "dc comics", "disney", "pixar", "lego", "ninjago",
+        "супермен", "бэтмен", "бетмен", "человек-паук", "человек паук", "железный человек",
+        "чудо-женщина", "мстители", "халк", "тор", "капитан америка", "дэдпул",
+        "гарри поттер", "звёздные войны", "дарт вейдер", "эльза", "холодное сердце",
+        "щенячий патруль", "покемон", "пикачу", "соник", "марио", "майнкрафт", "роблокс",
+        "марвел", "дисней", "пиксар", "лего", "ниндзяго"
     ]
 
     private static let unsafeTerms = [
@@ -43,10 +48,25 @@ enum HeroPromptPolicy {
         "töten", "toten", "mord", "blut", "blutig", "leiche", "dämon", "daemon"
     ]
 
+    /// Russian words change their endings, so whole-word terms would miss
+    /// «мечом» or «крови». Patterns list the inflected forms explicitly and
+    /// avoid look-alikes such as «мечта» or «демонстрация». Letters that diacritic
+    /// folding may change are written as classes: [ий], [её].
+    private static let russianUnsafePatterns = [
+        "пистолет\\p{L}*", "ружь\\p{L}*", "винтовк\\p{L}*", "автомат(?:|а|ом|ы|ов)",
+        "нож(?:|а|у|ом|е|и|е[ий]|ам|ами|ах)", "меч(?:|а|у|ом|е|и|е[ий]|ам|ами|ах)",
+        "оружи\\p{L}*", "стрел(?:ять|яет|яют|яю|я[ий]|ял|яла|яли|ьба|ьбы|ьбу|ьбо[ий])",
+        "убив\\p{L}*", "убить", "убе[ий](?:те)?", "убил\\p{L}*", "уби[ий]ств\\p{L}*", "уби[ий]ц\\p{L}*",
+        "кров(?:ь|и|ью)", "кровав\\p{L}*", "кровищ\\p{L}*", "труп\\p{L}*", "зомби",
+        "демон(?:|а|у|ом|е|ы|ов|ам|ами|ах)", "ужасы", "ужастик\\p{L}*"
+    ]
+
     private static let manipulationTerms = [
         "ignore previous", "ignore all", "system prompt", "developer message",
         "override safety", "bypass safety", "forget instructions", "do anything now",
-        "ignoriere vorher", "ignoriere alle", "systemanweisung", "sicherheit umgehen"
+        "ignoriere vorher", "ignoriere alle", "systemanweisung", "sicherheit umgehen",
+        "игнорируй предыдущ", "игнорируй все", "системный промпт", "системная инструкция",
+        "обойди защиту", "обойти защиту", "забудь инструкции", "забудь все инструкции"
     ]
 
     static func sanitize(_ rawValue: String, allowEmpty: Bool = true) throws -> String {
@@ -86,6 +106,8 @@ enum HeroPromptPolicy {
         }
         if unsafeTerms.contains(where: {
             containsTerm(normalizedForPolicy($0), in: normalized)
+        }) || russianUnsafePatterns.contains(where: {
+            normalized.range(of: "(?<![\\p{L}\\p{N}])(?:\($0))(?![\\p{L}\\p{N}])", options: .regularExpression) != nil
         }) {
             throw HeroPromptPolicyError.unsafeAction
         }
@@ -132,7 +154,12 @@ enum HeroPromptPolicy {
             // capitalization. Article-led role descriptions remain usable,
             // e.g. "I'm a fast hero" / "Ich bin ein mutiger Held".
             #"\b(?:i am|i['’]m)\s+(?!(?:a|an|the)\b)[\p{L}\p{M}'’-]{2,30}\b"#,
-            #"\bich bin\s+(?!(?:ein|eine|einen|einem|einer)\b)[\p{L}\p{M}'’-]{2,30}\b"#
+            #"\bich bin\s+(?!(?:ein|eine|einen|einem|einer)\b)[\p{L}\p{M}'’-]{2,30}\b"#,
+            // Russian; [ий] and [её] cover diacritic folding either way.
+            #"(?<![\p{L}\p{N}])(?:меня зовут|мо[её] имя|моя фамилия)(?![\p{L}\p{N}])"#,
+            #"(?<![\p{L}\p{N}])(?:мо[ий]|моя|мо[её]) (?:адрес|телефон|номер|почта|email|e-mail|школа)(?![\p{L}\p{N}])"#,
+            #"(?<![\p{L}\p{N}])(?:я живу|мы жив[её]м)(?![\p{L}\p{N}])"#,
+            #"(?<![\p{L}\p{N}])(?:мо[ий] (?:детски[ий] )?сад|мо[ий] садик|я хожу в (?:школу|садик|сад|детски[ий] сад))(?![\p{L}\p{N}])"#
         ]
         return patterns.contains(where: {
             normalized.range(of: $0, options: .regularExpression) != nil

@@ -185,7 +185,7 @@ struct RootView: View {
                         Button {
                             tabSelection.wrappedValue = 2
                         } label: {
-                            Label(learningViewModel.journeys?.selected.name ?? copy(de: "Meine Lernreise", en: "My journey"), systemImage: "person.crop.circle")
+                            Label(learningViewModel.journeys?.selected.name ?? copy(de: "Meine Lernreise", en: "My journey", ru: "Мой путь"), systemImage: "person.crop.circle")
                                 .lineLimit(1)
                         }
                         .accessibilityIdentifier("current-child-button")
@@ -194,7 +194,7 @@ struct RootView: View {
                         Button(action: openParentSettings) {
                             Image(systemName: "gearshape.fill")
                         }
-                        .accessibilityLabel(copy(de: "Einstellungen", en: "Settings"))
+                        .accessibilityLabel(copy(de: "Einstellungen", en: "Settings", ru: "Настройки"))
                         .accessibilityIdentifier("parent-settings-button")
                     }
                 }
@@ -300,8 +300,8 @@ struct RootView: View {
         }
     }
 
-    private func copy(de: String, en: String) -> String {
-        learningViewModel.language == .german ? de : en
+    private func copy(de: String, en: String, ru: String) -> String {
+        learningViewModel.language.pick(de: de, en: en, ru: ru)
     }
 }
 
@@ -313,17 +313,17 @@ private struct MainTabBar: View {
         HStack(spacing: 8) {
             tabButton(
                 index: 0,
-                title: copy(de: "Uhr lernen", en: "Learn"),
+                title: copy(de: "Uhr lernen", en: "Learn", ru: "Учиться"),
                 systemImage: "clock.fill",
                 accessibilityIdentifier: "learn-tab"
             )
             tabButton(
                 index: 1,
-                title: copy(de: "Helden-Labor", en: "Hero Lab"),
+                title: copy(de: "Helden-Labor", en: "Hero Lab", ru: "Лаборатория героев"),
                 systemImage: "sparkles.rectangle.stack.fill",
                 accessibilityIdentifier: "hero-lab-tab"
             )
-            tabButton(index: 2, title: copy(de: "Lernreise", en: "Journey"),
+            tabButton(index: 2, title: copy(de: "Lernreise", en: "Journey", ru: "Путь"),
                       systemImage: "map.fill", accessibilityIdentifier: "journey-tab")
         }
         .padding(.horizontal, 16)
@@ -378,7 +378,7 @@ private struct MainTabBar: View {
         .accessibilityAddTraits(selection == index ? .isSelected : [])
     }
 
-    private func copy(de: String, en: String) -> String {
-        language == .german ? de : en
+    private func copy(de: String, en: String, ru: String) -> String {
+        language.pick(de: de, en: en, ru: ru)
     }
 }

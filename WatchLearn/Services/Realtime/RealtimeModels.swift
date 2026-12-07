@@ -29,7 +29,25 @@ enum RealtimeConstants {
 enum RealtimeCoachLanguage: String, Codable, CaseIterable, Sendable {
     case german = "de"
     case english = "en"
+    case russian = "ru"
     case bilingual = "de-en"
+
+    func pick(de: String, en: String, ru: String) -> String {
+        switch self {
+        case .german, .bilingual: de
+        case .english: en
+        case .russian: ru
+        }
+    }
+
+    /// The managed backend accepts one spoken language per session.
+    var backendCode: String {
+        switch self {
+        case .german, .bilingual: "de"
+        case .english: "en"
+        case .russian: "ru"
+        }
+    }
 }
 
 enum RealtimeVoice: String, Codable, CaseIterable, Sendable {

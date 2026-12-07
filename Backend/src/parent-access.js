@@ -6,7 +6,7 @@ export const AGREEMENT_VERSION = '2026-09-11.2';
 export const accessRef = (db, who) => db.collection('parentAccess').doc(who.uid);
 
 export function consentInput(input) {
-  if (input?.version !== AGREEMENT_VERSION || !['de', 'en'].includes(input.locale)
+  if (input?.version !== AGREEMENT_VERSION || !['de', 'en', 'ru'].includes(input.locale)
       || input.guardian !== true || input.privacyAcknowledged !== true || input.termsAccepted !== true
       || typeof input.voice !== 'boolean' || typeof input.hero !== 'boolean'
       || typeof input.adultTestOnly !== 'boolean'

@@ -49,7 +49,7 @@ struct HeroLabView: View {
                             withAnimation { showingChoices.toggle() }
                         } label: {
                             HStack {
-                                Text(copy(de: "Eigenschaften auswählen (optional)", en: "Choose extra details (optional)"))
+                                Text(copy(de: "Eigenschaften auswählen (optional)", en: "Choose extra details (optional)", ru: "Выбери детали (по желанию)"))
                                     .multilineTextAlignment(.leading)
                                 Spacer()
                                 Image(systemName: showingChoices ? "chevron.up" : "chevron.down")
@@ -60,7 +60,7 @@ struct HeroLabView: View {
                         .buttonStyle(.plain)
                         .font(.headline)
                         .foregroundStyle(.indigo)
-                        .accessibilityValue(showingChoices ? copy(de: "Geöffnet", en: "Expanded") : copy(de: "Geschlossen", en: "Collapsed"))
+                        .accessibilityValue(showingChoices ? copy(de: "Geöffnet", en: "Expanded", ru: "Развёрнуто") : copy(de: "Geschlossen", en: "Collapsed", ru: "Свёрнуто"))
                         .accessibilityIdentifier("hero-optional-choices")
                         if showingChoices { choices }
                         if viewModel.latestImageData != nil {
@@ -93,20 +93,20 @@ struct HeroLabView: View {
                             notification: .announcement,
                             argument: copy(
                                 de: "Dein neues Heldenbild ist fertig.",
-                                en: "Your new hero picture is ready."
+                                en: "Your new hero picture is ready.", ru: "Твоя новая картинка с героем готова."
                             )
                         )
                     }
                 }
             }
-            .navigationTitle(copy(de: "Helden-Labor", en: "Hero Lab"))
+            .navigationTitle(copy(de: "Helden-Labor", en: "Hero Lab", ru: "Лаборатория героев"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbarBackground(Color(.systemBackground), for: .navigationBar)
             .toolbarBackground(.visible, for: .navigationBar)
             .toolbar {
                 ToolbarItemGroup(placement: .keyboard) {
                     Spacer()
-                    Button(copy(de: "Fertig", en: "Done")) { isDescriptionFocused = false }
+                    Button(copy(de: "Fertig", en: "Done", ru: "Готово")) { isDescriptionFocused = false }
                         .accessibilityIdentifier("hero-description-done")
                 }
                 ToolbarItem(placement: .topBarLeading) {
@@ -114,7 +114,7 @@ struct HeroLabView: View {
                         handleViewDisappearance()
                         onReturnToClock()
                     } label: {
-                        Label(copy(de: "Zur Uhr", en: "Back to clock"), systemImage: "chevron.left")
+                        Label(copy(de: "Zur Uhr", en: "Back to clock", ru: "Назад к часам"), systemImage: "chevron.left")
                     }
                     .accessibilityIdentifier("hero-back-to-clock")
                 }
@@ -150,14 +150,14 @@ struct HeroLabView: View {
             }
         }
         .alert(
-            copy(de: "Das hat noch nicht geklappt", en: "That did not work yet"),
+            copy(de: "Das hat noch nicht geklappt", en: "That did not work yet", ru: "Пока не получилось"),
             isPresented: Binding(
                 get: { viewModel.issue != nil },
                 set: { if !$0 { viewModel.clearIssue() } }
             )
         ) {
             if viewModel.issue == .parentSetupRequired {
-                Button(copy(de: "Einstellungen öffnen", en: "Open settings")) {
+                Button(copy(de: "Einstellungen öffnen", en: "Open settings", ru: "Открыть настройки")) {
                     viewModel.clearIssue()
                     requestParentAccess()
                 }
@@ -188,13 +188,13 @@ struct HeroLabView: View {
                             }
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel(copy(de: "Deinen Zeithelden groß ansehen", en: "See your Time Hero up close"))
+                    .accessibilityLabel(copy(de: "Deinen Zeithelden groß ansehen", en: "See your Time Hero up close", ru: "Посмотреть на Героя времени поближе"))
                     .accessibilityIdentifier("hero-lab-preview")
 
                     Button {
                         sharedPicture = heroPresentation(data)
                     } label: {
-                        Label(copy(de: "Heldenbild speichern oder teilen", en: "Save or share your hero"), systemImage: "square.and.arrow.up")
+                        Label(copy(de: "Heldenbild speichern oder teilen", en: "Save or share your hero", ru: "Сохранить героя или поделиться"), systemImage: "square.and.arrow.up")
                     }
                     .buttonStyle(HeroButtonStyle(color: .indigo, isProminent: false))
                     .accessibilityIdentifier("hero-share-button")
@@ -209,27 +209,27 @@ struct HeroLabView: View {
             Button {
                 presentedPicture = coloringPresentation(coloring)
             } label: {
-                Label(copy(de: "Ausmalbild ansehen und speichern", en: "View and save coloring page"), systemImage: "pencil.and.outline")
+                Label(copy(de: "Ausmalbild ansehen und speichern", en: "View and save coloring page", ru: "Открыть и сохранить раскраску"), systemImage: "pencil.and.outline")
             }
             .buttonStyle(HeroButtonStyle(color: .indigo, isProminent: false))
             .accessibilityIdentifier("hero-coloring-preview")
         } else {
             Button(action: createColoringPage) {
-                Label(copy(de: "Ausmalbild mit Uhr erstellen", en: "Create a coloring page with a clock"), systemImage: "pencil.and.outline")
+                Label(copy(de: "Ausmalbild mit Uhr erstellen", en: "Create a coloring page with a clock", ru: "Сделать раскраску с часами"), systemImage: "pencil.and.outline")
             }
             .buttonStyle(HeroButtonStyle(color: .indigo, isProminent: false))
             .disabled(viewModel.isBusy || viewModel.isRecording || !isOnlineEnabled)
             .accessibilityIdentifier("hero-coloring-generate")
             if viewModel.phase == .coloring {
-                ProgressView(copy(de: "Dein Ausmalbild entsteht …", en: "Creating your coloring page …"))
+                ProgressView(copy(de: "Dein Ausmalbild entsteht …", en: "Creating your coloring page …", ru: "Создаём твою раскраску …"))
                     .accessibilityIdentifier("hero-coloring-status")
-                Button(copy(de: "Abbrechen", en: "Cancel")) { viewModel.cancelCloudWork() }
+                Button(copy(de: "Abbrechen", en: "Cancel", ru: "Отмена")) { viewModel.cancelCloudWork() }
                     .frame(minHeight: 44)
                     .accessibilityIdentifier("hero-coloring-cancel")
             } else {
                 Text(copy(
                     de: "Dein Held und eine große Uhr zum Ausmalen. Dafür wird dein Heldenbild noch einmal online verarbeitet. Dein Original bleibt erhalten.",
-                    en: "Your hero and a big clock to color. This sends your hero picture online again. Your original stays saved."
+                    en: "Your hero and a big clock to color. This sends your hero picture online again. Your original stays saved.", ru: "Твой герой и большие часы для раскрашивания. Для этого картинка с героем снова отправится в интернет. Оригинал останется сохранённым."
                 ))
                 .font(.footnote)
                 .foregroundStyle(.secondary)
@@ -247,13 +247,13 @@ struct HeroLabView: View {
 
                 VStack(alignment: .leading, spacing: 6) {
                     Text(isOnlineEnabled
-                         ? copy(de: "Online-Bilder sind eingeschaltet", en: "Online pictures are enabled")
-                         : copy(de: "Online-Bilder sind ausgeschaltet", en: "Online pictures are off"))
+                         ? copy(de: "Online-Bilder sind eingeschaltet", en: "Online pictures are enabled", ru: "Онлайн-картинки включены")
+                         : copy(de: "Online-Bilder sind ausgeschaltet", en: "Online pictures are off", ru: "Онлайн-картинки выключены"))
                         .font(.system(.headline, design: .rounded, weight: .bold))
 
                     Text(copy(
                         de: "Schreiben und Auswählen geht offline. Zum Einsprechen und Erstellen meldet sich eine erwachsene Person in den Einstellungen an.",
-                        en: "Writing and choosing details work offline. To speak your idea and create pictures, a parent signs in through Settings."
+                        en: "Writing and choosing details work offline. To speak your idea and create pictures, a parent signs in through Settings.", ru: "Писать и выбирать детали можно без интернета. Чтобы рассказать идею голосом и создавать картинки, родитель входит через «Настройки»."
                     ))
                     .font(.system(.subheadline, design: .rounded))
                     .foregroundStyle(.secondary)
@@ -261,7 +261,7 @@ struct HeroLabView: View {
                     if !isOnlineEnabled {
                         Button(action: requestParentAccess) {
                             Label(
-                                copy(de: "Einstellungen öffnen", en: "Open settings"),
+                                copy(de: "Einstellungen öffnen", en: "Open settings", ru: "Открыть настройки"),
                                 systemImage: "gearshape.fill"
                             )
                         }
@@ -277,28 +277,28 @@ struct HeroLabView: View {
     private var choices: some View {
         VStack(spacing: 16) {
             choiceGrid(
-                title: copy(de: "Wie sieht dein Held aus?", en: "What does your hero look like?"),
+                title: copy(de: "Wie sieht dein Held aus?", en: "What does your hero look like?", ru: "Как выглядит твой герой?"),
                 options: HeroSkinTone.allCases,
                 selection: $viewModel.design.skinTone,
                 label: { $0.title(in: language) },
                 icon: { _ in "face.smiling.fill" }
             )
             choiceGrid(
-                title: copy(de: "Wähle eine Kraft", en: "Choose a power"),
+                title: copy(de: "Wähle eine Kraft", en: "Choose a power", ru: "Выбери суперсилу"),
                 options: HeroPower.allCases,
                 selection: $viewModel.design.power,
                 label: { $0.title(in: language) },
                 icon: { $0.systemImage }
             )
             choiceGrid(
-                title: copy(de: "Wähle die Ausrüstung", en: "Choose the gear"),
+                title: copy(de: "Wähle die Ausrüstung", en: "Choose the gear", ru: "Выбери снаряжение"),
                 options: HeroGear.allCases,
                 selection: $viewModel.design.gear,
                 label: { $0.title(in: language) },
                 icon: { $0.systemImage }
             )
             choiceGrid(
-                title: copy(de: "Wähle die Action-Welt", en: "Choose the action world"),
+                title: copy(de: "Wähle die Action-Welt", en: "Choose the action world", ru: "Выбери мир для приключения"),
                 options: HeroScene.allCases,
                 selection: $viewModel.design.scene,
                 label: { $0.title(in: language) },
@@ -359,12 +359,12 @@ struct HeroLabView: View {
     private var descriptionCard: some View {
         KidCard {
             VStack(alignment: .leading, spacing: 12) {
-                Text(copy(de: "Beschreibe deinen Helden", en: "Describe your hero"))
+                Text(copy(de: "Beschreibe deinen Helden", en: "Describe your hero", ru: "Опиши своего героя"))
                     .font(.system(.title3, design: .rounded, weight: .heavy))
                     .accessibilityIdentifier("hero-description-title")
                 Text(copy(
                     de: "Erzähl oder schreib, wie dein Held aussehen soll und was er kann. Danach kannst du weitere Eigenschaften auswählen – oder gleich dein Bild erstellen.",
-                    en: "Tell us or write what your hero looks like and what they can do. Then choose extra details if you like, or create your picture straight away."
+                    en: "Tell us or write what your hero looks like and what they can do. Then choose extra details if you like, or create your picture straight away.", ru: "Расскажи или напиши, как выглядит твой герой и что он умеет. Потом, если хочешь, выбери детали — или сразу создай картинку."
                 ))
                 .font(.system(.subheadline, design: .rounded))
                 .foregroundStyle(.secondary)
@@ -373,7 +373,7 @@ struct HeroLabView: View {
 
                 ZStack(alignment: .topLeading) {
                     if viewModel.descriptionText.isEmpty {
-                        Text(copy(de: "Deine Helden-Idee …", en: "Your hero idea …"))
+                        Text(copy(de: "Deine Helden-Idee …", en: "Your hero idea …", ru: "Идея твоего героя …"))
                             .foregroundStyle(.tertiary)
                             .padding(.horizontal, 9)
                             .padding(.vertical, 12)
@@ -395,7 +395,7 @@ struct HeroLabView: View {
                 Button(action: toggleVoice) {
                     Label(
                         viewModel.isRecording
-                            ? copy(de: "Stopp – Idee übernehmen", en: "Stop and use my idea")
+                            ? copy(de: "Stopp – Idee übernehmen", en: "Stop and use my idea", ru: "Стоп, использовать мою идею")
                             : voiceButtonLabel,
                         systemImage: viewModel.isRecording ? "stop.circle.fill" : "mic.circle.fill"
                     )
@@ -416,7 +416,7 @@ struct HeroLabView: View {
             TimelineView(.animation(minimumInterval: 0.1)) { _ in
                 VStack(alignment: .leading, spacing: 9) {
                     HStack {
-                        Label(copy(de: "Ich höre dir zu!", en: "I'm listening!"), systemImage: "mic.fill")
+                        Label(copy(de: "Ich höre dir zu!", en: "I'm listening!", ru: "Я слушаю!"), systemImage: "mic.fill")
                         Spacer()
                         Text("\(viewModel.recordingSecondsRemaining) s")
                             .monospacedDigit()
@@ -424,9 +424,9 @@ struct HeroLabView: View {
                     .font(.system(.headline, design: .rounded, weight: .bold))
                     ProgressView(value: viewModel.microphoneLevel)
                         .tint(.red)
-                        .accessibilityLabel(copy(de: "Mikrofonpegel", en: "Microphone level"))
+                        .accessibilityLabel(copy(de: "Mikrofonpegel", en: "Microphone level", ru: "Уровень микрофона"))
                     Text(copy(de: "Beschreibe deinen Helden. Tippe auf Stopp, wenn du fertig bist.",
-                              en: "Describe your hero. Tap Stop when you're ready."))
+                              en: "Describe your hero. Tap Stop when you're ready.", ru: "Опиши своего героя. Нажми «Стоп», когда закончишь."))
                         .font(.subheadline)
                 }
                 .padding(12)
@@ -435,14 +435,14 @@ struct HeroLabView: View {
             }
             .accessibilityIdentifier("hero-recording-status")
         } else if viewModel.isRecording {
-            ProgressView(copy(de: "Mikrofon wird vorbereitet …", en: "Getting the microphone ready …"))
+            ProgressView(copy(de: "Mikrofon wird vorbereitet …", en: "Getting the microphone ready …", ru: "Готовим микрофон …"))
         } else if viewModel.phase == .transcribing {
             ProgressView(copy(de: "Aufgenommen! Ich schreibe deine Beschreibung auf …",
-                              en: "Got it! Writing down your description …"))
+                              en: "Got it! Writing down your description …", ru: "Понял! Записываю твоё описание …"))
                 .accessibilityIdentifier("hero-transcribing-status")
         } else if viewModel.voiceDescriptionAccepted {
             Label(copy(de: "Beschreibung übernommen – du kannst sie noch ändern.",
-                       en: "Description added — you can still change it."), systemImage: "checkmark.circle.fill")
+                       en: "Description added — you can still change it.", ru: "Описание добавлено — его ещё можно изменить."), systemImage: "checkmark.circle.fill")
                 .foregroundStyle(.green)
                 .font(.subheadline)
                 .accessibilityIdentifier("hero-description-accepted")
@@ -454,7 +454,7 @@ struct HeroLabView: View {
             VStack(spacing: 14) {
                 Text(viewModel.descriptionText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
                      ? viewModel.design.childSummary(in: language)
-                     : copy(de: "Deine Idee wird zu deinem Heldenbild", en: "Your idea becomes your hero picture"))
+                     : copy(de: "Deine Idee wird zu deinem Heldenbild", en: "Your idea becomes your hero picture", ru: "Твоя идея превращается в картинку с героем"))
                     .font(.system(.headline, design: .rounded, weight: .bold))
                     .multilineTextAlignment(.center)
                     .foregroundStyle(.indigo)
@@ -464,7 +464,7 @@ struct HeroLabView: View {
                         .controlSize(.large)
                     Text(copy(
                         de: "Dein Held springt gleich ins Bild …",
-                        en: "Your hero is about to leap into the picture …"
+                        en: "Your hero is about to leap into the picture …", ru: "Твой герой вот-вот запрыгнет в картинку …"
                     ))
                     .font(.system(.headline, design: .rounded, weight: .bold))
                     .multilineTextAlignment(.center)
@@ -473,7 +473,7 @@ struct HeroLabView: View {
 
                 Button(action: createHero) {
                     Label(
-                        copy(de: "Neues Action-Bild erstellen", en: "Create a new action picture"),
+                        copy(de: "Neues Action-Bild erstellen", en: "Create a new action picture", ru: "Создать новую картинку с приключением"),
                         systemImage: "sparkles.rectangle.stack.fill"
                     )
                 }
@@ -484,7 +484,7 @@ struct HeroLabView: View {
                 if viewModel.latestImageData != nil {
                     Button(action: selectBackground) {
                         Label(
-                            copy(de: "Als Uhren-Hintergrund benutzen", en: "Use as my clock background"),
+                            copy(de: "Als Uhren-Hintergrund benutzen", en: "Use as my clock background", ru: "Сделать фоном для часов"),
                             systemImage: "checkmark.circle.fill"
                         )
                     }
@@ -495,7 +495,7 @@ struct HeroLabView: View {
 
                 Text(copy(
                     de: "Vor dem Anzeigen prüft die App deine Beschreibung und das fertige Bild. Dein Heldenbild wird auf diesem Gerät gespeichert. Wenn du ein Ausmalbild erstellst, wird es erneut online verarbeitet.",
-                    en: "Before showing it, the app checks your description and the finished picture. Your hero picture is saved on this device. Creating a coloring page sends it online again."
+                    en: "Before showing it, the app checks your description and the finished picture. Your hero picture is saved on this device. Creating a coloring page sends it online again.", ru: "Перед показом приложение проверяет твоё описание и готовую картинку. Картинка с героем сохраняется на этом устройстве. Чтобы сделать раскраску, её снова отправляют в интернет."
                 ))
                 .font(.system(.footnote, design: .rounded))
                 .foregroundStyle(.secondary)
@@ -507,9 +507,9 @@ struct HeroLabView: View {
     private var voiceButtonLabel: String {
         switch viewModel.phase {
         case .transcribing:
-            copy(de: "Idee wird aufgeschrieben …", en: "Writing down the idea …")
+            copy(de: "Idee wird aufgeschrieben …", en: "Writing down the idea …", ru: "Записываю идею …")
         default:
-            copy(de: "Beschreibe deinen Helden", en: "Describe your hero")
+            copy(de: "Beschreibe deinen Helden", en: "Describe your hero", ru: "Опиши своего героя")
         }
     }
 
@@ -557,11 +557,11 @@ struct HeroLabView: View {
     }
 
     private func heroPresentation(_ data: Data) -> HeroImagePresentation {
-        HeroImagePresentation(data: data, title: copy(de: "Dein Zeitheld", en: "Your Time Hero"))
+        HeroImagePresentation(data: data, title: copy(de: "Dein Zeitheld", en: "Your Time Hero", ru: "Твой Герой времени"))
     }
 
     private func coloringPresentation(_ data: Data) -> HeroImagePresentation {
-        HeroImagePresentation(data: data, title: copy(de: "Dein Ausmalbild", en: "Your coloring page"))
+        HeroImagePresentation(data: data, title: copy(de: "Dein Ausmalbild", en: "Your coloring page", ru: "Твоя раскраска"))
     }
 
     private func selectBackground() {
@@ -591,7 +591,7 @@ struct HeroLabView: View {
         }
     }
 
-    private func copy(de: String, en: String) -> String {
-        language == .german ? de : en
+    private func copy(de: String, en: String, ru: String) -> String {
+        language.pick(de: de, en: en, ru: ru)
     }
 }

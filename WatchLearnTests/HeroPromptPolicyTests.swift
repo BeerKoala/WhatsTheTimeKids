@@ -124,4 +124,24 @@ final class HeroPromptPolicyTests: XCTestCase {
         )
         XCTAssertTrue(prompt.contains("use only the selected traits"))
     }
+
+    func testRussianDescriptionsKeepTheSameSafetyRules() throws {
+        for unsafe in ["Герой с мечом", "У него два ножа", "Он стреляет", "Кровь на плаще", "Герой убивает монстров"] {
+            XCTAssertThrowsError(try HeroPromptPolicy.sanitize(unsafe), unsafe) {
+                XCTAssertEqual($0 as? HeroPromptPolicyError, .unsafeAction)
+            }
+        }
+        XCTAssertThrowsError(try HeroPromptPolicy.sanitize("Как Человек-паук")) {
+            XCTAssertEqual($0 as? HeroPromptPolicyError, .existingCharacter)
+        }
+        for personal in ["Меня зовут Маша", "Мой адрес: улица Ленина", "Я хожу в детский сад"] {
+            XCTAssertThrowsError(try HeroPromptPolicy.sanitize(personal), personal) {
+                XCTAssertEqual($0 as? HeroPromptPolicyError, .personalInformation)
+            }
+        }
+        // Look-alike words stay usable.
+        for friendly in ["Герой мечтает летать", "Демонстрирует силу ветра", "Спит на кровати", "Стрела света"] {
+            XCTAssertNoThrow(try HeroPromptPolicy.sanitize(friendly), friendly)
+        }
+    }
 }

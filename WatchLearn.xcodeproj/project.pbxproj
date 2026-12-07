@@ -161,6 +161,7 @@
 		7B83F1FEF88BE3D2E84985D3 /* HeroDescriptionRecorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeroDescriptionRecorder.swift; sourceTree = "<group>"; };
 		83C510BC34997CDD394173B5 /* WatchLearn.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WatchLearn.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		856295118374C83BE06310D9 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		49345B209B441FE16027C85B /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		85C6EA4A106226F8402ADBE7 /* LiveAnalogClockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveAnalogClockView.swift; sourceTree = "<group>"; };
 		88C31ABBF93E136A2B272E04 /* RealtimeServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RealtimeServiceTests.swift; sourceTree = "<group>"; };
 		8A037DE0D03F8A08AE48BC10 /* ChildJourneyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChildJourneyTests.swift; sourceTree = "<group>"; };
@@ -591,6 +592,7 @@
 				Base,
 				de,
 				en,
+				ru,
 			);
 			mainGroup = B5693BBE6F2DFC1D204AEB62;
 			minimizedProjectReferenceProxies = 1;
@@ -748,6 +750,7 @@
 			children = (
 				1972F3F316839A93F320D4C8 /* de */,
 				856295118374C83BE06310D9 /* en */,
+				49345B209B441FE16027C85B /* ru */,
 			);
 			name = InfoPlist.strings;
 			sourceTree = "<group>";

@@ -117,6 +117,7 @@ final class ChildJourneyTests: XCTestCase {
         XCTAssertEqual(ParentPreferences.deviceLanguage(preferredLanguages: ["de-DE", "en-US"]), .german)
         XCTAssertEqual(ParentPreferences.deviceLanguage(preferredLanguages: ["en-GB", "de-DE"]), .english)
         XCTAssertEqual(ParentPreferences.deviceLanguage(preferredLanguages: ["fr-FR"]), .english)
+        XCTAssertEqual(ParentPreferences.deviceLanguage(preferredLanguages: ["ru-RU", "en-US"]), .russian)
         XCTAssertEqual(ParentPreferences.deviceLanguage(preferredLanguages: []), .english)
     }
 }

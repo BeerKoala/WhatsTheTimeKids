@@ -4,8 +4,8 @@
 
 # WatchLearn
 
-A playful iPhone and iPad app for learning to read an analog clock, in German
-and English. Built as an open-source experiment and shared under the MIT license.
+A playful iPhone and iPad app for learning to read an analog clock, in German,
+English and Russian. Built as an open-source experiment and shared under the MIT license.
 
 [![iOS CI](https://github.com/appdess/zeitheld/actions/workflows/ci.yml/badge.svg)](https://github.com/appdess/zeitheld/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/appdess/zeitheld/actions/workflows/codeql.yml/badge.svg)](https://github.com/appdess/zeitheld/actions/workflows/codeql.yml)

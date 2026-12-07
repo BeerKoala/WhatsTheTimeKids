@@ -11,10 +11,13 @@ enum HeroSkinTone: String, CaseIterable, Codable, Identifiable, Sendable {
         switch (self, language) {
         case (.deep, .german): "Dunkle Haut"
         case (.deep, .english): "Deep skin tone"
+        case (.deep, .russian): "Тёмная кожа"
         case (.warm, .german): "Warme Haut"
         case (.warm, .english): "Warm skin tone"
+        case (.warm, .russian): "Смуглая кожа"
         case (.light, .german): "Helle Haut"
         case (.light, .english): "Light skin tone"
+        case (.light, .russian): "Светлая кожа"
         }
     }
 
@@ -39,12 +42,16 @@ enum HeroPower: String, CaseIterable, Codable, Identifiable, Sendable {
         switch (self, language) {
         case (.fireFlight, .german): "Feuerflug"
         case (.fireFlight, .english): "Fire flight"
+        case (.fireFlight, .russian): "Огненный полёт"
         case (.oceanDash, .german): "Wellen-Sprint"
         case (.oceanDash, .english): "Wave dash"
+        case (.oceanDash, .russian): "Рывок по волнам"
         case (.starGlow, .german): "Sternenlicht"
         case (.starGlow, .english): "Star glow"
+        case (.starGlow, .russian): "Звёздное сияние"
         case (.stormBounce, .german): "Wolken-Sprung"
         case (.stormBounce, .english): "Cloud bounce"
+        case (.stormBounce, .russian): "Прыжок по облакам"
         }
     }
 
@@ -79,12 +86,16 @@ enum HeroGear: String, CaseIterable, Codable, Identifiable, Sendable {
         switch (self, language) {
         case (.windCape, .german): "Wind-Umhang"
         case (.windCape, .english): "Wind cape"
+        case (.windCape, .russian): "Плащ ветра"
         case (.rocketBoots, .german): "Raketenstiefel"
         case (.rocketBoots, .english): "Rocket boots"
+        case (.rocketBoots, .russian): "Ракетные ботинки"
         case (.clockGauntlets, .german): "Zeit-Handschuhe"
         case (.clockGauntlets, .english): "Time gloves"
+        case (.clockGauntlets, .russian): "Перчатки времени"
         case (.glowSuit, .german): "Leuchtanzug"
         case (.glowSuit, .english): "Glow suit"
+        case (.glowSuit, .russian): "Светящийся костюм"
         }
     }
 
@@ -119,12 +130,16 @@ enum HeroScene: String, CaseIterable, Codable, Identifiable, Sendable {
         switch (self, language) {
         case (.clockCity, .german): "Uhrenstadt"
         case (.clockCity, .english): "Clock city"
+        case (.clockCity, .russian): "Город часов"
         case (.fireSky, .german): "Feuerhimmel"
         case (.fireSky, .english): "Fire sky"
+        case (.fireSky, .russian): "Огненное небо"
         case (.moonBridge, .german): "Mondbrücke"
         case (.moonBridge, .english): "Moon bridge"
+        case (.moonBridge, .russian): "Лунный мост"
         case (.oceanCliffs, .german): "Meeresklippen"
         case (.oceanCliffs, .english): "Ocean cliffs"
+        case (.oceanCliffs, .russian): "Скалы у океана"
         }
     }
 
@@ -158,6 +173,8 @@ struct HeroDesign: Codable, Equatable, Sendable {
         case .german:
             "\(skinTone.title(in: language)), \(power.title(in: language)), \(gear.title(in: language)), \(scene.title(in: language))"
         case .english:
+            "\(skinTone.title(in: language)), \(power.title(in: language)), \(gear.title(in: language)), \(scene.title(in: language))"
+        case .russian:
             "\(skinTone.title(in: language)), \(power.title(in: language)), \(gear.title(in: language)), \(scene.title(in: language))"
         }
     }

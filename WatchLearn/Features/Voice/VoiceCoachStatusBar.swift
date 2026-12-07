@@ -41,7 +41,7 @@ struct VoiceCoachStatusBar: View {
             .tint(.red)
             .accessibilityLabel(copy(
                 de: "Zeithelden stoppen",
-                en: "Stop talking to Time Hero"
+                en: "Stop talking to Time Hero", ru: "Закончить разговор с Героем времени"
             ))
             .accessibilityIdentifier("voice-stop-button")
         }
@@ -83,17 +83,17 @@ struct VoiceCoachStatusBar: View {
     private var statusTitle: String {
         switch coordinator.phase {
         case .requestingPermission:
-            copy(de: "Mikrofon-Freigabe", en: "Microphone permission")
+            copy(de: "Mikrofon-Freigabe", en: "Microphone permission", ru: "Доступ к микрофону")
         case .connecting:
             coordinator.connectionAttempt > 1
-                ? copy(de: "Verbinde erneut (\(coordinator.connectionAttempt)/3) …", en: "Reconnecting (\(coordinator.connectionAttempt)/3)…")
-                : copy(de: "Verbindung zu deinem Zeithelden …", en: "Connecting to your Time Hero…")
+                ? copy(de: "Verbinde erneut (\(coordinator.connectionAttempt)/3) …", en: "Reconnecting (\(coordinator.connectionAttempt)/3)…", ru: "Переподключение (\(coordinator.connectionAttempt)/3)…")
+                : copy(de: "Verbindung zu deinem Zeithelden …", en: "Connecting to your Time Hero…", ru: "Подключаемся к Герою времени…")
         case .listening:
-            copy(de: "Du bist dran – ich höre zu", en: "Your turn — I’m listening")
+            copy(de: "Du bist dran – ich höre zu", en: "Your turn — I’m listening", ru: "Твоя очередь — я слушаю")
         case .childSpeaking:
-            copy(de: "Ich kann dich hören", en: "I can hear you")
+            copy(de: "Ich kann dich hören", en: "I can hear you", ru: "Я тебя слышу")
         case .coachSpeaking:
-            copy(de: "Dein Zeitheld spricht", en: "Time Hero is speaking")
+            copy(de: "Dein Zeitheld spricht", en: "Time Hero is speaking", ru: "Герой времени говорит")
         case let .failed(message): message
         case .idle: ""
         }
@@ -106,11 +106,11 @@ struct VoiceCoachStatusBar: View {
         case .coachSpeaking:
             ""
         case .failed:
-            copy(de: "Bericht in Einstellungen → Verbindungsberichte.", en: "Report in Settings → Connection reports.")
+            copy(de: "Bericht in Einstellungen → Verbindungsberichte.", en: "Report in Settings → Connection reports.", ru: "Сообщить можно в «Настройки» → «Отчёты о соединении».")
         default:
             copy(
                 de: "Der rote Stopp-Knopf schaltet das Mikrofon immer aus.",
-                en: "The red stop button always turns the microphone off."
+                en: "The red stop button always turns the microphone off.", ru: "Красная кнопка «Стоп» всегда выключает микрофон."
             )
         }
     }
@@ -126,7 +126,7 @@ struct VoiceCoachStatusBar: View {
         }
     }
 
-    private func copy(de: String, en: String) -> String {
-        language == .german ? de : en
+    private func copy(de: String, en: String, ru: String) -> String {
+        language.pick(de: de, en: en, ru: ru)
     }
 }

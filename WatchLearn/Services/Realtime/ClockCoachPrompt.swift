@@ -8,6 +8,8 @@ enum ClockCoachPrompt {
             languageRule = "Speak German. Use very simple German words suitable for a five-year-old."
         case .english:
             languageRule = "Speak English. Use very simple English words suitable for a five-year-old."
+        case .russian:
+            languageRule = "Speak Russian. Use very simple Russian words suitable for a five-year-old. Russian names the NEXT hour: половина пятого=4:30, четверть пятого=4:15, без четверти пять=4:45."
         case .bilingual:
             languageRule = "Use German first, then repeat the key idea in short, simple English."
         }

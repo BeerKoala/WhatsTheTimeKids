@@ -25,12 +25,16 @@ public enum HeroTheme: String, CaseIterable, Codable, Identifiable, Sendable {
         switch (self, language) {
         case (.skyGuardian, .german): "Himmelswächter"
         case (.skyGuardian, .english): "Sky Guardian"
+        case (.skyGuardian, .russian): "Небесный страж"
         case (.oceanExplorer, .german): "Meeresforscher"
         case (.oceanExplorer, .english): "Ocean Explorer"
+        case (.oceanExplorer, .russian): "Исследователь океана"
         case (.starInventor, .german): "Sternenerfinderin"
         case (.starInventor, .english): "Star Inventor"
+        case (.starInventor, .russian): "Звёздная изобретательница"
         case (.emberRider, .german): "Glutreiter"
         case (.emberRider, .english): "Ember Rider"
+        case (.emberRider, .russian): "Огненный всадник"
         }
     }
 }

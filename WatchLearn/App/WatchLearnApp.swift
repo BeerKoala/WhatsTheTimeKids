@@ -82,7 +82,7 @@ struct WatchLearnApp: App {
         let journeyDefaults: UserDefaults? = .standard
         #endif
         let journeys = ChildJourneyStore(defaults: journeyDefaults, initialProgress: progressStore?.load(),
-            defaultName: preferences.language == .german ? "Mein Zeitheld" : "My Time Hero")
+            defaultName: preferences.language.pick(de: "Mein Zeitheld", en: "My Time Hero", ru: "Мой Герой времени"))
         _preferences = State(initialValue: preferences)
         _learningViewModel = State(initialValue: LearningViewModel(
             language: preferences.language.learningLanguage,
@@ -119,20 +119,32 @@ struct WatchLearnApp: App {
 
 extension InterfaceLanguage {
     var learningLanguage: LearningLanguage {
-        self == .german ? .german : .english
+        switch self {
+        case .german: .german
+        case .english: .english
+        case .russian: .russian
+        }
     }
 
     var realtimeLanguage: RealtimeCoachLanguage {
-        self == .german ? .german : .english
+        learningLanguage.realtimeLanguage
     }
 }
 
 extension LearningLanguage {
     var interfaceLanguage: InterfaceLanguage {
-        self == .german ? .german : .english
+        switch self {
+        case .german: .german
+        case .english: .english
+        case .russian: .russian
+        }
     }
 
     var realtimeLanguage: RealtimeCoachLanguage {
-        self == .german ? .german : .english
+        switch self {
+        case .german: .german
+        case .english: .english
+        case .russian: .russian
+        }
     }
 }

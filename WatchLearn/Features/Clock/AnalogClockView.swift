@@ -91,10 +91,14 @@ public struct AnalogClockView: View {
             "Der lange Zeiger zeigt auf 12. Der kurze Zeiger zeigt auf \(hour)."
         case (.english, 0):
             "The long hand points to 12. The short hand points to \(hour)."
+        case (.russian, 0):
+            "Длинная стрелка показывает на 12. Короткая стрелка показывает на \(hour)."
         case (.german, _):
             "Der lange Zeiger zeigt auf \(minuteNumber). Der kurze Zeiger steht zwischen \(hour) und \(nextHour)."
         case (.english, _):
             "The long hand points to \(minuteNumber). The short hand is between \(hour) and \(nextHour)."
+        case (.russian, _):
+            "Длинная стрелка показывает на \(minuteNumber). Короткая стрелка стоит между \(hour) и \(nextHour)."
         }
     }
 

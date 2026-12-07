@@ -43,6 +43,10 @@ struct ParentSignInFailure {
     var message: String {
         "Anmeldung fehlgeschlagen. Bitte erneut versuchen. / Sign-in failed. Please try again. [\(supportCode)]"
     }
+
+    var russianMessage: String {
+        "Не удалось войти. Попробуйте ещё раз. [\(supportCode)]"
+    }
 }
 
 struct AccountAllowance: Decodable, Sendable {
@@ -105,11 +109,18 @@ final class ParentAccount {
     private(set) var allowance: AccountAllowance?
     private(set) var busy = false
     private(set) var message: String?
+    /// Set by the parent views. Russian gets its own text; German and English
+    /// keep the combined bilingual messages.
+    var language: InterfaceLanguage = .english
     private var nonce: String?
     private var deleting = false
     private var pendingAgreement: ParentAgreement?
     var accountID: String? { signedIn ? Auth.auth().currentUser?.uid : nil }
     var isConfigured: Bool { FirebaseApp.app() != nil && ManagedServiceConfiguration.baseURL != nil }
+
+    private func localized(_ bilingual: String, ru: String) -> String {
+        language == .russian ? ru : bilingual
+    }
 
     init() {
         if FirebaseApp.app() == nil, Bundle.main.path(forResource: "GoogleService-Info", ofType: "plist") != nil {
@@ -124,18 +135,18 @@ final class ParentAccount {
         self.deleting = deleting
         nonce = nil; pendingAgreement = nil; message = nil
         guard isConfigured else {
-            nonce = nil; message = "Online-Zugang ist in dieser Installation nicht eingerichtet. / Online access is not configured in this build."
+            nonce = nil; message = localized("Online-Zugang ist in dieser Installation nicht eingerichtet. / Online access is not configured in this build.", ru: "В этой сборке онлайн-доступ не настроен.")
             return false
         }
         guard deleting || agreement?.isValid == true else {
             nonce = nil; pendingAgreement = nil
-            message = "Bitte zuerst Datenschutz und Berechtigungen prüfen. / Review privacy and permissions first."
+            message = localized("Bitte zuerst Datenschutz und Berechtigungen prüfen. / Review privacy and permissions first.", ru: "Сначала проверьте конфиденциальность и разрешения.")
             return false
         }
         pendingAgreement = agreement
         var bytes = [UInt8](repeating: 0, count: 32)
         guard SecRandomCopyBytes(kSecRandomDefault, bytes.count, &bytes) == errSecSuccess else {
-            nonce = nil; message = "Anmeldung nicht verfügbar / Sign-in unavailable"; return false
+            nonce = nil; message = localized("Anmeldung nicht verfügbar / Sign-in unavailable", ru: "Вход недоступен"); return false
         }
         let value = AppleSignInNonce(randomBytes: bytes)
         nonce = value.rawValue
@@ -187,7 +198,7 @@ final class ParentAccount {
         } catch {
             if (error as? ASAuthorizationError)?.code != .canceled {
                 let failure = ParentSignInFailure(error: error, stage: stage)
-                message = failure.message
+                message = language == .russian ? failure.russianMessage : failure.message
                 Logger(subsystem: "com.dessdynamics.watchlearn", category: "ParentAccount")
                     .error("sign_in_failed code=\(failure.supportCode, privacy: .public)")
             }
@@ -199,7 +210,7 @@ final class ParentAccount {
         do {
             allowance = try JSONDecoder().decode(AccountAllowance.self, from: await request(path: "v1/account"))
             message = nil
-        } catch { message = "Verbindung nicht verfügbar. / Connection unavailable." }
+        } catch { message = localized("Verbindung nicht verfügbar. / Connection unavailable.", ru: "Соединение недоступно.") }
     }
 
     func voiceCredential() async throws -> VoiceCoachCredential {
@@ -233,7 +244,7 @@ final class ParentAccount {
 
     func signOut() {
         do { try Auth.auth().signOut(); signedIn = false; allowance = nil; message = nil }
-        catch { message = "Abmelden fehlgeschlagen. / Sign-out failed." }
+        catch { message = localized("Abmelden fehlgeschlagen. / Sign-out failed.", ru: "Не удалось выйти.") }
     }
 
     @discardableResult

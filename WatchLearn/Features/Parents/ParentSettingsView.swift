@@ -64,9 +64,14 @@ struct ParentSettingsView: View {
                 }
 
                 Section {
-                    Toggle(copy(de: "24-Stunden-Format", en: "24-hour format", ru: "24-часовой формат"),
-                           isOn: $preferences.uses24HourClock)
-                        .accessibilityIdentifier("24-hour-clock-toggle")
+                    Toggle(copy(de: "Wie auf dem Gerät", en: "Use device setting", ru: "Как на устройстве"),
+                           isOn: $preferences.followsDeviceClockFormat)
+                        .accessibilityIdentifier("device-clock-format-toggle")
+                    if !preferences.followsDeviceClockFormat {
+                        Toggle(copy(de: "24-Stunden-Format", en: "24-hour format", ru: "24-часовой формат"),
+                               isOn: $preferences.uses24HourClock)
+                            .accessibilityIdentifier("24-hour-clock-toggle")
+                    }
                 } header: {
                     Text(copy(de: "Uhr", en: "Clock", ru: "Часы"))
                 } footer: {

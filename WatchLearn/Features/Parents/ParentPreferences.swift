@@ -50,6 +50,7 @@ final class ParentPreferences {
         static let brokerURL = "parent.broker-url"
         static let safetyIdentifier = "parent.realtime-safety-identifier"
         static let uses24HourClock = "parent.uses-24-hour-clock"
+        static let followsDeviceClockFormat = "parent.follows-device-clock-format"
     }
 
     private let secureStore: any SecureStore
@@ -68,6 +69,26 @@ final class ParentPreferences {
     /// Exercises are written from 0:00 to 23:59 instead of 1:00 to 12:59.
     var uses24HourClock: Bool {
         didSet { defaults.set(uses24HourClock, forKey: Keys.uses24HourClock) }
+    }
+
+    /// Like the language, the clock format follows iOS (Settings → General →
+    /// Date & Time, which defaults to the region) until a parent chooses one.
+    var followsDeviceClockFormat: Bool {
+        didSet {
+            defaults.set(followsDeviceClockFormat, forKey: Keys.followsDeviceClockFormat)
+            refreshDeviceClockFormat()
+        }
+    }
+
+    /// The `j` template yields the hour style the user prefers, including the
+    /// 24-Hour Time switch; an `a` (AM/PM marker) means a twelve-hour clock.
+    static func deviceUses24HourClock(locale: Locale = .autoupdatingCurrent) -> Bool {
+        let format = DateFormatter.dateFormat(fromTemplate: "j", options: 0, locale: locale) ?? ""
+        return !format.contains("a")
+    }
+
+    func refreshDeviceClockFormat() {
+        if followsDeviceClockFormat { uses24HourClock = Self.deviceUses24HourClock() }
     }
 
     var followsDeviceLanguage: Bool {
@@ -131,7 +152,12 @@ final class ParentPreferences {
         self.language = followsDevice ? Self.deviceLanguage() : (InterfaceLanguage(
             rawValue: defaults.string(forKey: Keys.language) ?? "en"
         ) ?? .english)
-        self.uses24HourClock = defaults.bool(forKey: Keys.uses24HourClock)
+        let followsDeviceClock = defaults.object(forKey: Keys.followsDeviceClockFormat) as? Bool
+            ?? (defaults.object(forKey: Keys.uses24HourClock) == nil)
+        self.followsDeviceClockFormat = followsDeviceClock
+        self.uses24HourClock = followsDeviceClock
+            ? Self.deviceUses24HourClock()
+            : defaults.bool(forKey: Keys.uses24HourClock)
         let storedBrokerURL = defaults.string(forKey: Keys.brokerURL) ?? ""
         let storedMode = CloudVoiceMode(
             rawValue: defaults.string(forKey: Keys.cloudMode) ?? "managedAccount"
@@ -288,6 +314,7 @@ final class ParentPreferences {
         try? secureStore.removeValue(for: Keys.apiKey)
         hasStoredAPIKey = false
         followsDeviceLanguage = false
+        followsDeviceClockFormat = false
         uses24HourClock = arguments.contains("--24-hour-clock")
         language = arguments.contains("--english") ? .english
             : arguments.contains("--russian") ? .russian : .german

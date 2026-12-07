@@ -74,7 +74,10 @@ struct RootView: View {
             }
         }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .active { preferences.refreshDeviceLanguage() }
+            if phase == .active {
+                preferences.refreshDeviceLanguage()
+                preferences.refreshDeviceClockFormat()
+            }
             // The system microphone prompt temporarily makes the app inactive.
             // No capture exists yet; let that permission request finish. Actual
             // backgrounding and every active-audio interruption still stop it.

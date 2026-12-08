@@ -16,6 +16,7 @@ struct RootView: View {
     @State private var pendingVoiceQuestion: TimeQuestion?
     @State private var selectedHeroBackgroundData: Data?
     @State private var voiceChildID: UUID?
+    @State private var freestyleTime = ClockTime.now()
 
     var body: some View {
         lifecycleAwareTabs
@@ -222,6 +223,12 @@ struct RootView: View {
                 onReturnToClock: { selectedTab = 0 },
                 viewModel: heroLabViewModel
             )
+        case 3:
+            FreestyleClockView(
+                time: $freestyleTime,
+                theme: learningViewModel.question.heroTheme,
+                language: learningViewModel.language
+            )
         default:
             JourneyView(model: learningViewModel, onLearn: { selectedTab = 0 }, onSettings: openParentSettings)
         }
@@ -337,6 +344,8 @@ private struct MainTabBar: View {
             }
             tabButton(index: 2, title: copy(de: "Lernreise", en: "Journey", ru: "Путь"),
                       systemImage: "map.fill", accessibilityIdentifier: "journey-tab")
+            tabButton(index: 3, title: copy(de: "Freistil", en: "Freestyle", ru: "Фристайл"),
+                      systemImage: "hand.draw.fill", accessibilityIdentifier: "freestyle-tab")
         }
         .padding(.horizontal, 16)
         .padding(.top, 8)

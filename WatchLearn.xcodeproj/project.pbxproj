@@ -21,6 +21,7 @@
 		376257728B4ECCA9C2431F81 /* OpenAIHeroImageGenerationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A0276AD58F5E1EF54F633E3 /* OpenAIHeroImageGenerationService.swift */; };
 		4007066F0CD07E93C6A75B59 /* HeroLifecycleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9E398C398CC23EF3B44FB6A /* HeroLifecycleTests.swift */; };
 		41F0C293F00D63E3D795165F /* AnalogClockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F25414C07D109CACC82E73D5 /* AnalogClockView.swift */; };
+		87B481A60CF10553041A1BB8 /* SettableClockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAB2004D5B929C1FA6CBD11A /* SettableClockView.swift */; };
 		456862CD66C882FF95A63C20 /* LiveOpenAINativeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A02E6F595B29C51F6D74E739 /* LiveOpenAINativeTests.swift */; };
 		46C421EE2B6938478F1EA2C7 /* LiveConnectionHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69AC8D339A47F0E344AF65C6 /* LiveConnectionHistory.swift */; };
 		47DBEDC9E774B89A610CA384 /* SpokenClockAnswerParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA6A3C5E69F68027295B2E13 /* SpokenClockAnswerParser.swift */; };
@@ -212,6 +213,7 @@
 		ECAF0DF2A8AEDEF726431842 /* HeroColoringPageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeroColoringPageTests.swift; sourceTree = "<group>"; };
 		F1245753068DABAC32064BD9 /* LearningModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearningModels.swift; sourceTree = "<group>"; };
 		F25414C07D109CACC82E73D5 /* AnalogClockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalogClockView.swift; sourceTree = "<group>"; };
+		DAB2004D5B929C1FA6CBD11A /* SettableClockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettableClockView.swift; sourceTree = "<group>"; };
 		F7D66BB493E8AB1508946B22 /* SpokenClockAnswerParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpokenClockAnswerParserTests.swift; sourceTree = "<group>"; };
 		F9A3E7170132398D4FBAAB5A /* HeroLabViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeroLabViewModel.swift; sourceTree = "<group>"; };
 		FBEC3A820B480D8BC5E77EBD /* WatchLearnUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchLearnUITests.swift; sourceTree = "<group>"; };
@@ -249,6 +251,7 @@
 			children = (
 				F25414C07D109CACC82E73D5 /* AnalogClockView.swift */,
 				85C6EA4A106226F8402ADBE7 /* LiveAnalogClockView.swift */,
+				DAB2004D5B929C1FA6CBD11A /* SettableClockView.swift */,
 			);
 			path = Clock;
 			sourceTree = "<group>";
@@ -677,6 +680,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				41F0C293F00D63E3D795165F /* AnalogClockView.swift in Sources */,
+				87B481A60CF10553041A1BB8 /* SettableClockView.swift in Sources */,
 				FD1C5B17A81B87653BF033E6 /* ChildJourneyStore.swift in Sources */,
 				FFCD015C5F87F7A4EA943B15 /* ClockCoachPrompt.swift in Sources */,
 				CEB7F2B7C9BE800AFBEE8B26 /* ClockTime.swift in Sources */,

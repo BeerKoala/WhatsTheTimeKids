@@ -22,6 +22,7 @@ public enum LearningStringKey: String, CaseIterable, Sendable {
     case liveClock
     case tapAnswer
     case readAloud
+    case setClockHands
 }
 
 /// Explicit in-app copy keeps the core experience bilingual even when the device
@@ -95,6 +96,9 @@ public enum LearningCopy: Sendable {
         case (.readAloud, .german): "Vorlesen"
         case (.readAloud, .english): "Read aloud"
         case (.readAloud, .russian): "Прочитать вслух"
+        case (.setClockHands, .german): "Uhrzeiger stellen"
+        case (.setClockHands, .english): "Set the clock hands"
+        case (.setClockHands, .russian): "Поставь стрелки"
         }
     }
 

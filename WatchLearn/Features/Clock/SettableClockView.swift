@@ -12,6 +12,8 @@ public struct SettableClockView: View {
     private let stepMinutes: Int
 
     @State private var draggedHand: Hand?
+    /// A touch that started away from both hands does nothing until it ends.
+    @State private var isIgnoringDrag = false
     @State private var lastFingerDegrees: Double?
     /// Unsnapped minutes while dragging, so slow movements still add up.
     @State private var dragMinutes: Double = 0
@@ -56,15 +58,20 @@ public struct SettableClockView: View {
     private func dragGesture(in size: CGSize) -> some Gesture {
         DragGesture(minimumDistance: 0)
             .onChanged { value in
+                guard !isIgnoringDrag else { return }
                 let center = CGPoint(x: size.width / 2, y: size.height / 2)
                 let finger = Self.degrees(of: value.location, around: center)
                 guard let previous = lastFingerDegrees, let grabbed = draggedHand else {
-                    // First touch: pick the hand and remember where the finger is.
-                    draggedHand = self.grabbedHand(
-                        at: value.location,
+                    // First touch: it must land on a hand, otherwise the drag is ignored.
+                    guard let hand = self.grabbedHand(
+                        at: value.startLocation,
                         center: center,
                         radius: min(size.width, size.height) * 0.46
-                    )
+                    ) else {
+                        isIgnoringDrag = true
+                        return
+                    }
+                    draggedHand = hand
                     lastFingerDegrees = finger
                     dragMinutes = minutesOfTime
                     return
@@ -81,22 +88,55 @@ public struct SettableClockView: View {
             .onEnded { _ in
                 draggedHand = nil
                 lastFingerDegrees = nil
+                isIgnoringDrag = false
             }
     }
 
-    /// Grabs the hand the finger is closest to; near the centre the short hour
-    /// hand wins, further out the long minute hand.
-    private func grabbedHand(at point: CGPoint, center: CGPoint, radius: CGFloat) -> Hand {
-        let finger = Self.degrees(of: point, around: center)
-        let distance = hypot(point.x - center.x, point.y - center.y) / max(radius, 1)
-        let toHour = Self.angularDistance(finger, time.hourHandDegrees)
-        let toMinute = Self.angularDistance(finger, time.minuteHandDegrees)
-        let nearHour = toHour < 35
-        let nearMinute = toMinute < 35
-        if nearHour && nearMinute { return distance < 0.6 ? .hour : .minute }
-        if nearHour { return .hour }
-        if nearMinute { return .minute }
-        return distance < 0.6 ? .hour : .minute
+    /// The hand under the finger, or `nil` when the touch misses both. A hand
+    /// counts as touched within a finger's width of its line, from the centre to
+    /// its tip. Where the hands overlap, the short hour hand wins near the centre.
+    private func grabbedHand(at point: CGPoint, center: CGPoint, radius: CGFloat) -> Hand? {
+        // Lengths match `AnalogClockView`; a finger is about 44 pt wide.
+        let hourLength = radius * 0.50
+        let minuteLength = radius * 0.72
+        let tolerance = max(22, radius * 0.12)
+
+        let toHour = Self.distance(from: point, toHandAt: time.hourHandDegrees,
+                                   length: hourLength, center: center)
+        let toMinute = Self.distance(from: point, toHandAt: time.minuteHandDegrees,
+                                     length: minuteLength, center: center)
+        let touchesHour = toHour <= tolerance
+        let touchesMinute = toMinute <= tolerance
+
+        switch (touchesHour, touchesMinute) {
+        case (true, true):
+            let fromCenter = hypot(point.x - center.x, point.y - center.y)
+            return fromCenter <= hourLength ? .hour : .minute
+        case (true, false): return .hour
+        case (false, true): return .minute
+        case (false, false): return nil
+        }
+    }
+
+    /// Distance from a point to a hand drawn from the centre at `degrees`.
+    private static func distance(
+        from point: CGPoint,
+        toHandAt degrees: Double,
+        length: CGFloat,
+        center: CGPoint
+    ) -> CGFloat {
+        let radians = degrees * .pi / 180
+        let tip = CGPoint(x: center.x + CGFloat(sin(radians)) * length,
+                          y: center.y - CGFloat(cos(radians)) * length)
+        let hand = CGPoint(x: tip.x - center.x, y: tip.y - center.y)
+        let finger = CGPoint(x: point.x - center.x, y: point.y - center.y)
+        let lengthSquared = hand.x * hand.x + hand.y * hand.y
+        // Position along the hand, clamped to the segment between centre and tip.
+        let along = lengthSquared > 0
+            ? min(max((finger.x * hand.x + finger.y * hand.y) / lengthSquared, 0), 1)
+            : 0
+        let closest = CGPoint(x: hand.x * along, y: hand.y * along)
+        return hypot(finger.x - closest.x, finger.y - closest.y)
     }
 
     /// Minutes since 0:00 (or 12:00 on a twelve-hour clock).
@@ -123,11 +163,6 @@ public struct SettableClockView: View {
         let radians = atan2(Double(point.x - center.x), Double(center.y - point.y))
         let degrees = radians * 180 / .pi
         return degrees < 0 ? degrees + 360 : degrees
-    }
-
-    private static func angularDistance(_ first: Double, _ second: Double) -> Double {
-        let difference = abs(first - second).truncatingRemainder(dividingBy: 360)
-        return min(difference, 360 - difference)
     }
 }
 

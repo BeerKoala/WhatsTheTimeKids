@@ -1,3 +1,10 @@
+//
+//  SettableClockView.swift
+//  WatchLearn
+//
+//  Created by Beer_Koala on 07.12.2026.
+//
+
 import SwiftUI
 import UIKit
 

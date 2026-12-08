@@ -65,5 +65,5 @@ privately as described in [SECURITY.md](SECURITY.md). See
 ## License
 
 [MIT](LICENSE) for the application source and original bundled project assets;
-see [ASSET_PROVENANCE.md](ASSET_PROVENANCE.md). Based on ZeitHeld by Alex Dess,
-also under the MIT License.
+see [ASSET_PROVENANCE.md](ASSET_PROVENANCE.md). Maintained by Andrii Kryvchykov
+([Beer_Koala](https://github.com/Beer-Koala)); based on ZeitHeld by Alex Dess, also under the MIT License.

@@ -1,3 +1,10 @@
+//
+//  WatchLearnComponents.swift
+//  WatchLearn
+//
+//  Created by Alex Dess.
+//
+
 import SwiftUI
 
 public enum WatchLearnSpacing {

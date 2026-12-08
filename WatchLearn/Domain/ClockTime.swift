@@ -1,3 +1,11 @@
+//
+//  ClockTime.swift
+//  WatchLearn
+//
+//  Created by Alex Dess.
+//  Modified by Beer_Koala.
+//
+
 import Foundation
 
 /// A time on a twelve-hour teaching clock.

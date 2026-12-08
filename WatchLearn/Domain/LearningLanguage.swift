@@ -1,3 +1,11 @@
+//
+//  LearningLanguage.swift
+//  WatchLearn
+//
+//  Created by Alex Dess.
+//  Modified by Beer_Koala.
+//
+
 import Foundation
 
 /// Languages that are available throughout the learning experience.

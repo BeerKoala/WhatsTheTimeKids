@@ -1,3 +1,10 @@
+//
+//  LearningModels.swift
+//  WatchLearn
+//
+//  Created by Alex Dess.
+//
+
 import Foundation
 
 public struct TimeQuestion: Identifiable, Equatable, Sendable {

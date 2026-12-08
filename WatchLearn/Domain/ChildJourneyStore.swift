@@ -1,3 +1,10 @@
+//
+//  ChildJourneyStore.swift
+//  WatchLearn
+//
+//  Created by Alex Dess.
+//
+
 import Foundation
 import Observation
 

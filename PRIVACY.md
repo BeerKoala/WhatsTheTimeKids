@@ -38,7 +38,7 @@ answers. Deleting the app removes all of its data from the device.
 
 ## Contact
 
-[Add the publisher's name and a contact email address before publishing.]
+Andrii Kryvchykov, developer of WatchLearn — [contact email]
 
 ## Changes
 

@@ -1,3 +1,10 @@
+//
+//  LiveAnalogClockView.swift
+//  WatchLearn
+//
+//  Created by Alex Dess.
+//
+
 import SwiftUI
 
 /// A real-time companion clock. Lessons use fixed `ClockTime` values, while this view

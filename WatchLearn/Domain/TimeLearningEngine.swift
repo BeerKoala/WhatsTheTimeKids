@@ -1,3 +1,11 @@
+//
+//  TimeLearningEngine.swift
+//  WatchLearn
+//
+//  Created by Alex Dess.
+//  Modified by Beer_Koala.
+//
+
 import Foundation
 
 /// A pure, seeded lesson engine. No network, audio, or wall-clock state enters the

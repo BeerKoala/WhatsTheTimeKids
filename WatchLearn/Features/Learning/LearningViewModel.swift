@@ -1,3 +1,11 @@
+//
+//  LearningViewModel.swift
+//  WatchLearn
+//
+//  Created by Alex Dess.
+//  Modified by Beer_Koala.
+//
+
 import Foundation
 import Observation
 

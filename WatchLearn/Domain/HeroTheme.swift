@@ -1,3 +1,10 @@
+//
+//  HeroTheme.swift
+//  WatchLearn
+//
+//  Created by Alex Dess.
+//
+
 import Foundation
 
 /// Original, generic hero identities. They deliberately avoid names or visual traits

@@ -27,9 +27,6 @@ jobs:
     timeout-minutes: 45
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.2.app/Contents/Developer
-      WATCHLEARN_RUN_LIVE_REALTIME: "0"
-      WATCHLEARN_RUN_LIVE_HERO: "0"
-      WATCHLEARN_RUN_AUDIO_ENGINE_SMOKE: "0"
     steps:
       - name: Check out
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
@@ -66,18 +63,6 @@ jobs:
             -scheme WatchLearn \
             -destination 'platform=iOS Simulator,name=iPhone 17 Pro,OS=26.2' \
             -parallel-testing-enabled NO
-
-      - name: Verify signed Release Keychain access and persistence
-        run: |
-          xcodebuild test \
-            -project WatchLearn.xcodeproj \
-            -scheme WatchLearn \
-            -configuration Release \
-            -destination 'platform=iOS Simulator,name=iPhone 17 Pro,OS=26.2' \
-            -derivedDataPath "$RUNNER_TEMP/SignedReleaseKeychainData" \
-            -parallel-testing-enabled NO \
-            ENABLE_TESTABILITY=YES \
-            -only-testing:WatchLearnTests/KeychainPreferencesTests/testRealKeychainSurvivesStoreRecreationAndDeletesOnlyItsOwnItem
 
       - name: Require green CI and CodeQL for this commit
         env:
@@ -254,4 +239,4 @@ jobs:
             "dist/$artifact_name" "dist/${artifact_name}.sha256" \
             --verify-tag \
             --generate-notes \
-            --notes "Ad-hoc signed ARM64 iOS Simulator build with verified Keychain persistence. This cannot be installed on a physical iPhone."
+            --notes "Ad-hoc signed ARM64 iOS Simulator build. This cannot be installed on a physical iPhone."

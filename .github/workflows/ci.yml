@@ -16,31 +16,8 @@ concurrency:
 
 env:
   DEVELOPER_DIR: /Applications/Xcode_26.2.app/Contents/Developer
-  WATCHLEARN_RUN_LIVE_REALTIME: "0"
-  WATCHLEARN_RUN_LIVE_HERO: "0"
-  WATCHLEARN_RUN_AUDIO_ENGINE_SMOKE: "0"
 
 jobs:
-  backend:
-    name: Backend tests and dependencies
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
-        with:
-          node-version: '22'
-          cache: npm
-          cache-dependency-path: Backend/package-lock.json
-      - name: Validate backend
-        working-directory: Backend
-        run: |
-          npm ci --ignore-scripts
-          npm test
-          npm audit --omit=dev --audit-level=moderate
-
   tests:
     name: Unit and UI tests
     runs-on: macos-26
@@ -78,20 +55,6 @@ jobs:
             -resultBundlePath TestResults/WatchLearn.xcresult \
             -parallel-testing-enabled NO \
             -enableCodeCoverage YES
-
-      - name: Verify Release privacy navigation and Keychain
-        run: |
-          xcodebuild test \
-            -project WatchLearn.xcodeproj \
-            -scheme WatchLearn \
-            -configuration Release \
-            -destination 'platform=iOS Simulator,name=iPhone 17 Pro,OS=26.2' \
-            -resultBundlePath TestResults/ReleasePrivacy.xcresult \
-            -parallel-testing-enabled NO \
-            ENABLE_TESTABILITY=YES \
-            -only-testing:WatchLearnUITests/WatchLearnUITests/testPrivacyReviewReturnsToSettingsWithoutAccepting \
-            -only-testing:WatchLearnUITests/WatchLearnUITests/testFiveMinuteTrialAndOwnKeyAreAvailableWithoutSigningIn \
-            -only-testing:WatchLearnTests/KeychainPreferencesTests/testRealKeychainSurvivesStoreRecreationAndDeletesOnlyItsOwnItem
 
       - name: Upload failed test result
         if: failure()

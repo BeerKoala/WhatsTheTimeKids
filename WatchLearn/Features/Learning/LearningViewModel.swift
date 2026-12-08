@@ -9,7 +9,6 @@ public final class LearningViewModel {
     public private(set) var engine: TimeLearningEngine
     public private(set) var evaluation: AnswerEvaluation?
     public private(set) var selectedAnswer: ClockTime?
-    private var spokenAutoAdvanceQuestionID: Int?
     private let progressStore: LearningProgressStore?
     public let journeys: ChildJourneyStore?
 
@@ -43,21 +42,6 @@ public final class LearningViewModel {
     public var canContinue: Bool { evaluation?.isCorrect == true }
 
     public func choose(_ answer: ClockTime) {
-        submit(answer, armsSpokenAutoAdvance: false)
-    }
-
-    /// Spoken times are graded by the position of the hands: «halb fünf» or
-    /// «4:30» answers a 16:30 exercise, because speech rarely names the half of the day.
-    public func chooseSpoken(_ answer: ClockTime) {
-        let target = engine.currentQuestion.time
-        let graded = target.dayHour != nil && answer.showsSameDial(as: target) ? target : answer
-        submit(graded, armsSpokenAutoAdvance: true)
-    }
-
-    private func submit(
-        _ answer: ClockTime,
-        armsSpokenAutoAdvance: Bool
-    ) {
         guard !engine.isAwaitingNextQuestion else { return }
 
         var updatedEngine = engine
@@ -69,21 +53,7 @@ public final class LearningViewModel {
             id: UUID(), date: Date(), level: engine.currentQuestion.level,
             target: engine.currentQuestion.time, answer: answer, correct: result.isCorrect
         ), masteredLevel: result.unlockedLevel != nil || result.completedCurriculum ? engine.currentQuestion.level : nil)
-        spokenAutoAdvanceQuestionID = armsSpokenAutoAdvance && result.isCorrect
-            ? updatedEngine.currentQuestion.id
-            : nil
         persistProgress()
-    }
-
-    public func continueAfterSpokenFeedback(questionID: Int) {
-        guard spokenAutoAdvanceQuestionID == questionID,
-              engine.currentQuestion.id == questionID,
-              evaluation?.isCorrect == true else { return }
-        continueLesson()
-    }
-
-    public func cancelSpokenAutoAdvance() {
-        spokenAutoAdvanceQuestionID = nil
     }
 
     public func continueLesson() {
@@ -92,7 +62,6 @@ public final class LearningViewModel {
         engine = updatedEngine
         selectedAnswer = nil
         evaluation = nil
-        spokenAutoAdvanceQuestionID = nil
         persistProgress()
     }
 
@@ -112,7 +81,6 @@ public final class LearningViewModel {
         if !engine.isAwaitingNextQuestion {
             selectedAnswer = nil
             evaluation = nil
-            spokenAutoAdvanceQuestionID = nil
         }
     }
 
@@ -122,7 +90,6 @@ public final class LearningViewModel {
         engine = updatedEngine
         selectedAnswer = nil
         evaluation = nil
-        spokenAutoAdvanceQuestionID = nil
         persistProgress()
     }
 
@@ -152,7 +119,7 @@ public final class LearningViewModel {
             restoredProgress: journeys?.selected.progress,
             seed: UInt64.random(in: UInt64.min...UInt64.max), masteryThreshold: masteryThreshold,
             uses24HourClock: engine.uses24HourClock)
-        evaluation = nil; selectedAnswer = nil; spokenAutoAdvanceQuestionID = nil
+        evaluation = nil; selectedAnswer = nil
         persistProgress()
     }
 

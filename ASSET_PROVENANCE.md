@@ -49,14 +49,6 @@ bundled fictional hero—no API key, child identity, recording, transcript, or
 other personal data. Its SHA-256 is
 `170c326db405e39435218d47037df40b3fcb2aecc6b626322e1f30b4250b904a`.
 
-## Generated user backgrounds
-
-The Hero Lab requests a completely original fictional character, blocks common
-franchise/brand references, prohibits logos and copied characters, and
-moderates both the prompt and returned image. Those safeguards reduce risk but
-cannot guarantee that a model output is unique or non-infringing. Generated
-backgrounds remain local to the device and are not uploaded to this repository.
-
 ## Redistribution
 
 To the extent the project owner holds rights in the bundled assets, they are

@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thank you. GitHub issues are public. Never include API keys, child data, recordings, transcripts, or unredacted provider responses. Report vulnerabilities privately through the Security tab.
+        Thank you. GitHub issues are public. Never include credentials, children's names or other child data, or unredacted responses. Report vulnerabilities privately through the Security tab.
   - type: input
     id: version
     attributes:
@@ -44,5 +44,5 @@ body:
     attributes:
       label: Privacy check
       options:
-        - label: I removed API keys, child data, recordings, transcripts, and private generated content.
+        - label: I removed credentials, children's names and other child data.
           required: true

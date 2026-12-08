@@ -16,14 +16,6 @@ settings:
     CODE_SIGN_STYLE: Automatic
     DEVELOPMENT_TEAM: ""
 
-packages:
-  WebRTC:
-    url: https://github.com/stasel/WebRTC.git
-    exactVersion: 152.0.0
-  Firebase:
-    url: https://github.com/firebase/firebase-ios-sdk.git
-    exactVersion: 12.9.0
-
 targets:
   WatchLearn:
     type: application
@@ -31,17 +23,6 @@ targets:
     configFiles:
       Debug: Config/App.xcconfig
       Release: Config/App.xcconfig
-    dependencies:
-      - package: WebRTC
-        product: WebRTC
-      - package: Firebase
-        product: FirebaseAuth
-      - package: Firebase
-        product: FirebaseAppCheck
-    entitlements:
-      path: WatchLearn/Resources/WatchLearn.entitlements
-      properties:
-        com.apple.developer.applesignin: [Default]
     sources:
       - path: WatchLearn
         excludes:

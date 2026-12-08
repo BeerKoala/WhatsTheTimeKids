@@ -497,55 +497,6 @@ final class LearningProgressPersistenceTests: XCTestCase {
     }
 
     @MainActor
-    func testOnlySpokenCorrectAnswerAdvancesAfterFeedbackCompletion() {
-        let voiceViewModel = LearningViewModel(seed: 707)
-        let spokenQuestionID = voiceViewModel.question.id
-
-        voiceViewModel.chooseSpoken(voiceViewModel.question.time)
-
-        XCTAssertEqual(voiceViewModel.question.id, spokenQuestionID)
-        XCTAssertTrue(voiceViewModel.canContinue)
-        voiceViewModel.continueAfterSpokenFeedback(questionID: spokenQuestionID)
-        XCTAssertNotEqual(voiceViewModel.question.id, spokenQuestionID)
-
-        let tapViewModel = LearningViewModel(seed: 708)
-        let tappedQuestionID = tapViewModel.question.id
-
-        tapViewModel.choose(tapViewModel.question.time)
-        tapViewModel.continueAfterSpokenFeedback(questionID: tappedQuestionID)
-
-        XCTAssertEqual(tapViewModel.question.id, tappedQuestionID)
-        XCTAssertTrue(tapViewModel.canContinue)
-        tapViewModel.continueLesson()
-        XCTAssertNotEqual(tapViewModel.question.id, tappedQuestionID)
-
-        let fallbackViewModel = LearningViewModel(seed: 710)
-        let fallbackQuestionID = fallbackViewModel.question.id
-        fallbackViewModel.chooseSpoken(fallbackViewModel.question.time)
-        fallbackViewModel.continueLesson()
-        let manuallyAdvancedQuestionID = fallbackViewModel.question.id
-
-        fallbackViewModel.continueAfterSpokenFeedback(
-            questionID: fallbackQuestionID
-        )
-
-        XCTAssertEqual(
-            fallbackViewModel.question.id,
-            manuallyAdvancedQuestionID,
-            "a late drain after manual Next must not advance twice"
-        )
-
-        let cancelledViewModel = LearningViewModel(seed: 711)
-        let cancelledQuestionID = cancelledViewModel.question.id
-        cancelledViewModel.chooseSpoken(cancelledViewModel.question.time)
-        cancelledViewModel.cancelSpokenAutoAdvance()
-        cancelledViewModel.continueAfterSpokenFeedback(
-            questionID: cancelledQuestionID
-        )
-        XCTAssertEqual(cancelledViewModel.question.id, cancelledQuestionID)
-    }
-
-    @MainActor
     func testViewModelFallsBackToCleanProgressWhenStoreIsCorrupt() {
         let fixture = makeStoreFixture()
         defer { fixture.defaults.removePersistentDomain(forName: fixture.suiteName) }
@@ -648,15 +599,6 @@ final class LearningProgressPersistenceTests: XCTestCase {
         XCTAssertNotNil(engine.currentQuestion.time.dayHour, "An answered question stays visible")
         XCTAssertTrue(engine.moveToNextQuestion())
         XCTAssertNil(engine.currentQuestion.time.dayHour)
-    }
-
-    @MainActor
-    func testSpokenTwelveHourReadingAnswersATwentyFourHourQuestion() {
-        let model = LearningViewModel(seed: 708, uses24HourClock: true)
-        let target = model.question.time
-        model.chooseSpoken(ClockTime(hour: target.hour, minute: target.minute))
-        XCTAssertEqual(model.evaluation?.isCorrect, true)
-        XCTAssertEqual(model.selectedAnswer, target)
     }
 
     func testReadAloudTextFollowsWhatTheAnswerButtonShows() {

@@ -12,10 +12,7 @@ xcuserdata/
 # Local configuration and credentials
 .env
 .env.*
-!.env.example
 Secrets.xcconfig
-WatchLearn/Resources/GoogleService-Info.plist
-.firebaserc
 *.p8
 *.p12
 *.cer
@@ -28,6 +25,3 @@ TestResults/
 screenshots/
 SecurityReports/
 *.log
-node_modules/
-.firebase/
-Backend/.env*

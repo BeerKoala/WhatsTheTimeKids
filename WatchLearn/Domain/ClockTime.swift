@@ -77,7 +77,7 @@ public struct ClockTime: Hashable, Codable, Sendable {
         return digitalText(language: language, includesSuffix: language == .german)
     }
 
-    /// Child-friendly natural speech used by both VoiceOver and the voice coach.
+    /// Child-friendly natural speech used by VoiceOver, hints and the speaker button.
     public func spokenText(language: LearningLanguage) -> String {
         switch language {
         case .german:

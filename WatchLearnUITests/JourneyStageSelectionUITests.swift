@@ -23,8 +23,8 @@ final class JourneyStageSelectionUITests: XCTestCase {
             }
             XCTAssertTrue(button.isHittable)
             button.tap()
-            XCTAssertTrue(app.buttons["voice-coach-button"].waitForExistence(timeout: 3))
             let choices = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "answer-choice-"))
+            XCTAssertTrue(choices.firstMatch.waitForExistence(timeout: 3))
             XCTAssertEqual(choices.count, 4)
             // Check the actual clock, not every distractor: the half-hour stage
             // deliberately offers a whole-hour wrong answer as well.

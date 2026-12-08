@@ -45,24 +45,6 @@ final class ChildJourneyTests: XCTestCase {
         XCTAssertEqual(restored.selected.masteredLevels, mastered)
     }
 
-    func testVoiceIntroductionPersistsPerChildAndResetsWithJourney() throws {
-        let name = "voice-introduction-\(UUID())"
-        let defaults = try XCTUnwrap(UserDefaults(suiteName: name))
-        defer { defaults.removePersistentDomain(forName: name) }
-        let store = ChildJourneyStore(defaults: defaults)
-        let firstID = store.selectedID
-        XCTAssertTrue(store.selected.voiceLearningContext.needsIntroduction)
-        store.markVoiceLearningStarted()
-        XCTAssertFalse(store.selected.voiceLearningContext.needsIntroduction)
-        store.add(name: "Second child")
-        XCTAssertTrue(store.selected.voiceLearningContext.needsIntroduction)
-        store.select(firstID)
-        let restored = ChildJourneyStore(defaults: defaults)
-        XCTAssertFalse(restored.selected.voiceLearningContext.needsIntroduction)
-        restored.resetSelected()
-        XCTAssertTrue(restored.selected.voiceLearningContext.needsIntroduction)
-    }
-
     func testMigrationHistorySwitchAndResetAreIsolatedAndPersistent() throws {
         let name = "journey-tests-\(UUID())"
         let defaults = try XCTUnwrap(UserDefaults(suiteName: name))

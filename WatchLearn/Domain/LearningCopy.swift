@@ -4,9 +4,6 @@ public enum LearningStringKey: String, CaseIterable, Sendable {
     case appTitle
     case questionPrompt
     case chooseAnswer
-    case listenToCoach
-    case voiceOfflineTitle
-    case voiceOfflineMessage
     case nextQuestion
     case tryAgain
     case correct
@@ -39,18 +36,6 @@ public enum LearningCopy: Sendable {
         case (.chooseAnswer, .german): "Wähle die passende Zeit."
         case (.chooseAnswer, .english): "Choose the matching time."
         case (.chooseAnswer, .russian): "Выбери подходящее время."
-        case (.listenToCoach, .german): "Sprich mit deinem Zeithelden"
-        case (.listenToCoach, .english): "Talk to your Time Hero"
-        case (.listenToCoach, .russian): "Поговори с Героем времени"
-        case (.voiceOfflineTitle, .german): "Tippen geht immer"
-        case (.voiceOfflineTitle, .english): "Tapping always works"
-        case (.voiceOfflineTitle, .russian): "Нажимать можно всегда"
-        case (.voiceOfflineMessage, .german):
-            "Dein Zeitheld ist gerade nicht erreichbar. Du kannst trotzdem jede Aufgabe lösen."
-        case (.voiceOfflineMessage, .english):
-            "Your Time Hero is unavailable right now. You can still solve every question."
-        case (.voiceOfflineMessage, .russian):
-            "Твой Герой времени сейчас недоступен. Ты всё равно можешь решить любое задание."
         case (.nextQuestion, .german): "Nächste Aufgabe"
         case (.nextQuestion, .english): "Next question"
         case (.nextQuestion, .russian): "Следующее задание"

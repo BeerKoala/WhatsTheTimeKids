@@ -8,23 +8,12 @@ public struct LearningView: View {
     @State private var viewModel: LearningViewModel
     private let speaker = ClockTimeSpeaker.shared
 
-    private let isVoiceAvailable: Bool
-    /// Off while the Time Hero conversation owns the microphone and speaker.
-    private let isReadAloudEnabled: Bool
-    private let isVoiceRequestEnabled: Bool
     private let showsNextQuestionControl: Bool
-    private let customHeroBackgroundData: Data?
-    private let onVoiceCoachRequested: (@MainActor (TimeQuestion) -> Void)?
 
     public init(
         language: LearningLanguage = .german,
         startingLevel: TimeLearningLevel = .fullHour,
-        isVoiceAvailable: Bool = false,
-        isVoiceRequestEnabled: Bool = true,
-        isReadAloudEnabled: Bool = true,
-        showsNextQuestionControl: Bool = true,
-        customHeroBackgroundData: Data? = nil,
-        onVoiceCoachRequested: (@MainActor (TimeQuestion) -> Void)? = nil
+        showsNextQuestionControl: Bool = true
     ) {
         _viewModel = State(
             initialValue: LearningViewModel(
@@ -32,30 +21,15 @@ public struct LearningView: View {
                 startingLevel: startingLevel
             )
         )
-        self.isVoiceAvailable = isVoiceAvailable
-        self.isVoiceRequestEnabled = isVoiceRequestEnabled
-        self.isReadAloudEnabled = isReadAloudEnabled
         self.showsNextQuestionControl = showsNextQuestionControl
-        self.customHeroBackgroundData = customHeroBackgroundData
-        self.onVoiceCoachRequested = onVoiceCoachRequested
     }
 
     public init(
         viewModel: LearningViewModel,
-        isVoiceAvailable: Bool = false,
-        isVoiceRequestEnabled: Bool = true,
-        isReadAloudEnabled: Bool = true,
-        showsNextQuestionControl: Bool = true,
-        customHeroBackgroundData: Data? = nil,
-        onVoiceCoachRequested: (@MainActor (TimeQuestion) -> Void)? = nil
+        showsNextQuestionControl: Bool = true
     ) {
         _viewModel = State(initialValue: viewModel)
-        self.isVoiceAvailable = isVoiceAvailable
-        self.isVoiceRequestEnabled = isVoiceRequestEnabled
-        self.isReadAloudEnabled = isReadAloudEnabled
         self.showsNextQuestionControl = showsNextQuestionControl
-        self.customHeroBackgroundData = customHeroBackgroundData
-        self.onVoiceCoachRequested = onVoiceCoachRequested
     }
 
     public var body: some View {
@@ -63,24 +37,12 @@ public struct LearningView: View {
         let palette = question.heroTheme.palette
 
         ZStack {
-            if let customHeroBackgroundData,
-               let customImage = UIImage(data: customHeroBackgroundData) {
-                Image(uiImage: customImage)
-                    .resizable()
-                    .scaledToFill()
-                    .ignoresSafeArea()
-                    .accessibilityHidden(true)
-            }
-
             LinearGradient(
                 colors: [palette.background, .white, palette.background.opacity(0.65)],
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
             )
             .ignoresSafeArea()
-            // Generated action art stays clearly recognizable, while the
-            // light scrim and glass cards keep teaching text easy to read.
-            .opacity(customHeroBackgroundData == nil ? 1 : 0.72)
 
             ScrollViewReader { scrollProxy in
                 ScrollView {
@@ -90,9 +52,6 @@ public struct LearningView: View {
                         questionCard(question: question, palette: palette)
                             .id("current-clock-scroll-target")
                         answerGrid(question: question, palette: palette)
-                        if AppFeatures.isAIEnabled {
-                            voiceFallback(question: question, palette: palette)
-                        }
 
                         if let evaluation = viewModel.evaluation {
                             feedbackCard(evaluation: evaluation, palette: palette)
@@ -155,16 +114,8 @@ public struct LearningView: View {
 
     private func header(theme: HeroTheme) -> some View {
         HStack(spacing: WatchLearnSpacing.medium) {
-            Group {
-                if let customHeroBackgroundData,
-                   let customImage = UIImage(data: customHeroBackgroundData) {
-                    Image(uiImage: customImage)
-                        .resizable()
-                } else {
-                    Image(theme.assetName)
-                        .resizable()
-                }
-            }
+            Image(theme.assetName)
+                .resizable()
                 .scaledToFill()
                 .frame(width: horizontalSizeClass == .compact ? 56 : 72,
                        height: horizontalSizeClass == .compact ? 56 : 72)
@@ -174,11 +125,7 @@ public struct LearningView: View {
                         .stroke(.white.opacity(0.9), lineWidth: 2)
                 }
                 .accessibilityLabel(theme.name(language: viewModel.language))
-                .accessibilityIdentifier(
-                    customHeroBackgroundData == nil
-                        ? "learning-built-in-hero-avatar"
-                        : "learning-custom-hero-background"
-                )
+                .accessibilityIdentifier("learning-built-in-hero-avatar")
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(LearningCopy.text(.appTitle, language: viewModel.language))
@@ -280,9 +227,6 @@ public struct LearningView: View {
             }
         }
         .onChange(of: question.id) { _, _ in speaker.stop() }
-        .onChange(of: isReadAloudEnabled) { _, enabled in
-            if !enabled { speaker.stop() }
-        }
         .onDisappear { speaker.stop() }
     }
 
@@ -299,8 +243,6 @@ public struct LearningView: View {
         }
         .buttonStyle(.plain)
         .foregroundStyle(palette.primary)
-        .disabled(!isReadAloudEnabled)
-        .opacity(isReadAloudEnabled ? 1 : 0.35)
         .accessibilityLabel(LearningCopy.text(.readAloud, language: viewModel.language))
         .accessibilityValue(choice.digitalText(language: viewModel.language))
         .accessibilityIdentifier("read-aloud-\(choice.hour)-\(choice.minute)")
@@ -376,39 +318,6 @@ public struct LearningView: View {
                 }
 
             }
-        }
-    }
-
-    @ViewBuilder
-    private func voiceFallback(question: TimeQuestion, palette: HeroPalette) -> some View {
-        if isVoiceAvailable, let onVoiceCoachRequested {
-            if isVoiceRequestEnabled {
-                Button {
-                    onVoiceCoachRequested(question)
-                } label: {
-                    Label(
-                        LearningCopy.text(.listenToCoach, language: viewModel.language),
-                        systemImage: "waveform.circle.fill"
-                    )
-                }
-                .buttonStyle(HeroButtonStyle(color: palette.primary, isProminent: true))
-                .accessibilityIdentifier("voice-coach-button")
-            }
-        } else {
-            HStack(alignment: .top, spacing: WatchLearnSpacing.small) {
-                Image(systemName: "hand.tap.fill")
-                    .foregroundStyle(palette.primary)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(LearningCopy.text(.voiceOfflineTitle, language: viewModel.language))
-                        .font(.system(.subheadline, design: .rounded, weight: .bold))
-                    Text(LearningCopy.text(.voiceOfflineMessage, language: viewModel.language))
-                        .font(.footnote)
-                        .foregroundStyle(palette.ink.opacity(0.72))
-                }
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(WatchLearnSpacing.medium)
-            .background(palette.primary.opacity(0.08), in: RoundedRectangle(cornerRadius: 18))
         }
     }
 

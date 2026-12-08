@@ -16,14 +16,6 @@ public struct ChildJourney: Codable, Identifiable, Sendable {
     public var progress: LearningProgress
     public var attempts: [JourneyAttempt]
     public var masteredLevels: Set<TimeLearningLevel>? = []
-    public var hasStartedVoiceLearning: Bool? = false
-
-    var voiceLearningContext: ClockLearnerContext {
-        let recent = attempts.suffix(5)
-        return .init(needsIntroduction: hasStartedVoiceLearning != true,
-                     totalAttempts: progress.totalAttempts,
-                     recentAttempts: recent.count, recentCorrect: recent.filter(\.correct).count)
-    }
 }
 
 /// Child names and answer history remain on this device. One atomic snapshot
@@ -96,13 +88,6 @@ public final class ChildJourneyStore {
         children[index].progress = LearningProgress()
         children[index].attempts = []
         children[index].masteredLevels = []
-        children[index].hasStartedVoiceLearning = false
-        persist()
-    }
-
-    public func markVoiceLearningStarted() {
-        guard let index = children.firstIndex(where: { $0.id == selectedID }) else { return }
-        children[index].hasStartedVoiceLearning = true
         persist()
     }
 

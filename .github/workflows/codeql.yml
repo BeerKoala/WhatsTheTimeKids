@@ -66,8 +66,8 @@ jobs:
       - name: Build traced Swift code
         run: |
           xcodebuild build \
-            -project WatchLearn.xcodeproj \
-            -scheme WatchLearn \
+            -project WhatsTheTimeKids.xcodeproj \
+            -scheme WhatsTheTimeKids \
             -configuration Release \
             -sdk iphonesimulator \
             -destination 'generic/platform=iOS Simulator' \

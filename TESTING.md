@@ -1,4 +1,4 @@
-# Testing WatchLearn
+# Testing WhatsTheTimeKids
 
 Use synthetic child profiles. Do not put real children's names or other personal
 information in test artifacts or GitHub issues.
@@ -9,7 +9,7 @@ Generate the project after adding or removing source files:
 
 ```bash
 .tools/xcodegen/bin/xcodegen generate
-xcodebuild test -project WatchLearn.xcodeproj -scheme WatchLearn \
+xcodebuild test -project WhatsTheTimeKids.xcodeproj -scheme WhatsTheTimeKids \
   -destination 'platform=iOS Simulator,name=iPhone 17 Pro,OS=26.2' \
   -parallel-testing-enabled NO
 ```
@@ -29,7 +29,7 @@ settings, language persistence and stage selection. UI tests start with
 ```bash
 ./Scripts/security-check.sh
 ./Scripts/test-release-guards.sh
-xcodebuild analyze -project WatchLearn.xcodeproj -scheme WatchLearn \
+xcodebuild analyze -project WhatsTheTimeKids.xcodeproj -scheme WhatsTheTimeKids \
   -configuration Release -sdk iphonesimulator \
   -destination 'generic/platform=iOS Simulator'
 ```

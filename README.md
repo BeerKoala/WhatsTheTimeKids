@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="WatchLearn/Resources/Assets.xcassets/AppIcon.appiconset/icon-1024.png" width="128" alt="What's the Time, Kids? clock superhero icon">
+  <img src="WhatsTheTimeKids/Resources/Assets.xcassets/AppIcon.appiconset/icon-1024.png" width="128" alt="What's the Time, Kids? clock superhero icon">
 </p>
 
 # What's the Time, Kids?
@@ -37,10 +37,10 @@ project before opening it:
 ```bash
 ./Scripts/install-xcodegen.sh
 .tools/xcodegen/bin/xcodegen generate
-open WatchLearn.xcodeproj
+open WhatsTheTimeKids.xcodeproj
 ```
 
-Choose the `WatchLearn` scheme and an iPhone Simulator. To install on a phone,
+Choose the `WhatsTheTimeKids` scheme and an iPhone Simulator. To install on a phone,
 set your own bundle identifier (`PRODUCT_BUNDLE_IDENTIFIER` in `project.yml`)
 and put your signing team in an ignored root `Secrets.xcconfig`:
 
@@ -53,7 +53,7 @@ DEVELOPMENT_TEAM = ABCDE12345
 See [TESTING.md](TESTING.md). In short:
 
 ```bash
-xcodebuild test -project WatchLearn.xcodeproj -scheme WatchLearn \
+xcodebuild test -project WhatsTheTimeKids.xcodeproj -scheme WhatsTheTimeKids \
   -destination 'platform=iOS Simulator,name=iPhone 17 Pro,OS=26.2' \
   -parallel-testing-enabled NO
 ```

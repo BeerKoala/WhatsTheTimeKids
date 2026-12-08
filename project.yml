@@ -1,4 +1,4 @@
-name: WatchLearn
+name: WhatsTheTimeKids
 
 options:
   minimumXcodeGenVersion: 2.44.0
@@ -17,14 +17,14 @@ settings:
     DEVELOPMENT_TEAM: ""
 
 targets:
-  WatchLearn:
+  WhatsTheTimeKids:
     type: application
     platform: iOS
     configFiles:
       Debug: Config/App.xcconfig
       Release: Config/App.xcconfig
     sources:
-      - path: WatchLearn
+      - path: WhatsTheTimeKids
         excludes:
           - "**/.DS_Store"
       - path: PRIVACY.md
@@ -32,51 +32,51 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.beerkoala.whatsthetimekids
-        PRODUCT_NAME: WatchLearn
-        PRODUCT_MODULE_NAME: WatchLearn
+        PRODUCT_NAME: WhatsTheTimeKids
+        PRODUCT_MODULE_NAME: WhatsTheTimeKids
         CURRENT_PROJECT_VERSION: 21
         MARKETING_VERSION: 1.0.0
         TARGETED_DEVICE_FAMILY: "1,2"
         SUPPORTS_MACCATALYST: NO
-        INFOPLIST_FILE: WatchLearn/Resources/Info.plist
+        INFOPLIST_FILE: WhatsTheTimeKids/Resources/Info.plist
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ENABLE_PREVIEWS: YES
         SWIFT_EMIT_LOC_STRINGS: YES
     scheme:
       gatherCoverageData: true
       testTargets:
-        - WatchLearnTests
-        - WatchLearnUITests
+        - WhatsTheTimeKidsTests
+        - WhatsTheTimeKidsUITests
 
-  WatchLearnTests:
+  WhatsTheTimeKidsTests:
     type: bundle.unit-test
     platform: iOS
     configFiles:
       Debug: Config/App.xcconfig
       Release: Config/App.xcconfig
     sources:
-      - path: WatchLearnTests
+      - path: WhatsTheTimeKidsTests
     dependencies:
-      - target: WatchLearn
+      - target: WhatsTheTimeKids
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.beerkoala.whatsthetimekids.tests
         GENERATE_INFOPLIST_FILE: YES
-        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/WatchLearn.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/WatchLearn"
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/WhatsTheTimeKids.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/WhatsTheTimeKids"
         BUNDLE_LOADER: "$(TEST_HOST)"
 
-  WatchLearnUITests:
+  WhatsTheTimeKidsUITests:
     type: bundle.ui-testing
     platform: iOS
     configFiles:
       Debug: Config/App.xcconfig
       Release: Config/App.xcconfig
     sources:
-      - path: WatchLearnUITests
+      - path: WhatsTheTimeKidsUITests
     dependencies:
-      - target: WatchLearn
+      - target: WhatsTheTimeKids
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.beerkoala.whatsthetimekids.uitests
         GENERATE_INFOPLIST_FILE: YES
-        TEST_TARGET_NAME: WatchLearn
+        TEST_TARGET_NAME: WhatsTheTimeKids

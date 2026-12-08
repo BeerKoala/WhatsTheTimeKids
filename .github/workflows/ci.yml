@@ -42,17 +42,17 @@ jobs:
         run: |
           xcodebuild -version
           xcodegen generate
-          git diff --exit-code -- WatchLearn.xcodeproj
-          test -z "$(git status --porcelain --untracked-files=all -- WatchLearn.xcodeproj)"
+          git diff --exit-code -- WhatsTheTimeKids.xcodeproj
+          test -z "$(git status --porcelain --untracked-files=all -- WhatsTheTimeKids.xcodeproj)"
 
       - name: Run complete deterministic suite
         run: |
           mkdir -p TestResults
           xcodebuild test \
-            -project WatchLearn.xcodeproj \
-            -scheme WatchLearn \
+            -project WhatsTheTimeKids.xcodeproj \
+            -scheme WhatsTheTimeKids \
             -destination 'platform=iOS Simulator,name=iPhone 17 Pro,OS=26.2' \
-            -resultBundlePath TestResults/WatchLearn.xcresult \
+            -resultBundlePath TestResults/WhatsTheTimeKids.xcresult \
             -parallel-testing-enabled NO \
             -enableCodeCoverage YES
 
@@ -96,8 +96,8 @@ jobs:
       - name: Static analyze
         run: |
           xcodebuild analyze \
-            -project WatchLearn.xcodeproj \
-            -scheme WatchLearn \
+            -project WhatsTheTimeKids.xcodeproj \
+            -scheme WhatsTheTimeKids \
             -configuration Release \
             -sdk iphonesimulator \
             -destination 'generic/platform=iOS Simulator' \
@@ -108,14 +108,14 @@ jobs:
         run: |
           derived="$RUNNER_TEMP/ReleaseDerivedData"
           xcodebuild build \
-            -project WatchLearn.xcodeproj \
-            -scheme WatchLearn \
+            -project WhatsTheTimeKids.xcodeproj \
+            -scheme WhatsTheTimeKids \
             -configuration Release \
             -sdk iphonesimulator \
             -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath "$derived"
-          app="$derived/Build/Products/Release-iphonesimulator/WatchLearn.app"
+          app="$derived/Build/Products/Release-iphonesimulator/WhatsTheTimeKids.app"
           codesign --verify --deep --strict "$app"
           test "$(defaults read "$app/Info" CFBundleIdentifier)" = \
             "com.beerkoala.whatsthetimekids"
-          ./Scripts/verify-release-binary.sh "$app/WatchLearn"
+          ./Scripts/verify-release-binary.sh "$app/WhatsTheTimeKids"

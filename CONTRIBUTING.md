@@ -1,6 +1,6 @@
-# Contributing to WatchLearn
+# Contributing to WhatsTheTimeKids
 
-Thank you for helping. WatchLearn began as a fun project for a child learning to
+Thank you for helping. WhatsTheTimeKids began as a fun project for a child learning to
 read an analog clock, and welcoming, practical contributions are encouraged.
 
 ## Good contributions
@@ -21,7 +21,7 @@ straight to a pull request.
 2. Run `./Scripts/install-xcodegen.sh` to install the checksum-verified XcodeGen
    2.44.1 binary under `.tools/xcodegen/bin`.
 3. Run `.tools/xcodegen/bin/xcodegen generate`.
-4. Open `WatchLearn.xcodeproj` or build from the command line.
+4. Open `WhatsTheTimeKids.xcodeproj` or build from the command line.
 
 Before opening a pull request, run:
 
@@ -29,17 +29,17 @@ Before opening a pull request, run:
 ./Scripts/security-check.sh
 ./Scripts/test-release-guards.sh
 .tools/xcodegen/bin/xcodegen generate
-git diff --exit-code -- WatchLearn.xcodeproj
-test -z "$(git status --porcelain --untracked-files=all -- WatchLearn.xcodeproj)"
+git diff --exit-code -- WhatsTheTimeKids.xcodeproj
+test -z "$(git status --porcelain --untracked-files=all -- WhatsTheTimeKids.xcodeproj)"
 xcodebuild test \
-  -project WatchLearn.xcodeproj \
-  -scheme WatchLearn \
+  -project WhatsTheTimeKids.xcodeproj \
+  -scheme WhatsTheTimeKids \
   -destination 'platform=iOS Simulator,name=iPhone 17 Pro,OS=26.2' \
   -parallel-testing-enabled NO
 ```
 
 If that exact Simulator is unavailable, select one listed by
-`xcodebuild -project WatchLearn.xcodeproj -scheme WatchLearn -showdestinations`.
+`xcodebuild -project WhatsTheTimeKids.xcodeproj -scheme WhatsTheTimeKids -showdestinations`.
 
 The release-guard command is a separate shell regression suite; its result is
 not part of the XCTest count.

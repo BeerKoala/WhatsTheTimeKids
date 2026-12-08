@@ -4,7 +4,7 @@ set -euo pipefail
 version="2.44.1"
 expected_sha256="a2e905fb68446e9bb4008cdfe2e13e3f176d0cbcca828b71770f8e53fca91b73"
 install_root="${XCODEGEN_INSTALL_ROOT:-$PWD/.tools/xcodegen}"
-temporary_root="$(mktemp -d "${TMPDIR:-/tmp}/watchlearn-xcodegen.XXXXXX")"
+temporary_root="$(mktemp -d "${TMPDIR:-/tmp}/whatsthetimekids-xcodegen.XXXXXX")"
 archive="$temporary_root/xcodegen.zip"
 
 cleanup() {

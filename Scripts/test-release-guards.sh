@@ -3,7 +3,7 @@ set -euo pipefail
 
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 checker="$script_dir/verify-release-binary.sh"
-fixture_dir="$(mktemp -d -t watchlearn-release-guard-tests.XXXXXX)"
+fixture_dir="$(mktemp -d -t whatsthetimekids-release-guard-tests.XXXXXX)"
 clean_fixture="$fixture_dir/clean-large-file"
 early_fixture="$fixture_dir/early-marker-file"
 late_fixture="$fixture_dir/late-marker-file"

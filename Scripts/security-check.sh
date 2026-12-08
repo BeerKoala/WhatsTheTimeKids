@@ -4,7 +4,7 @@ set -euo pipefail
 workspace="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$workspace"
 
-temporary_root="$(mktemp -d "${TMPDIR:-/tmp}/watchlearn-security.XXXXXX")"
+temporary_root="$(mktemp -d "${TMPDIR:-/tmp}/whatsthetimekids-security.XXXXXX")"
 cleanup() {
   rm -rf "$temporary_root"
 }

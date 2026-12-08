@@ -53,14 +53,14 @@ jobs:
           ./Scripts/security-check.sh
           ./Scripts/test-release-guards.sh
           xcodegen generate
-          git diff --exit-code -- WatchLearn.xcodeproj
-          test -z "$(git status --porcelain --untracked-files=all -- WatchLearn.xcodeproj)"
+          git diff --exit-code -- WhatsTheTimeKids.xcodeproj
+          test -z "$(git status --porcelain --untracked-files=all -- WhatsTheTimeKids.xcodeproj)"
 
       - name: Run complete deterministic suite
         run: |
           xcodebuild test \
-            -project WatchLearn.xcodeproj \
-            -scheme WatchLearn \
+            -project WhatsTheTimeKids.xcodeproj \
+            -scheme WhatsTheTimeKids \
             -destination 'platform=iOS Simulator,name=iPhone 17 Pro,OS=26.2' \
             -parallel-testing-enabled NO
 
@@ -108,27 +108,27 @@ jobs:
         run: |
           set -euo pipefail
           derived="$RUNNER_TEMP/ReleaseDerivedData"
-          output_dir="$RUNNER_TEMP/watchlearn-release-output"
+          output_dir="$RUNNER_TEMP/whatsthetimekids-release-output"
           test ! -e "$output_dir"
           mkdir "$output_dir"
           xcodebuild build \
-            -project WatchLearn.xcodeproj \
-            -scheme WatchLearn \
+            -project WhatsTheTimeKids.xcodeproj \
+            -scheme WhatsTheTimeKids \
             -configuration Release \
             -sdk iphonesimulator \
             -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath "$derived" \
             ARCHS=arm64 \
             ONLY_ACTIVE_ARCH=NO
-          app="$derived/Build/Products/Release-iphonesimulator/WatchLearn.app"
+          app="$derived/Build/Products/Release-iphonesimulator/WhatsTheTimeKids.app"
           test -d "$app"
           codesign --verify --deep --strict "$app"
           test "$(defaults read "$app/Info" CFBundleIdentifier)" = \
             "com.beerkoala.whatsthetimekids"
           signature_details="$(codesign -dv --verbose=4 "$app" 2>&1)"
           grep -Fq 'Signature=adhoc' <<< "$signature_details"
-          ./Scripts/verify-release-binary.sh "$app/WatchLearn"
-          artifact_name="WatchLearn-${RELEASE_TAG}-Simulator-arm64.zip"
+          ./Scripts/verify-release-binary.sh "$app/WhatsTheTimeKids"
+          artifact_name="WhatsTheTimeKids-${RELEASE_TAG}-Simulator-arm64.zip"
           artifact="$output_dir/$artifact_name"
           ditto -c -k --sequesterRsrc --keepParent "$app" "$artifact"
           (
@@ -141,8 +141,8 @@ jobs:
         with:
           name: simulator-release-${{ github.run_id }}
           path: |
-            ${{ runner.temp }}/watchlearn-release-output/WatchLearn-${{ inputs.tag }}-Simulator-arm64.zip
-            ${{ runner.temp }}/watchlearn-release-output/WatchLearn-${{ inputs.tag }}-Simulator-arm64.zip.sha256
+            ${{ runner.temp }}/whatsthetimekids-release-output/WhatsTheTimeKids-${{ inputs.tag }}-Simulator-arm64.zip
+            ${{ runner.temp }}/whatsthetimekids-release-output/WhatsTheTimeKids-${{ inputs.tag }}-Simulator-arm64.zip.sha256
           if-no-files-found: error
           retention-days: 7
 
@@ -168,7 +168,7 @@ jobs:
       - name: Verify exact release payload
         run: |
           set -euo pipefail
-          artifact_name="WatchLearn-${RELEASE_TAG}-Simulator-arm64.zip"
+          artifact_name="WhatsTheTimeKids-${RELEASE_TAG}-Simulator-arm64.zip"
           mapfile -t payload < <(find dist -type f -print | LC_ALL=C sort)
           test "${#payload[@]}" -eq 2
           test "${payload[0]}" = "dist/$artifact_name"
@@ -182,8 +182,8 @@ jobs:
         uses: actions/attest@f7c74d28b9d84cb8768d0b8ca14a4bac6ef463e6 # v4.2.0
         with:
           subject-path: |
-            dist/WatchLearn-${{ inputs.tag }}-Simulator-arm64.zip
-            dist/WatchLearn-${{ inputs.tag }}-Simulator-arm64.zip.sha256
+            dist/WhatsTheTimeKids-${{ inputs.tag }}-Simulator-arm64.zip
+            dist/WhatsTheTimeKids-${{ inputs.tag }}-Simulator-arm64.zip.sha256
 
       - name: Create GitHub Release
         env:
@@ -234,7 +234,7 @@ jobs:
           )"
           test "$rebound_sha" = "$GITHUB_SHA"
 
-          artifact_name="WatchLearn-${RELEASE_TAG}-Simulator-arm64.zip"
+          artifact_name="WhatsTheTimeKids-${RELEASE_TAG}-Simulator-arm64.zip"
           gh release create "$RELEASE_TAG" \
             "dist/$artifact_name" "dist/${artifact_name}.sha256" \
             --verify-tag \

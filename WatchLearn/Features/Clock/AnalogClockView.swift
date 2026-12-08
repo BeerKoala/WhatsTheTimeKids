@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// A scalable teaching clock. The face is drawn entirely with SwiftUI so it remains
 /// crisp at every device size and supports all Dynamic Type settings.
@@ -48,7 +49,7 @@ public struct AnalogClockView: View {
                     minuteTicks(side: side, radius: radius, color: palette.ink)
                 }
 
-                hourNumbers(center: center, radius: radius * 0.76, color: palette.ink, side: side)
+                hourNumbers(center: center, radius: radius, color: palette.ink, side: side)
 
                 ClockHandShape(
                     degrees: time.hourHandDegrees,
@@ -110,26 +111,66 @@ public struct AnalogClockView: View {
                 .fill(color.opacity(isHour ? 0.78 : 0.30))
                 .frame(
                     width: isHour ? max(side * 0.014, 3) : max(side * 0.006, 1.5),
-                    height: isHour ? side * 0.055 : side * 0.025
+                    height: side * (isHour ? Layout.hourTickLength : Layout.minuteTickLength)
                 )
-                .offset(y: -radius * 0.91)
+                .offset(y: -radius * Layout.tickCenter)
                 .rotationEffect(.degrees(Double(minute) * 6))
         }
     }
 
+    /// Shared proportions, so the numbers keep their distance from the ticks.
+    private enum Layout {
+        /// Distance of the tick centres from the middle, as a share of the radius.
+        static let tickCenter: CGFloat = 0.91
+        /// Tick lengths as a share of the clock's size.
+        static let hourTickLength: CGFloat = 0.055
+        static let minuteTickLength: CGFloat = 0.025
+        /// Number size and the gap between a number and the hour tick's inner end.
+        static let numberSize: CGFloat = 0.088
+        static let numberGap: CGFloat = 0.011
+    }
+
+    /// Each number is placed by its own size: its box may come no closer to the
+    /// inner end of the hour ticks than `numberGap`. Narrow numbers on the axes
+    /// (12, 3, 6, 9) stay where they always were; wide ones on the diagonals,
+    /// such as 10 and 11, move in just enough not to touch the ticks.
     @ViewBuilder
     private func hourNumbers(center: CGPoint, radius: CGFloat, color: Color, side: CGFloat) -> some View {
+        let fontSize = side * Layout.numberSize
+        let font = Self.numberFont(size: fontSize)
+        let tickInnerEnd = radius * Layout.tickCenter - side * Layout.hourTickLength / 2
+        let limit = tickInnerEnd - side * Layout.numberGap
+
         ForEach(1...12, id: \.self) { hour in
             let angle = Double(hour) * .pi / 6 - .pi / 2
+            let direction = CGPoint(x: CGFloat(cos(angle)), y: CGFloat(sin(angle)))
+            let size = Self.numberSize("\(hour)", font: font)
+            // How far the number's box reaches out along its direction from its centre.
+            let reach = size.width / 2 * abs(direction.x) + size.height / 2 * abs(direction.y)
+            let distance = limit - reach
+
             Text("\(hour)")
-                .font(.system(size: side * 0.088, weight: .heavy, design: .rounded))
+                .font(.system(size: fontSize, weight: .heavy, design: .rounded))
                 .foregroundStyle(color)
-                .minimumScaleFactor(0.7)
                 .position(
-                    x: center.x + CGFloat(cos(angle)) * radius,
-                    y: center.y + CGFloat(sin(angle)) * radius
+                    x: center.x + direction.x * distance,
+                    y: center.y + direction.y * distance
                 )
         }
+    }
+
+    /// The UIKit twin of the SwiftUI font used for the numbers, for measuring them.
+    private static func numberFont(size: CGFloat) -> UIFont {
+        let system = UIFont.systemFont(ofSize: size, weight: .heavy)
+        guard let rounded = system.fontDescriptor.withDesign(.rounded) else { return system }
+        return UIFont(descriptor: rounded, size: size)
+    }
+
+    /// Visible size of a number: its advance width and the height of the digits,
+    /// which is the font's cap height for lining figures.
+    private static func numberSize(_ text: String, font: UIFont) -> CGSize {
+        let width = (text as NSString).size(withAttributes: [.font: font]).width
+        return CGSize(width: width, height: font.capHeight)
     }
 }
 

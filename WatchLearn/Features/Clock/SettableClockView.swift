@@ -166,17 +166,56 @@ public struct SettableClockView: View {
     }
 }
 
-/// Free play: only the clock, with hands the child can turn.
+/// Free play: only the clock, with hands the child can turn, and the minutes
+/// (0, 5, 10 … 55) written small around the outside of the face.
 struct FreestyleClockView: View {
     @Binding var time: ClockTime
     let theme: HeroTheme
     let language: LearningLanguage
 
     var body: some View {
-        SettableClockView(time: $time, theme: theme, language: language)
-            .padding(24)
-            .frame(maxWidth: 560, maxHeight: .infinity)
-            .frame(maxWidth: .infinity)
+        GeometryReader { geometry in
+            let side = min(geometry.size.width, geometry.size.height)
+            ZStack {
+                MinuteLabelsRing(side: side, color: theme.palette.ink)
+                // The face is a little smaller so the minute labels fit around it.
+                SettableClockView(time: $time, theme: theme, language: language)
+                    .frame(width: side * 0.84, height: side * 0.84)
+            }
+            .frame(width: side, height: side)
+            .position(x: geometry.size.width / 2, y: geometry.size.height / 2)
+        }
+        .padding(16)
+        .frame(maxWidth: 600, maxHeight: .infinity)
+        .frame(maxWidth: .infinity)
+    }
+}
+
+/// Small minute numbers outside the dial, each opposite its five-minute mark.
+private struct MinuteLabelsRing: View {
+    let side: CGFloat
+    let color: Color
+
+    var body: some View {
+        // The face's outer ring is at 0.46 of the clock's size (0.84 of `side`),
+        // so labels at 0.46 of `side` sit just outside it.
+        let radius = side * 0.46
+        ZStack {
+            ForEach(0..<12, id: \.self) { index in
+                let radians = Double(index) * .pi / 6
+                Text("\(index * 5)")
+                    .font(.system(size: max(side * 0.042, 11), weight: .semibold, design: .rounded))
+                    .monospacedDigit()
+                    .foregroundStyle(color.opacity(0.62))
+                    .position(
+                        x: side / 2 + CGFloat(sin(radians)) * radius,
+                        y: side / 2 - CGFloat(cos(radians)) * radius
+                    )
+            }
+        }
+        .frame(width: side, height: side)
+        // The clock itself already reads the time for VoiceOver.
+        .accessibilityHidden(true)
     }
 }
 

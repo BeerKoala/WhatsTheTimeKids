@@ -1,8 +1,8 @@
-# WatchLearn privacy notice
+# What's the Time, Kids? privacy notice
 
 Last updated: 8 December 2026
 
-WatchLearn is an offline clock-learning app for children, intended to be used
+What's the Time, Kids? is an offline clock-learning app for children, intended to be used
 with an adult. It has no account, no online features and no advertising.
 
 ## What stays on this device
@@ -38,7 +38,7 @@ answers. Deleting the app removes all of its data from the device.
 
 ## Contact
 
-Andrii Kryvchykov, developer of WatchLearn — [contact email]
+Andrii Kryvchykov, developer of What's the Time, Kids? — [contact email]
 
 ## Changes
 

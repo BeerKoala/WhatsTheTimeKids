@@ -1,8 +1,11 @@
 <p align="center">
-  <img src="WatchLearn/Resources/Assets.xcassets/AppIcon.appiconset/icon-1024.png" width="128" alt="WatchLearn clock superhero icon">
+  <img src="WatchLearn/Resources/Assets.xcassets/AppIcon.appiconset/icon-1024.png" width="128" alt="What's the Time, Kids? clock superhero icon">
 </p>
 
-# WatchLearn
+# What's the Time, Kids?
+
+German: *Wie spät ist es, Kinder?* · Russian: *Который час, дети?*
+
 
 A playful iPhone and iPad app for learning to read an analog clock, in German,
 English and Russian. It works entirely offline: no account, no network, no ads.

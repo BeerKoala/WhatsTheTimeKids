@@ -124,7 +124,7 @@ jobs:
           test -d "$app"
           codesign --verify --deep --strict "$app"
           test "$(defaults read "$app/Info" CFBundleIdentifier)" = \
-            "com.dessdynamics.watchlearn"
+            "com.beerkoala.whatsthetimekids"
           signature_details="$(codesign -dv --verbose=4 "$app" 2>&1)"
           grep -Fq 'Signature=adhoc' <<< "$signature_details"
           ./Scripts/verify-release-binary.sh "$app/WatchLearn"

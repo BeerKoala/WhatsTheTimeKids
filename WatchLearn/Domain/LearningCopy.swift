@@ -35,9 +35,9 @@ public enum LearningStringKey: String, CaseIterable, Sendable {
 public enum LearningCopy: Sendable {
     public static func text(_ key: LearningStringKey, language: LearningLanguage) -> String {
         switch (key, language) {
-        case (.appTitle, .german): "Uhrenhelden"
-        case (.appTitle, .english): "Clock Heroes"
-        case (.appTitle, .russian): "Герои часов"
+        case (.appTitle, .german): "Wie spät ist es, Kinder?"
+        case (.appTitle, .english): "What's the Time, Kids?"
+        case (.appTitle, .russian): "Который час, дети?"
         case (.questionPrompt, .german): "Wie spät ist es?"
         case (.questionPrompt, .english): "What time is it?"
         case (.questionPrompt, .russian): "Который час?"

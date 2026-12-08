@@ -117,5 +117,5 @@ jobs:
           app="$derived/Build/Products/Release-iphonesimulator/WatchLearn.app"
           codesign --verify --deep --strict "$app"
           test "$(defaults read "$app/Info" CFBundleIdentifier)" = \
-            "com.dessdynamics.watchlearn"
+            "com.beerkoala.whatsthetimekids"
           ./Scripts/verify-release-binary.sh "$app/WatchLearn"

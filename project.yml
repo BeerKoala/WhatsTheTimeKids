@@ -31,7 +31,7 @@ targets:
         buildPhase: resources
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.dessdynamics.watchlearn
+        PRODUCT_BUNDLE_IDENTIFIER: com.beerkoala.whatsthetimekids
         PRODUCT_NAME: WatchLearn
         PRODUCT_MODULE_NAME: WatchLearn
         CURRENT_PROJECT_VERSION: 21
@@ -51,13 +51,16 @@ targets:
   WatchLearnTests:
     type: bundle.unit-test
     platform: iOS
+    configFiles:
+      Debug: Config/App.xcconfig
+      Release: Config/App.xcconfig
     sources:
       - path: WatchLearnTests
     dependencies:
       - target: WatchLearn
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.dessdynamics.watchlearn.tests
+        PRODUCT_BUNDLE_IDENTIFIER: com.beerkoala.whatsthetimekids.tests
         GENERATE_INFOPLIST_FILE: YES
         TEST_HOST: "$(BUILT_PRODUCTS_DIR)/WatchLearn.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/WatchLearn"
         BUNDLE_LOADER: "$(TEST_HOST)"
@@ -65,12 +68,15 @@ targets:
   WatchLearnUITests:
     type: bundle.ui-testing
     platform: iOS
+    configFiles:
+      Debug: Config/App.xcconfig
+      Release: Config/App.xcconfig
     sources:
       - path: WatchLearnUITests
     dependencies:
       - target: WatchLearn
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.dessdynamics.watchlearn.uitests
+        PRODUCT_BUNDLE_IDENTIFIER: com.beerkoala.whatsthetimekids.uitests
         GENERATE_INFOPLIST_FILE: YES
         TEST_TARGET_NAME: WatchLearn

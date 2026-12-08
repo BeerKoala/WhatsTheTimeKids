@@ -111,8 +111,8 @@ struct ParentSettingsView: View {
                     Text(copy(de: "Open Source & Hilfe", en: "Open source & help", ru: "Открытый код и помощь"))
                 } footer: {
                     Text(copy(
-                        de: "WatchLearn ist ein Open-Source-Experiment. GitHub-Issues sind öffentlich. Dort niemals Namen oder andere Daten eines Kindes einfügen. Sicherheitslücken bitte nur über die private Meldung senden.",
-                        en: "WatchLearn is an open-source experiment. GitHub issues are public. Never include names or other child data. Please use the private report for security vulnerabilities.", ru: "WatchLearn — экспериментальный проект с открытым кодом. Задачи (issues) на GitHub публичны. Никогда не указывайте там имена или другие данные ребёнка. Об уязвимостях сообщайте через закрытую форму."
+                        de: "„Wie spät ist es, Kinder?“ ist ein Open-Source-Experiment. GitHub-Issues sind öffentlich. Dort niemals Namen oder andere Daten eines Kindes einfügen. Sicherheitslücken bitte nur über die private Meldung senden.",
+                        en: "What's the Time, Kids? is an open-source experiment. GitHub issues are public. Never include names or other child data. Please use the private report for security vulnerabilities.", ru: "«Который час, дети?» — экспериментальный проект с открытым кодом. Задачи (issues) на GitHub публичны. Никогда не указывайте там имена или другие данные ребёнка. Об уязвимостях сообщайте через закрытую форму."
                     ))
                 }
                 }

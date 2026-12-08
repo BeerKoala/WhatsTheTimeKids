@@ -138,6 +138,8 @@ public struct LearningView: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(LearningCopy.text(.appTitle, language: viewModel.language))
                     .font(.system(.title2, design: .rounded, weight: .heavy))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
                 Text(theme.name(language: viewModel.language))
                     .font(.system(.subheadline, design: .rounded, weight: .semibold))
                     .foregroundStyle(theme.palette.ink.opacity(0.72))

@@ -90,7 +90,7 @@ final class WatchLearnUITests: XCTestCase {
         app.launchArguments = ["--ui-testing", "--english"]
         app.launch()
 
-        XCTAssertTrue(app.staticTexts["Clock Heroes"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["What's the Time, Kids?"].waitForExistence(timeout: 5))
         let answer = app.buttons
             .matching(NSPredicate(format: "identifier BEGINSWITH 'answer-choice-'"))
             .firstMatch
@@ -201,7 +201,7 @@ final class WatchLearnUITests: XCTestCase {
         app.launchArguments = ["--ui-testing", "--ui-testing-preserve-state"]
         app.launch()
 
-        XCTAssertTrue(app.staticTexts["Uhrenhelden"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Wie spät ist es, Kinder?"].waitForExistence(timeout: 5))
     }
 
     func testEarnedProgressPersistsAcrossRelaunch() throws {

@@ -344,7 +344,7 @@ private struct MainTabBar: View {
             }
             tabButton(index: 2, title: copy(de: "Lernreise", en: "Journey", ru: "Путь"),
                       systemImage: "map.fill", accessibilityIdentifier: "journey-tab")
-            tabButton(index: 3, title: copy(de: "Freistil", en: "Freestyle", ru: "Фристайл"),
+            tabButton(index: 3, title: copy(de: "Dreh mal", en: "Spin it", ru: "Покрути"),
                       systemImage: "hand.draw.fill", accessibilityIdentifier: "freestyle-tab")
         }
         .padding(.horizontal, 16)

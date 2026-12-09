@@ -1,2 +1,2 @@
-// Local overrides (signing team, bundle ID) go in the ignored Secrets.xcconfig.
+// Local, uncommitted values (e.g. API keys) go in the ignored Secrets.xcconfig.
 #include? "../Secrets.xcconfig"

@@ -48,14 +48,6 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Install pinned XcodeGen
-        run: |
-          ./Scripts/install-xcodegen.sh
-          echo "$PWD/.tools/xcodegen/bin" >> "$GITHUB_PATH"
-
-      - name: Generate project
-        run: xcodegen generate
-
       - name: Initialize CodeQL
         uses: github/codeql-action/init@7188fc363630916deb702c7fdcf4e481b751f97a # v4.37.1
         with:

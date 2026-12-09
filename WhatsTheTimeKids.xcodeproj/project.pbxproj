@@ -3,344 +3,173 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 63;
+	objectVersion = 70;
 	objects = {
 
 /* Begin PBXBuildFile section */
-		19267BE6C9173926C7DC6A36 /* HeroTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 312701F4714BB4214517A1B3 /* HeroTheme.swift */; };
-		41F0C293F00D63E3D795165F /* AnalogClockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F25414C07D109CACC82E73D5 /* AnalogClockView.swift */; };
-		87B481A60CF10553041A1BB8 /* SettableClockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAB2004D5B929C1FA6CBD11A /* SettableClockView.swift */; };
-		51C1F8005A3EE9B9FA8C706B /* HeroThemeStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = A46FD4A44CACEF447CFA1D51 /* HeroThemeStyle.swift */; };
-		58E7E6E923819140BE136C39 /* WhatsTheTimeKidsUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBEC3A820B480D8BC5E77EBD /* WhatsTheTimeKidsUITests.swift */; };
-		60C24527CEB753E6DEF9F65C /* TimeLearningEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = B18F867ACED4D2E023CE5431 /* TimeLearningEngine.swift */; };
-		66473E52B858F77950CB075A /* JourneyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B584C6662F7A4D8B03205CC7 /* JourneyView.swift */; };
-		7100847FEDF8040FD2B12ADC /* LearningViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E4CDDA53DE80AF86E583CED /* LearningViewModel.swift */; };
-		75DB008A7B35665A2844B33A /* LearningView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCFD9A601180C36E761DCB16 /* LearningView.swift */; };
-		768B79FD8DDF490C85548625 /* TimeLearningLevel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15A1928B95EA4A09DE7D0B92 /* TimeLearningLevel.swift */; };
-		82FCA341118E8527B875C372 /* ParentPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = D13206FAAE127C6E8A1648C7 /* ParentPreferences.swift */; };
-		85C70074E3450036D6731ED4 /* JourneyStageSelectionUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B563670D324A2A6102C42A80 /* JourneyStageSelectionUITests.swift */; };
-		8648A2C7867FD0B46884E785 /* WhatsTheTimeKidsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67D2BC2DB9418E4521EAED80 /* WhatsTheTimeKidsApp.swift */; };
-		87695762F3014215DDE4C066 /* PRIVACY.md in Resources */ = {isa = PBXBuildFile; fileRef = 24429EF72D11AEC99C35C782 /* PRIVACY.md */; };
-		8CFB7A0A88DD4EB36B3BA58B /* ChildJourneyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A037DE0D03F8A08AE48BC10 /* ChildJourneyTests.swift */; };
-		90570C3AB6A4FDA2FB20D841 /* ParentSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DDD2C2C929547A8FC8F97B6 /* ParentSettingsView.swift */; };
-		A804BD9F036BB87686682305 /* LiveAnalogClockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85C6EA4A106226F8402ADBE7 /* LiveAnalogClockView.swift */; };
-		A9EDADEF08ABD7940E602E7D /* WhatsTheTimeKidsComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 992BB3D4B559797360A7028E /* WhatsTheTimeKidsComponents.swift */; };
-		AB4BB7A92607BA4CE6138545 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = C80B15678793067E6D27657B /* PrivacyInfo.xcprivacy */; };
-		B5E292215A181A7F5659F585 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 07F947EC04DF9EF992902D91 /* InfoPlist.strings */; };
-		B81E938204E55FDDEA112E5D /* LearningCopy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C789A52E6797F430D1AEE87 /* LearningCopy.swift */; };
-		BEC910B1AD5FB3984E49E663 /* LearningLanguage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 916E69658642410ABF3289C8 /* LearningLanguage.swift */; };
-		C45C4A2FBDAF89B89C947127 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EFAE3A448846AB618E70A03 /* RootView.swift */; };
-		C98CE92B20075D36C8445FDF /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 57B2EF258BD72B86A15C90E8 /* Assets.xcassets */; };
-		CEB7F2B7C9BE800AFBEE8B26 /* ClockTime.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BD52DD3CBE42E357478D8F1 /* ClockTime.swift */; };
-		882A5BB3A88C01822438F85E /* ClockTimeSpeaker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FE5BAC2BD118FE0CDA6944A /* ClockTimeSpeaker.swift */; };
-		EDA4D541A4F32CFEE774E332 /* TimeLearningEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58096B36262EB9E132B6BCCE /* TimeLearningEngineTests.swift */; };
-		F5E0BAAC1B1DC1F655E8CFAA /* LearningModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1245753068DABAC32064BD9 /* LearningModels.swift */; };
-		F7278510BEF64E65ABBF5111 /* ProjectLinks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73D1093A2D4AA44794C68FFD /* ProjectLinks.swift */; };
-		FD1C5B17A81B87653BF033E6 /* ChildJourneyStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32CB1CBAEACFD02C77700507 /* ChildJourneyStore.swift */; };
+		8955DB00FC2BB1053392FC51 /* PRIVACY.md in Resources */ = {isa = PBXBuildFile; fileRef = 3FCB04937C78C19E85BB2697 /* PRIVACY.md */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		768C5203351C08EC544BB094 /* PBXContainerItemProxy */ = {
+		78F667840F71FEEF807BBE59 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
-			containerPortal = 621540AC45A3D4834FFAFDEC /* Project object */;
+			containerPortal = EA5F5EC997A2F342988678DA /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = E20AC6724A2423A2BCC46E3A;
+			remoteGlobalIDString = 03BE8A31892707A72F9FEC8E;
 			remoteInfo = WhatsTheTimeKids;
 		};
-		AA46F83DFCA1CDEAFFCEDFE0 /* PBXContainerItemProxy */ = {
+		B39A42E50B36D9A94A3F632F /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
-			containerPortal = 621540AC45A3D4834FFAFDEC /* Project object */;
+			containerPortal = EA5F5EC997A2F342988678DA /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = E20AC6724A2423A2BCC46E3A;
+			remoteGlobalIDString = 03BE8A31892707A72F9FEC8E;
 			remoteInfo = WhatsTheTimeKids;
 		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		117C1DDBE86C51C8FD8332F9 /* App.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = App.xcconfig; sourceTree = "<group>"; };
-		15A1928B95EA4A09DE7D0B92 /* TimeLearningLevel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeLearningLevel.swift; sourceTree = "<group>"; };
-		1972F3F316839A93F320D4C8 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/InfoPlist.strings; sourceTree = "<group>"; };
-		1E4CDDA53DE80AF86E583CED /* LearningViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearningViewModel.swift; sourceTree = "<group>"; };
-		24429EF72D11AEC99C35C782 /* PRIVACY.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = PRIVACY.md; sourceTree = "<group>"; };
-		312701F4714BB4214517A1B3 /* HeroTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeroTheme.swift; sourceTree = "<group>"; };
-		32CB1CBAEACFD02C77700507 /* ChildJourneyStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChildJourneyStore.swift; sourceTree = "<group>"; };
-		4DDD2C2C929547A8FC8F97B6 /* ParentSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParentSettingsView.swift; sourceTree = "<group>"; };
-		57B2EF258BD72B86A15C90E8 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		58096B36262EB9E132B6BCCE /* TimeLearningEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeLearningEngineTests.swift; sourceTree = "<group>"; };
-		67D2BC2DB9418E4521EAED80 /* WhatsTheTimeKidsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhatsTheTimeKidsApp.swift; sourceTree = "<group>"; };
-		6BE61E75A024E08838376AFC /* WhatsTheTimeKidsTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = WhatsTheTimeKidsTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		73D1093A2D4AA44794C68FFD /* ProjectLinks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectLinks.swift; sourceTree = "<group>"; };
-		9FE5BAC2BD118FE0CDA6944A /* ClockTimeSpeaker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClockTimeSpeaker.swift; sourceTree = "<group>"; };
-		83C510BC34997CDD394173B5 /* WhatsTheTimeKids.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WhatsTheTimeKids.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		856295118374C83BE06310D9 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
-		49345B209B441FE16027C85B /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/InfoPlist.strings; sourceTree = "<group>"; };
-		85C6EA4A106226F8402ADBE7 /* LiveAnalogClockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveAnalogClockView.swift; sourceTree = "<group>"; };
-		8A037DE0D03F8A08AE48BC10 /* ChildJourneyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChildJourneyTests.swift; sourceTree = "<group>"; };
-		8BD52DD3CBE42E357478D8F1 /* ClockTime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClockTime.swift; sourceTree = "<group>"; };
-		8C789A52E6797F430D1AEE87 /* LearningCopy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearningCopy.swift; sourceTree = "<group>"; };
-		8EFAE3A448846AB618E70A03 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
-		916E69658642410ABF3289C8 /* LearningLanguage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearningLanguage.swift; sourceTree = "<group>"; };
-		992BB3D4B559797360A7028E /* WhatsTheTimeKidsComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhatsTheTimeKidsComponents.swift; sourceTree = "<group>"; };
-		A46FD4A44CACEF447CFA1D51 /* HeroThemeStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeroThemeStyle.swift; sourceTree = "<group>"; };
-		B18F867ACED4D2E023CE5431 /* TimeLearningEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeLearningEngine.swift; sourceTree = "<group>"; };
-		B1C7B93F2A9F7EC2DD1151BD /* WhatsTheTimeKidsUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = WhatsTheTimeKidsUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		B563670D324A2A6102C42A80 /* JourneyStageSelectionUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JourneyStageSelectionUITests.swift; sourceTree = "<group>"; };
-		B584C6662F7A4D8B03205CC7 /* JourneyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JourneyView.swift; sourceTree = "<group>"; };
-		C80B15678793067E6D27657B /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
-		CF041D2932ED24548AB8560A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
-		D13206FAAE127C6E8A1648C7 /* ParentPreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParentPreferences.swift; sourceTree = "<group>"; };
-		DCFD9A601180C36E761DCB16 /* LearningView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearningView.swift; sourceTree = "<group>"; };
-		F1245753068DABAC32064BD9 /* LearningModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearningModels.swift; sourceTree = "<group>"; };
-		F25414C07D109CACC82E73D5 /* AnalogClockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalogClockView.swift; sourceTree = "<group>"; };
-		DAB2004D5B929C1FA6CBD11A /* SettableClockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettableClockView.swift; sourceTree = "<group>"; };
-		FBEC3A820B480D8BC5E77EBD /* WhatsTheTimeKidsUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhatsTheTimeKidsUITests.swift; sourceTree = "<group>"; };
+		3FCB04937C78C19E85BB2697 /* PRIVACY.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = PRIVACY.md; sourceTree = "<group>"; };
+		410596F79AA1E7EB00F35B31 /* WhatsTheTimeKidsUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = WhatsTheTimeKidsUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		5599A18E325FE1EB279312D1 /* WhatsTheTimeKidsTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = WhatsTheTimeKidsTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		5B670D0F61CCC7D9E32DB24B /* App.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = App.xcconfig; sourceTree = "<group>"; };
+		ADC20C532351121EEF698BFD /* WhatsTheTimeKids.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WhatsTheTimeKids.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
-/* Begin PBXFrameworksBuildPhase section */
-		4E13CD89264E02B42677A7E6 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		FD6587DF30C959770071C830 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Resources/Info.plist,
 			);
-			runOnlyForDeploymentPostprocessing = 0;
+			target = 03BE8A31892707A72F9FEC8E /* WhatsTheTimeKids */;
 		};
-/* End PBXFrameworksBuildPhase section */
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		FD6587C430C959760071C830 /* WhatsTheTimeKids */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (FD6587DF30C959770071C830 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = WhatsTheTimeKids; sourceTree = "<group>"; };
+		FD6587E230C959810071C830 /* WhatsTheTimeKidsTests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = WhatsTheTimeKidsTests; sourceTree = "<group>"; };
+		FD6587E730C959840071C830 /* WhatsTheTimeKidsUITests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = WhatsTheTimeKidsUITests; sourceTree = "<group>"; };
+/* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXGroup section */
-		13FA1F97C56376B3859B363C /* Clock */ = {
+		441916AB5B22BDB4025F25DD = {
 			isa = PBXGroup;
 			children = (
-				F25414C07D109CACC82E73D5 /* AnalogClockView.swift */,
-				85C6EA4A106226F8402ADBE7 /* LiveAnalogClockView.swift */,
-				DAB2004D5B929C1FA6CBD11A /* SettableClockView.swift */,
+				9AD930D33972434F439B6B54 /* Config */,
+				FD6587C430C959760071C830 /* WhatsTheTimeKids */,
+				FD6587E230C959810071C830 /* WhatsTheTimeKidsTests */,
+				FD6587E730C959840071C830 /* WhatsTheTimeKidsUITests */,
+				3FCB04937C78C19E85BB2697 /* PRIVACY.md */,
+				B6774C0B6B2CF2BF54808B15 /* Products */,
 			);
-			path = Clock;
 			sourceTree = "<group>";
 		};
-		1EA28E481C336535CDE2B1F5 /* Domain */ = {
+		9AD930D33972434F439B6B54 /* Config */ = {
 			isa = PBXGroup;
 			children = (
-				32CB1CBAEACFD02C77700507 /* ChildJourneyStore.swift */,
-				8BD52DD3CBE42E357478D8F1 /* ClockTime.swift */,
-				312701F4714BB4214517A1B3 /* HeroTheme.swift */,
-				8C789A52E6797F430D1AEE87 /* LearningCopy.swift */,
-				916E69658642410ABF3289C8 /* LearningLanguage.swift */,
-				F1245753068DABAC32064BD9 /* LearningModels.swift */,
-				73D1093A2D4AA44794C68FFD /* ProjectLinks.swift */,
-				B18F867ACED4D2E023CE5431 /* TimeLearningEngine.swift */,
-				15A1928B95EA4A09DE7D0B92 /* TimeLearningLevel.swift */,
-			);
-			path = Domain;
-			sourceTree = "<group>";
-		};
-		1ED51A1CCE729B42E510E839 /* Config */ = {
-			isa = PBXGroup;
-			children = (
-				117C1DDBE86C51C8FD8332F9 /* App.xcconfig */,
+				5B670D0F61CCC7D9E32DB24B /* App.xcconfig */,
 			);
 			path = Config;
 			sourceTree = "<group>";
 		};
-		45E4A12EDA0962B0B0BA521D /* DesignSystem */ = {
+		B6774C0B6B2CF2BF54808B15 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				A46FD4A44CACEF447CFA1D51 /* HeroThemeStyle.swift */,
-				992BB3D4B559797360A7028E /* WhatsTheTimeKidsComponents.swift */,
-			);
-			path = DesignSystem;
-			sourceTree = "<group>";
-		};
-		64D791D922710E5006395779 /* WhatsTheTimeKids */ = {
-			isa = PBXGroup;
-			children = (
-				FBD027D02FF337DFD9E378D9 /* App */,
-				45E4A12EDA0962B0B0BA521D /* DesignSystem */,
-				1EA28E481C336535CDE2B1F5 /* Domain */,
-				DA6EB9E1C8F1DF6C3D40A0C9 /* Features */,
-				728628DDF1F98C26F7E27FDD /* Resources */,
-				C43CCDB0FD3187D114710764 /* Services */,
-			);
-			path = WhatsTheTimeKids;
-			sourceTree = "<group>";
-		};
-		6A66558B2ACE0F0EC617909A /* Parents */ = {
-			isa = PBXGroup;
-			children = (
-				D13206FAAE127C6E8A1648C7 /* ParentPreferences.swift */,
-				4DDD2C2C929547A8FC8F97B6 /* ParentSettingsView.swift */,
-			);
-			path = Parents;
-			sourceTree = "<group>";
-		};
-		728628DDF1F98C26F7E27FDD /* Resources */ = {
-			isa = PBXGroup;
-			children = (
-				57B2EF258BD72B86A15C90E8 /* Assets.xcassets */,
-				CF041D2932ED24548AB8560A /* Info.plist */,
-				07F947EC04DF9EF992902D91 /* InfoPlist.strings */,
-				C80B15678793067E6D27657B /* PrivacyInfo.xcprivacy */,
-			);
-			path = Resources;
-			sourceTree = "<group>";
-		};
-		A560FC04E03A0BF6C10BE853 /* Audio */ = {
-			isa = PBXGroup;
-			children = (
-				9FE5BAC2BD118FE0CDA6944A /* ClockTimeSpeaker.swift */,
-			);
-			path = Audio;
-			sourceTree = "<group>";
-		};
-		B5693BBE6F2DFC1D204AEB62 = {
-			isa = PBXGroup;
-			children = (
-				1ED51A1CCE729B42E510E839 /* Config */,
-				64D791D922710E5006395779 /* WhatsTheTimeKids */,
-				D5A2703A7314CBD6D0937AB7 /* WhatsTheTimeKidsTests */,
-				C1CC28D8A6BAF019D5D88AA0 /* WhatsTheTimeKidsUITests */,
-				24429EF72D11AEC99C35C782 /* PRIVACY.md */,
-				B9178B9631CCDE14309CF17E /* Products */,
-			);
-			sourceTree = "<group>";
-		};
-		B9178B9631CCDE14309CF17E /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				83C510BC34997CDD394173B5 /* WhatsTheTimeKids.app */,
-				6BE61E75A024E08838376AFC /* WhatsTheTimeKidsTests.xctest */,
-				B1C7B93F2A9F7EC2DD1151BD /* WhatsTheTimeKidsUITests.xctest */,
+				ADC20C532351121EEF698BFD /* WhatsTheTimeKids.app */,
+				5599A18E325FE1EB279312D1 /* WhatsTheTimeKidsTests.xctest */,
+				410596F79AA1E7EB00F35B31 /* WhatsTheTimeKidsUITests.xctest */,
 			);
 			name = Products;
-			sourceTree = "<group>";
-		};
-		C1CC28D8A6BAF019D5D88AA0 /* WhatsTheTimeKidsUITests */ = {
-			isa = PBXGroup;
-			children = (
-				B563670D324A2A6102C42A80 /* JourneyStageSelectionUITests.swift */,
-				FBEC3A820B480D8BC5E77EBD /* WhatsTheTimeKidsUITests.swift */,
-			);
-			path = WhatsTheTimeKidsUITests;
-			sourceTree = "<group>";
-		};
-		C43CCDB0FD3187D114710764 /* Services */ = {
-			isa = PBXGroup;
-			children = (
-				A560FC04E03A0BF6C10BE853 /* Audio */,
-			);
-			path = Services;
-			sourceTree = "<group>";
-		};
-		D30D4E5B30665B790C8DFA83 /* Learning */ = {
-			isa = PBXGroup;
-			children = (
-				B584C6662F7A4D8B03205CC7 /* JourneyView.swift */,
-				DCFD9A601180C36E761DCB16 /* LearningView.swift */,
-				1E4CDDA53DE80AF86E583CED /* LearningViewModel.swift */,
-			);
-			path = Learning;
-			sourceTree = "<group>";
-		};
-		D5A2703A7314CBD6D0937AB7 /* WhatsTheTimeKidsTests */ = {
-			isa = PBXGroup;
-			children = (
-				8A037DE0D03F8A08AE48BC10 /* ChildJourneyTests.swift */,
-				58096B36262EB9E132B6BCCE /* TimeLearningEngineTests.swift */,
-			);
-			path = WhatsTheTimeKidsTests;
-			sourceTree = "<group>";
-		};
-		DA6EB9E1C8F1DF6C3D40A0C9 /* Features */ = {
-			isa = PBXGroup;
-			children = (
-				13FA1F97C56376B3859B363C /* Clock */,
-				D30D4E5B30665B790C8DFA83 /* Learning */,
-				6A66558B2ACE0F0EC617909A /* Parents */,
-			);
-			path = Features;
-			sourceTree = "<group>";
-		};
-		FBD027D02FF337DFD9E378D9 /* App */ = {
-			isa = PBXGroup;
-			children = (
-				8EFAE3A448846AB618E70A03 /* RootView.swift */,
-				67D2BC2DB9418E4521EAED80 /* WhatsTheTimeKidsApp.swift */,
-			);
-			path = App;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		729983BA2EE850EABA9D661F /* WhatsTheTimeKidsUITests */ = {
+		03BE8A31892707A72F9FEC8E /* WhatsTheTimeKids */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = A3BD3D5128A3EEB811A93329 /* Build configuration list for PBXNativeTarget "WhatsTheTimeKidsUITests" */;
+			buildConfigurationList = 003F27C4C56341C4F6E86D94 /* Build configuration list for PBXNativeTarget "WhatsTheTimeKids" */;
 			buildPhases = (
-				385F3636642C50CF1CA350D8 /* Sources */,
+				3AF13A347F5932B50E1B4A21 /* Sources */,
+				CCC59B1523CADECD43CD8D83 /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				EB08766BEC13AC926E637B57 /* PBXTargetDependency */,
 			);
-			name = WhatsTheTimeKidsUITests;
-			productName = WhatsTheTimeKidsUITests;
-			productReference = B1C7B93F2A9F7EC2DD1151BD /* WhatsTheTimeKidsUITests.xctest */;
-			productType = "com.apple.product-type.bundle.ui-testing";
-		};
-		E024188A939855B00164ED85 /* WhatsTheTimeKidsTests */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 6E8C54C934F36677A163C7E7 /* Build configuration list for PBXNativeTarget "WhatsTheTimeKidsTests" */;
-			buildPhases = (
-				A96EB88BECEB5B8F672587E7 /* Sources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				B32A0CF8149AB793807D09DC /* PBXTargetDependency */,
-			);
-			name = WhatsTheTimeKidsTests;
-			productName = WhatsTheTimeKidsTests;
-			productReference = 6BE61E75A024E08838376AFC /* WhatsTheTimeKidsTests.xctest */;
-			productType = "com.apple.product-type.bundle.unit-test";
-		};
-		E20AC6724A2423A2BCC46E3A /* WhatsTheTimeKids */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = A3AEECA0E51BC2D39B1B80A4 /* Build configuration list for PBXNativeTarget "WhatsTheTimeKids" */;
-			buildPhases = (
-				DD6DC37B5A78BF8267E6786A /* Sources */,
-				C1D1F121CA939A51552F5DB5 /* Resources */,
-				4E13CD89264E02B42677A7E6 /* Frameworks */,
-			);
-			buildRules = (
-			);
-			dependencies = (
+			fileSystemSynchronizedGroups = (
+				FD6587C430C959760071C830 /* WhatsTheTimeKids */,
 			);
 			name = WhatsTheTimeKids;
+			packageProductDependencies = (
+			);
 			productName = WhatsTheTimeKids;
-			productReference = 83C510BC34997CDD394173B5 /* WhatsTheTimeKids.app */;
+			productReference = ADC20C532351121EEF698BFD /* WhatsTheTimeKids.app */;
 			productType = "com.apple.product-type.application";
+		};
+		EFFEE21E3B074948B70D6A3F /* WhatsTheTimeKidsTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C14614AE13240FD7BBAC568F /* Build configuration list for PBXNativeTarget "WhatsTheTimeKidsTests" */;
+			buildPhases = (
+				9C32861DCC17643EE05DFC27 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A2EE92BD4B427594F7398866 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				FD6587E230C959810071C830 /* WhatsTheTimeKidsTests */,
+			);
+			name = WhatsTheTimeKidsTests;
+			packageProductDependencies = (
+			);
+			productName = WhatsTheTimeKidsTests;
+			productReference = 5599A18E325FE1EB279312D1 /* WhatsTheTimeKidsTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		F5D5C7190C28E809199B9E2C /* WhatsTheTimeKidsUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CACC8B7A5ED66BC593F68F6B /* Build configuration list for PBXNativeTarget "WhatsTheTimeKidsUITests" */;
+			buildPhases = (
+				31AB6ABE545286E69E8B10CE /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				0EC59568410C6B0D4E9D1DE0 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				FD6587E730C959840071C830 /* WhatsTheTimeKidsUITests */,
+			);
+			name = WhatsTheTimeKidsUITests;
+			packageProductDependencies = (
+			);
+			productName = WhatsTheTimeKidsUITests;
+			productReference = 410596F79AA1E7EB00F35B31 /* WhatsTheTimeKidsUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		621540AC45A3D4834FFAFDEC /* Project object */ = {
+		EA5F5EC997A2F342988678DA /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
-					729983BA2EE850EABA9D661F = {
-						DevelopmentTeam = "";
+					03BE8A31892707A72F9FEC8E = {
 						ProvisioningStyle = Automatic;
-						TestTargetID = E20AC6724A2423A2BCC46E3A;
 					};
-					E024188A939855B00164ED85 = {
-						DevelopmentTeam = "";
+					EFFEE21E3B074948B70D6A3F = {
 						ProvisioningStyle = Automatic;
+					};
+					F5D5C7190C28E809199B9E2C = {
+						ProvisioningStyle = Automatic;
+						TestTargetID = 03BE8A31892707A72F9FEC8E;
 					};
 				};
 			};
-			buildConfigurationList = 805652C4FAA3851986915402 /* Build configuration list for PBXProject "WhatsTheTimeKids" */;
+			buildConfigurationList = 2A6490171251983CBD029962 /* Build configuration list for PBXProject "WhatsTheTimeKids" */;
 			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -350,140 +179,73 @@
 				en,
 				ru,
 			);
-			mainGroup = B5693BBE6F2DFC1D204AEB62;
+			mainGroup = 441916AB5B22BDB4025F25DD;
 			minimizedProjectReferenceProxies = 1;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				E20AC6724A2423A2BCC46E3A /* WhatsTheTimeKids */,
-				E024188A939855B00164ED85 /* WhatsTheTimeKidsTests */,
-				729983BA2EE850EABA9D661F /* WhatsTheTimeKidsUITests */,
+				03BE8A31892707A72F9FEC8E /* WhatsTheTimeKids */,
+				EFFEE21E3B074948B70D6A3F /* WhatsTheTimeKidsTests */,
+				F5D5C7190C28E809199B9E2C /* WhatsTheTimeKidsUITests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		C1D1F121CA939A51552F5DB5 /* Resources */ = {
+		CCC59B1523CADECD43CD8D83 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				C98CE92B20075D36C8445FDF /* Assets.xcassets in Resources */,
-				B5E292215A181A7F5659F585 /* InfoPlist.strings in Resources */,
-				87695762F3014215DDE4C066 /* PRIVACY.md in Resources */,
-				AB4BB7A92607BA4CE6138545 /* PrivacyInfo.xcprivacy in Resources */,
+				8955DB00FC2BB1053392FC51 /* PRIVACY.md in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		385F3636642C50CF1CA350D8 /* Sources */ = {
+		31AB6ABE545286E69E8B10CE /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				85C70074E3450036D6731ED4 /* JourneyStageSelectionUITests.swift in Sources */,
-				58E7E6E923819140BE136C39 /* WhatsTheTimeKidsUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		A96EB88BECEB5B8F672587E7 /* Sources */ = {
+		3AF13A347F5932B50E1B4A21 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				8CFB7A0A88DD4EB36B3BA58B /* ChildJourneyTests.swift in Sources */,
-				EDA4D541A4F32CFEE774E332 /* TimeLearningEngineTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		DD6DC37B5A78BF8267E6786A /* Sources */ = {
+		9C32861DCC17643EE05DFC27 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				41F0C293F00D63E3D795165F /* AnalogClockView.swift in Sources */,
-				87B481A60CF10553041A1BB8 /* SettableClockView.swift in Sources */,
-				FD1C5B17A81B87653BF033E6 /* ChildJourneyStore.swift in Sources */,
-				CEB7F2B7C9BE800AFBEE8B26 /* ClockTime.swift in Sources */,
-				882A5BB3A88C01822438F85E /* ClockTimeSpeaker.swift in Sources */,
-				19267BE6C9173926C7DC6A36 /* HeroTheme.swift in Sources */,
-				51C1F8005A3EE9B9FA8C706B /* HeroThemeStyle.swift in Sources */,
-				66473E52B858F77950CB075A /* JourneyView.swift in Sources */,
-				B81E938204E55FDDEA112E5D /* LearningCopy.swift in Sources */,
-				BEC910B1AD5FB3984E49E663 /* LearningLanguage.swift in Sources */,
-				F5E0BAAC1B1DC1F655E8CFAA /* LearningModels.swift in Sources */,
-				75DB008A7B35665A2844B33A /* LearningView.swift in Sources */,
-				7100847FEDF8040FD2B12ADC /* LearningViewModel.swift in Sources */,
-				A804BD9F036BB87686682305 /* LiveAnalogClockView.swift in Sources */,
-				82FCA341118E8527B875C372 /* ParentPreferences.swift in Sources */,
-				90570C3AB6A4FDA2FB20D841 /* ParentSettingsView.swift in Sources */,
-				F7278510BEF64E65ABBF5111 /* ProjectLinks.swift in Sources */,
-				C45C4A2FBDAF89B89C947127 /* RootView.swift in Sources */,
-				60C24527CEB753E6DEF9F65C /* TimeLearningEngine.swift in Sources */,
-				768B79FD8DDF490C85548625 /* TimeLearningLevel.swift in Sources */,
-				8648A2C7867FD0B46884E785 /* WhatsTheTimeKidsApp.swift in Sources */,
-				A9EDADEF08ABD7940E602E7D /* WhatsTheTimeKidsComponents.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		B32A0CF8149AB793807D09DC /* PBXTargetDependency */ = {
+		0EC59568410C6B0D4E9D1DE0 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = E20AC6724A2423A2BCC46E3A /* WhatsTheTimeKids */;
-			targetProxy = 768C5203351C08EC544BB094 /* PBXContainerItemProxy */;
+			target = 03BE8A31892707A72F9FEC8E /* WhatsTheTimeKids */;
+			targetProxy = 78F667840F71FEEF807BBE59 /* PBXContainerItemProxy */;
 		};
-		EB08766BEC13AC926E637B57 /* PBXTargetDependency */ = {
+		A2EE92BD4B427594F7398866 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = E20AC6724A2423A2BCC46E3A /* WhatsTheTimeKids */;
-			targetProxy = AA46F83DFCA1CDEAFFCEDFE0 /* PBXContainerItemProxy */;
+			target = 03BE8A31892707A72F9FEC8E /* WhatsTheTimeKids */;
+			targetProxy = B39A42E50B36D9A94A3F632F /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
-/* Begin PBXVariantGroup section */
-		07F947EC04DF9EF992902D91 /* InfoPlist.strings */ = {
-			isa = PBXVariantGroup;
-			children = (
-				1972F3F316839A93F320D4C8 /* de */,
-				856295118374C83BE06310D9 /* en */,
-				49345B209B441FE16027C85B /* ru */,
-			);
-			name = InfoPlist.strings;
-			sourceTree = "<group>";
-		};
-/* End PBXVariantGroup section */
-
 /* Begin XCBuildConfiguration section */
-		0385755FE3CB4111A1B94110 /* Release */ = {
+		1DC42AFE93F8450719FB4A2D /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 117C1DDBE86C51C8FD8332F9 /* App.xcconfig */;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_IDENTITY = "Apple Development";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 21;
-				DEVELOPMENT_TEAM = B6N47R8A8L;
-				ENABLE_PREVIEWS = YES;
-				INFOPLIST_FILE = WhatsTheTimeKids/Resources/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.beerkoala.whatsthetimekids;
-				PRODUCT_MODULE_NAME = WhatsTheTimeKids;
-				PRODUCT_NAME = WhatsTheTimeKids;
-				PROVISIONING_PROFILE_SPECIFIER = "";
-				SDKROOT = iphoneos;
-				SUPPORTS_MACCATALYST = NO;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Release;
-		};
-		2C409BC759EAF035DCE07BC6 /* Debug */ = {
-			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5B670D0F61CCC7D9E32DB24B /* App.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
+				DEVELOPMENT_TEAM = B6N47R8A8L;
 				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -497,10 +259,31 @@
 			};
 			name = Debug;
 		};
-		600D662BF56FCBD6F1C3842B /* Debug */ = {
+		20277E608877B67E6B25EC53 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5B670D0F61CCC7D9E32DB24B /* App.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
+				DEVELOPMENT_TEAM = B6N47R8A8L;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.beerkoala.whatsthetimekids.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/WhatsTheTimeKids.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/WhatsTheTimeKids";
+			};
+			name = Release;
+		};
+		5362406E419DF809188B71A6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5B670D0F61CCC7D9E32DB24B /* App.xcconfig */;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				DEVELOPMENT_TEAM = B6N47R8A8L;
 				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -512,53 +295,9 @@
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_TARGET_NAME = WhatsTheTimeKids;
 			};
-			name = Debug;
-		};
-		9464897F9A7C06D8ED2BDA86 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 117C1DDBE86C51C8FD8332F9 /* App.xcconfig */;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_IDENTITY = "Apple Development";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 21;
-				DEVELOPMENT_TEAM = B6N47R8A8L;
-				ENABLE_PREVIEWS = YES;
-				INFOPLIST_FILE = WhatsTheTimeKids/Resources/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.beerkoala.whatsthetimekids;
-				PRODUCT_MODULE_NAME = WhatsTheTimeKids;
-				PRODUCT_NAME = WhatsTheTimeKids;
-				PROVISIONING_PROFILE_SPECIFIER = "";
-				SDKROOT = iphoneos;
-				SUPPORTS_MACCATALYST = NO;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Debug;
-		};
-		AB1A8E6B218178D33B7621A2 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				GENERATE_INFOPLIST_FILE = YES;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@loader_path/Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.beerkoala.whatsthetimekids.tests;
-				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/WhatsTheTimeKids.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/WhatsTheTimeKids";
-			};
 			name = Release;
 		};
-		C4CA829F525BDD5F0B12F6E0 /* Debug */ = {
+		5B61C285D66B0EB9316CEA1A /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -625,7 +364,7 @@
 			};
 			name = Debug;
 		};
-		F2D33F2E181A2C6FB52C439D /* Release */ = {
+		71D2A3388B3725BED97ED1D8 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -685,10 +424,62 @@
 			};
 			name = Release;
 		};
-		FC5E754B4C7F042108E25019 /* Release */ = {
+		93EFD09AF8BAADB7AE071E1F /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5B670D0F61CCC7D9E32DB24B /* App.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 21;
+				DEVELOPMENT_TEAM = B6N47R8A8L;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = WhatsTheTimeKids/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.beerkoala.whatsthetimekids;
+				PRODUCT_MODULE_NAME = WhatsTheTimeKids;
+				PRODUCT_NAME = WhatsTheTimeKids;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		9F225401B507DD099905F988 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5B670D0F61CCC7D9E32DB24B /* App.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 21;
+				DEVELOPMENT_TEAM = B6N47R8A8L;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = WhatsTheTimeKids/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.beerkoala.whatsthetimekids;
+				PRODUCT_MODULE_NAME = WhatsTheTimeKids;
+				PRODUCT_NAME = WhatsTheTimeKids;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		AF5629CB6EC69A8356794910 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5B670D0F61CCC7D9E32DB24B /* App.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
+				DEVELOPMENT_TEAM = B6N47R8A8L;
 				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -700,50 +491,48 @@
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_TARGET_NAME = WhatsTheTimeKids;
 			};
-			name = Release;
+			name = Debug;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		6E8C54C934F36677A163C7E7 /* Build configuration list for PBXNativeTarget "WhatsTheTimeKidsTests" */ = {
+		003F27C4C56341C4F6E86D94 /* Build configuration list for PBXNativeTarget "WhatsTheTimeKids" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				2C409BC759EAF035DCE07BC6 /* Debug */,
-				AB1A8E6B218178D33B7621A2 /* Release */,
+				93EFD09AF8BAADB7AE071E1F /* Debug */,
+				9F225401B507DD099905F988 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
-		805652C4FAA3851986915402 /* Build configuration list for PBXProject "WhatsTheTimeKids" */ = {
+		2A6490171251983CBD029962 /* Build configuration list for PBXProject "WhatsTheTimeKids" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				C4CA829F525BDD5F0B12F6E0 /* Debug */,
-				F2D33F2E181A2C6FB52C439D /* Release */,
+				5B61C285D66B0EB9316CEA1A /* Debug */,
+				71D2A3388B3725BED97ED1D8 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
-		A3AEECA0E51BC2D39B1B80A4 /* Build configuration list for PBXNativeTarget "WhatsTheTimeKids" */ = {
+		C14614AE13240FD7BBAC568F /* Build configuration list for PBXNativeTarget "WhatsTheTimeKidsTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				9464897F9A7C06D8ED2BDA86 /* Debug */,
-				0385755FE3CB4111A1B94110 /* Release */,
+				1DC42AFE93F8450719FB4A2D /* Debug */,
+				20277E608877B67E6B25EC53 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
-		A3BD3D5128A3EEB811A93329 /* Build configuration list for PBXNativeTarget "WhatsTheTimeKidsUITests" */ = {
+		CACC8B7A5ED66BC593F68F6B /* Build configuration list for PBXNativeTarget "WhatsTheTimeKidsUITests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				600D662BF56FCBD6F1C3842B /* Debug */,
-				FC5E754B4C7F042108E25019 /* Release */,
+				AF5629CB6EC69A8356794910 /* Debug */,
+				5362406E419DF809188B71A6 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
-
-
 	};
-	rootObject = 621540AC45A3D4834FFAFDEC /* Project object */;
+	rootObject = EA5F5EC997A2F342988678DA /* Project object */;
 }

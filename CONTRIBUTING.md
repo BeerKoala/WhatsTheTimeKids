@@ -18,19 +18,13 @@ straight to a pull request.
 ## Local setup
 
 1. Install Xcode 26.2+.
-2. Run `./Scripts/install-xcodegen.sh` to install the checksum-verified XcodeGen
-   2.44.1 binary under `.tools/xcodegen/bin`.
-3. Run `.tools/xcodegen/bin/xcodegen generate`.
-4. Open `WhatsTheTimeKids.xcodeproj` or build from the command line.
+2. Open `WhatsTheTimeKids.xcodeproj` or build from the command line.
 
 Before opening a pull request, run:
 
 ```bash
 ./Scripts/security-check.sh
 ./Scripts/test-release-guards.sh
-.tools/xcodegen/bin/xcodegen generate
-git diff --exit-code -- WhatsTheTimeKids.xcodeproj
-test -z "$(git status --porcelain --untracked-files=all -- WhatsTheTimeKids.xcodeproj)"
 xcodebuild test \
   -project WhatsTheTimeKids.xcodeproj \
   -scheme WhatsTheTimeKids \

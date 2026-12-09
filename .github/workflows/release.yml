@@ -37,24 +37,16 @@ jobs:
       - name: Require a matching version from current main
         run: |
           [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          expected="v$(awk '/MARKETING_VERSION:/ { print $2; exit }' project.yml)"
+          expected="v$(awk -F' = ' '/MARKETING_VERSION = / { sub(/;$/, "", $2); print $2; exit }' WhatsTheTimeKids.xcodeproj/project.pbxproj)"
           test "$RELEASE_TAG" = "$expected"
           test "$GITHUB_REF" = "refs/heads/main"
           git fetch --no-tags origin main:refs/remotes/origin/main
           test "$GITHUB_SHA" = "$(git rev-parse refs/remotes/origin/main)"
 
-      - name: Install pinned XcodeGen
-        run: |
-          ./Scripts/install-xcodegen.sh
-          echo "$PWD/.tools/xcodegen/bin" >> "$GITHUB_PATH"
-
-      - name: Verify source and generated project
+      - name: Verify source hygiene
         run: |
           ./Scripts/security-check.sh
           ./Scripts/test-release-guards.sh
-          xcodegen generate
-          git diff --exit-code -- WhatsTheTimeKids.xcodeproj
-          test -z "$(git status --porcelain --untracked-files=all -- WhatsTheTimeKids.xcodeproj)"
 
       - name: Run complete deterministic suite
         run: |
@@ -95,14 +87,6 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-
-      - name: Install pinned XcodeGen
-        run: |
-          ./Scripts/install-xcodegen.sh
-          echo "$PWD/.tools/xcodegen/bin" >> "$GITHUB_PATH"
-
-      - name: Generate project
-        run: xcodegen generate
 
       - name: Build signed ARM64 Simulator app
         run: |

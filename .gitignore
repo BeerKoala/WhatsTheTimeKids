@@ -3,7 +3,6 @@ DerivedData/
 .build/
 build/
 dist/
-.tools/
 *.xcuserstate
 xcuserdata/
 *.xccheckout

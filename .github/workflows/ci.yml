@@ -28,22 +28,13 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Install pinned XcodeGen
-        run: |
-          ./Scripts/install-xcodegen.sh
-          echo "$PWD/.tools/xcodegen/bin" >> "$GITHUB_PATH"
-
       - name: Verify source hygiene
         run: |
           ./Scripts/security-check.sh
           ./Scripts/test-release-guards.sh
 
-      - name: Generate project and reject drift
-        run: |
-          xcodebuild -version
-          xcodegen generate
-          git diff --exit-code -- WhatsTheTimeKids.xcodeproj
-          test -z "$(git status --porcelain --untracked-files=all -- WhatsTheTimeKids.xcodeproj)"
+      - name: Show Xcode version
+        run: xcodebuild -version
 
       - name: Run complete deterministic suite
         run: |
@@ -84,14 +75,6 @@ jobs:
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:
           persist-credentials: false
-
-      - name: Install pinned XcodeGen
-        run: |
-          ./Scripts/install-xcodegen.sh
-          echo "$PWD/.tools/xcodegen/bin" >> "$GITHUB_PATH"
-
-      - name: Generate project
-        run: xcodegen generate
 
       - name: Static analyze
         run: |

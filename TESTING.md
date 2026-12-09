@@ -5,10 +5,7 @@ information in test artifacts or GitHub issues.
 
 ## Local checks
 
-Generate the project after adding or removing source files:
-
 ```bash
-.tools/xcodegen/bin/xcodegen generate
 xcodebuild test -project WhatsTheTimeKids.xcodeproj -scheme WhatsTheTimeKids \
   -destination 'platform=iOS Simulator,name=iPhone 17 Pro,OS=26.2' \
   -parallel-testing-enabled NO

@@ -31,18 +31,15 @@ device by default. Read [PRIVACY.md](PRIVACY.md) for what is stored.
 
 ## Run
 
-Use Xcode 26.2 or newer, Swift 6, and iOS/iPadOS 17 or newer. Generate the
-project before opening it:
+Use Xcode 26.2 or newer, Swift 6, and iOS/iPadOS 17 or newer:
 
 ```bash
-./Scripts/install-xcodegen.sh
-.tools/xcodegen/bin/xcodegen generate
 open WhatsTheTimeKids.xcodeproj
 ```
 
 Choose the `WhatsTheTimeKids` scheme and an iPhone Simulator. To install on a phone,
-set your own bundle identifier (`PRODUCT_BUNDLE_IDENTIFIER` in `project.yml`)
-and put your signing team in an ignored root `Secrets.xcconfig`:
+set your own bundle identifier in the target's build settings and put your
+signing team in an ignored root `Secrets.xcconfig`:
 
 ```xcconfig
 DEVELOPMENT_TEAM = ABCDE12345

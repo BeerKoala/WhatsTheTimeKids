@@ -4,7 +4,6 @@ Describe the user-visible result and why it is useful.
 
 ## Verification
 
-- [ ] I regenerated `WhatsTheTimeKids.xcodeproj` with XcodeGen.
 - [ ] Deterministic unit and UI tests pass, or I explained the scoped exception.
 - [ ] `./Scripts/security-check.sh` passes.
 - [ ] German and English behavior remain aligned where applicable.

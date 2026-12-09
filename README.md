@@ -38,12 +38,11 @@ open WhatsTheTimeKids.xcodeproj
 ```
 
 Choose the `WhatsTheTimeKids` scheme and an iPhone Simulator. To install on a phone,
-set your own bundle identifier in the target's build settings and put your
-signing team in an ignored root `Secrets.xcconfig`:
+choose your own team and bundle identifier in the target's Signing & Capabilities.
 
-```xcconfig
-DEVELOPMENT_TEAM = ABCDE12345
-```
+Local values that must not be committed, such as future API keys, go in an
+ignored root `Secrets.xcconfig`. `Config/App.xcconfig` includes it when present;
+the app currently needs no keys.
 
 ## Tests
 

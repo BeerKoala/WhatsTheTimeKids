@@ -4,10 +4,16 @@ This record covers artwork shipped in the repository. It exists to make review
 and future replacement straightforward; it is not a trademark or copyright
 clearance opinion.
 
+All artwork listed here was created by Alex Dess for
+[ZeitHeld](https://github.com/appdess/zeitheld), the project this app is based
+on, and is reused in What's the Time, Kids? under the MIT License (see
+[LICENSE](LICENSE)). The creation details below are taken from the original
+project's records.
+
 ## Bundled fictional heroes
 
 The `HeroNova`, `HeroGearwing`, `HeroCoral`, and `HeroEmber` images are original,
-AI-assisted fictional character concepts created for WhatsTheTimeKids during private
+AI-assisted fictional character concepts created for ZeitHeld during private
 prototyping in July 2026. They were intentionally designed without franchise
 names, commercial superhero logos, copied costumes, weapons, or celebrity
 likenesses.
@@ -32,8 +38,8 @@ review; any doubtful image should be regenerated with the full prompt record.
 
 ## App icon
 
-The clock-and-lightning WhatsTheTimeKids icon is an original AI-assisted concept created
-with OpenAI image-generation tooling through Codex on 2026-07-19 and resized
+The clock-and-lightning app icon is an original AI-assisted concept created for
+ZeitHeld with OpenAI image-generation tooling through Codex on 2026-07-19 and resized
 into the checked-in iOS icon set. Prompt summary: an energetic dark-blue analog
 clock with cyan motion streaks, an orange lightning bolt, and a flowing cape;
 no text, brand, or character. The 1024-pixel source SHA-256 is
@@ -41,18 +47,11 @@ no text, brand, or character. The 1024-pixel source SHA-256 is
 The exact raw prompt/model identifier was not retained. The icon requires the
 same human clearance review before commercial distribution.
 
-## Repository screenshot
-
-`docs/media/whatsthetimekids-learning.jpg` is a Simulator screenshot captured from this
-project on 2026-07-20 for the README. It contains only fixture UI state and a
-bundled fictional hero—no API key, child identity, recording, transcript, or
-other personal data. Its SHA-256 is
-`170c326db405e39435218d47037df40b3fcb2aecc6b626322e1f30b4250b904a`.
-
 ## Redistribution
 
-To the extent the project owner holds rights in the bundled assets, they are
-distributed with the repository under the [MIT License](LICENSE). No trademark
+To the extent Alex Dess holds rights in the bundled assets, they were
+distributed with ZeitHeld under the MIT License and are redistributed here under
+the same terms, with the original copyright notice kept in [LICENSE](LICENSE). No trademark
 rights or rights in third-party material are granted. Contributors must add a
 source, tool/model, date, prompt summary, edits, and license entry for new
 visual assets.

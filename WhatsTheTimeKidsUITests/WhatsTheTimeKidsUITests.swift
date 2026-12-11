@@ -256,11 +256,14 @@ final class WhatsTheTimeKidsUITests: XCTestCase {
             XCTAssertLessThanOrEqual(next.frame.maxY, navigationBar.frame.minY + 1)
             let explanation = app.staticTexts["answer-explanation"]
             let feedback = app.staticTexts["answer-feedback"]
-            let navigation = app.navigationBars.firstMatch
+            // The top-bar buttons mark the bottom of the navigation area. On
+            // newer iOS versions the bar itself is not always exposed to
+            // accessibility while content scrolls underneath it.
+            let topBarButton = app.buttons["parent-settings-button"]
             let fullyReadable = NSPredicate { _, _ in
-                explanation.exists && feedback.exists
+                explanation.exists && feedback.exists && topBarButton.exists
                     && explanation.frame.maxY <= next.frame.minY
-                    && feedback.frame.minY >= navigation.frame.maxY
+                    && feedback.frame.minY >= topBarButton.frame.maxY
             }
             expectation(for: fullyReadable, evaluatedWith: nil)
             waitForExpectations(timeout: 5)

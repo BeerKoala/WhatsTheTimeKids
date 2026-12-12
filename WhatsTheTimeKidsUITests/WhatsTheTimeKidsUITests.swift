@@ -20,7 +20,17 @@ final class WhatsTheTimeKidsUITests: XCTestCase {
         app.launch()
         XCTAssertFalse(app.buttons["Deutsch"].exists)
         app.buttons["answer-choice-5-0"].tap()
-        app.buttons["answer-choice-4-0"].tap()
+        // After a wrong answer the screen scrolls its feedback into view. A tap
+        // that lands during that scroll can miss the button, so wait for the
+        // feedback and confirm the correct answer was recorded (Next appears).
+        let next = app.buttons["next-question-button"]
+        let correctChoice = app.buttons["answer-choice-4-0"]
+        for _ in 0..<3 where !next.exists {
+            _ = app.descendants(matching: .any)["answer-feedback"].waitForExistence(timeout: 3)
+            correctChoice.tap()
+            _ = next.waitForExistence(timeout: 3)
+        }
+        XCTAssertTrue(next.exists, "The correct answer must be recorded")
         app.buttons["journey-tab"].tap()
         XCTAssertTrue(app.staticTexts["Try-again answers"].waitForExistence(timeout: 3))
         app.buttons["add-child"].tap()
